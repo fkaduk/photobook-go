@@ -1,0 +1,25 @@
+{
+  "name": "photobook-go",
+  "version": "0.0.0",
+  "private": true,
+  "description": "A photobook builder with EXIF-aware import, automatic page assignment, selectable layouts, print preflight and Typst-based PDF export.",
+  "scripts": {
+    "format:js": "biome format --write .",
+    "format:js:check": "biome format .",
+    "vendor:htmx": "node -e \"const fs = require('node:fs'); fs.copyFileSync(require.resolve('htmx.org/dist/htmx.min.js'), 'ui/static/js/htmx.min.js'); fs.copyFileSync(require.resolve('htmx.org/LICENSE'), 'ui/static/js/htmx.LICENSE');\"",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "type": "commonjs",
+  "devDependencies": {
+    "@biomejs/biome": "2.5.15",
+    "@playwright/test": "1.64.0",
+    "pdf-lib": "1.17.1"
+  },
+  "dependencies": {
+    "htmx.org": "2.0.11"
+  }
+}

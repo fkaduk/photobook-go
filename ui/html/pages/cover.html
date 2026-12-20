@@ -1,0 +1,92 @@
+{{ define "title" }}Photobook Go · {{ .ProjectName }} · Cover{{ end }}
+{{ define "main" }}
+<div class="cover-grid">
+	<section class="card card-pad cover-controls">
+		<h1>Finish the cover</h1>
+		<p class="cover-intro">The preview uses the selected format's production bleed, folds, and safety areas.</p>
+		<form id="cover-form" method="post" action="/projects/{{ .ProjectID }}/cover" data-panel-height="{{ .PanelHeightMM }}" data-safe-vertical="{{ .SafeVerticalMM }}" data-spine-title-size="{{ .SpineTitleSizePT }}" data-has-photo="{{ .HasPhoto }}" data-photo-eligible="{{ .PhotoEligible }}">
+			<div class="field">
+				<label for="cover-style">Cover style</label>
+				<select id="cover-style" name="style">
+					<option value="default" {{ if eq .Cover.Style "default" }}selected{{ end }}>Default</option>
+					<option value="photo-reveal" {{ if eq .Cover.Style "photo-reveal" }}selected{{ end }}>Photo Reveal</option>
+				</select>
+				<span class="field-help">Photo Reveal fades the photo into charcoal and reveals it again inside the title</span>
+			</div>
+			<div class="field">
+				<label for="cover-title">Cover title</label>
+				<input id="cover-title" name="title" value="{{ .Cover.Title }}" maxlength="200" placeholder="No title">
+				<span class="field-help">Also used on the spine when it fits</span>
+			</div>
+			<div class="field">
+				<label for="cover-font">Title font</label>
+				<select id="cover-font" name="title_font">
+					<option value="go-bold" {{ if eq .Cover.TitleFont "go-bold" }}selected{{ end }}>Go Bold</option>
+					<option value="go-medium" {{ if eq .Cover.TitleFont "go-medium" }}selected{{ end }}>Go Medium</option>
+					<option value="go-regular" {{ if eq .Cover.TitleFont "go-regular" }}selected{{ end }}>Go Regular</option>
+					<option value="go-mono" {{ if eq .Cover.TitleFont "go-mono" }}selected{{ end }}>Go Mono</option>
+				</select>
+				<span class="field-help">Used for the front and spine title</span>
+			</div>
+			<fieldset id="reveal-controls" class="reveal-controls" {{ if ne .Cover.Style "photo-reveal" }}hidden{{ end }}>
+				<legend>Photo Reveal layout</legend>
+				<div class="field">
+					<label for="title-y">Title position</label>
+					<div class="range-control">
+						<input id="title-y" name="title_y" type="range" min="{{ .TitleMinPercent }}" max="{{ .TitleMaxPercent }}" step="1" value="{{ .TitleYPercent }}">
+						<output id="title-y-value" for="title-y">{{ .TitleYPercent }}%</output>
+					</div>
+					<span class="field-help">Vertical position of the title inside the front safety area</span>
+				</div>
+				<div class="field">
+					<label for="title-size">Title size</label>
+					<div class="range-control">
+						<input id="title-size" name="title_size" type="range" min="{{ .TitleSizeMinPT }}" max="{{ .TitleSizeMaxPT }}" step="1" value="{{ .TitleSizePT }}">
+						<output id="title-size-value" for="title-size">{{ .TitleSizePT }} pt</output>
+					</div>
+					<span class="field-help">Automatic fitting still reduces long titles to fit the safe area</span>
+				</div>
+				<div class="field">
+					<label for="fade-start">Fade start</label>
+					<div class="range-control">
+						<input id="fade-start" name="fade_start" type="range" min="{{ .FadeStartMinPercent }}" max="{{ .FadeStartMaxPercent }}" step="1" value="{{ .FadeStartPercent }}">
+						<output id="fade-start-value" for="fade-start">{{ .FadeStartPercent }}%</output>
+					</div>
+					<span class="field-help">Where the photo begins fading into charcoal</span>
+				</div>
+				<div class="field">
+					<label for="fade-length">Fade softness</label>
+					<div class="range-control">
+						<input id="fade-length" name="fade_length" type="range" min="{{ .FadeLengthMinPercent }}" max="{{ .FadeLengthMaxPercent }}" step="1" value="{{ .FadeLengthPercent }}">
+						<output id="fade-length-value" for="fade-length">{{ .FadeLengthPercent }}%</output>
+					</div>
+					<span class="field-help">Length of the gradient: shorter is sharper, longer is softer</span>
+				</div>
+			</fieldset>
+			<div class="field">
+				<label for="spine-width">Spine width (mm)</label>
+				<input id="spine-width" name="spine_width_mm" value="{{ if .Cover.SpineWidthMM.Valid }}{{ .Cover.SpineWidthMM.Float64 }}{{ end }}" type="number" min="0.1" max="100" step="0.1" inputmode="decimal" placeholder="Required for preview and export" {{ if .FixedSpineWidth }}readonly{{ end }}>
+				<span class="field-help">{{ if .FixedSpineWidth }}Fixed by the selected production format{{ else }}Use the finished spine width supplied by your printer{{ end }}</span>
+			</div>
+			<div class="field">
+				<label>Front photo</label>
+				<div class="cover-photo-choice">
+					{{ if .HasPhoto }}<img src="/projects/{{ .ProjectID }}/photos/{{ .Photo.ID }}/thumbnail" alt=""><span><strong>{{ .Photo.Filename }}</strong><small>{{ if .PhotoEligible }}Reserved for the cover{{ else }}Aspect ratio is not compatible with this book{{ end }}</small></span>{{ else }}<span><strong>No cover photo</strong><small>Optional for Default; required for Photo Reveal</small></span>{{ end }}
+					<a class="btn" href="/projects/{{ .ProjectID }}/import">Choose in Import</a>
+				</div>
+			</div>
+			<p id="spine-title-note" class="cover-note" {{ if not .SpineTitleSuppressed }}hidden{{ end }}>The title is omitted from the spine because it cannot fit legibly.</p>
+			<p id="cover-requirement" class="cover-note" {{ if not .CoverIssue }}hidden{{ end }}>{{ .CoverIssue }}</p>
+			<p id="cover-save-status" class="cover-save-status" role="status">Saved</p>
+			<p id="cover-save-error" class="field-error" role="alert" hidden></p>
+			<button class="btn cover-fallback-save" type="submit">Save cover</button>
+		</form>
+	</section>
+	<section class="card cover-stage" aria-label="Wraparound cover preview">
+		<img id="cover-preview" class="cover-preview" src="{{ if .CanExportCover }}/projects/{{ .ProjectID }}/cover/preview.svg{{ end }}" alt="Cover preview with back, spine, front, trim, fold, and safe-area guides" {{ if not .CanExportCover }}hidden{{ end }}>
+		<p id="cover-preview-prompt" class="cover-preview-prompt" {{ if .CanExportCover }}hidden{{ end }}>{{ .CoverIssue }}</p>
+		<p id="cover-preview-error" class="preview-error" hidden>Preview unavailable</p>
+	</section>
+</div>
+<script src="/static/js/cover.js" defer></script>
+{{ end }}

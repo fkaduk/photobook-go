@@ -1,0 +1,110 @@
+{{ define "title" }}Photobook Go · {{ .ProjectName }}{{ end }}
+
+{{ define "main" }}
+<div class="setup-grid">
+	<section class="card card-pad">
+		<form class="setup-form" method="post" action="{{ .FormAction }}">
+			<div class="field">
+				<label for="project-name">Project name</label>
+				<input id="project-name" name="name" value="{{ .ProjectForm.Name }}" maxlength="100" required {{ with index .ProjectForm.FieldErrors "name" }}aria-invalid="true" aria-describedby="name-error"{{ end }}>
+				{{ with index .ProjectForm.FieldErrors "name" }}<span class="field-error" id="name-error">{{ . }}</span>{{ end }}
+			</div>
+			<div class="field">
+				<label for="book-format">Book format</label>
+				<div class="format-control">
+					<select id="book-format" name="format_id" {{ with index .ProjectForm.FieldErrors "format_id" }}aria-invalid="true" aria-describedby="format-error"{{ end }}>
+						{{ range .Formats }}<option value="{{ .ID }}" {{ if eq .ID $.ProjectForm.FormatID }}selected{{ end }}>{{ .Name }}</option>{{ end }}
+					</select>
+					<button class="btn format-add" id="format-add" type="button">＋ Add format</button>
+				</div>
+				{{ with index .ProjectForm.FieldErrors "format_id" }}<span class="field-error" id="format-error">{{ . }}</span>{{ end }}
+			</div>
+			<div class="row">
+				<div class="field"><label for="book-style">Style</label><select id="book-style" name="style"><option selected>Default</option></select></div>
+				<div class="field">
+					<label for="page-background">Page background</label>
+					<button class="fixed-color" id="page-background" type="button" disabled><span aria-hidden="true"></span>Charcoal</button>
+				</div>
+			</div>
+			<div class="setup-actions"><button class="btn primary" type="submit">Save</button></div>
+		</form>
+	</section>
+	<section class="card preview-stage" aria-label="Typst page preview">
+		<img id="setup-preview" class="preview-image" src="/setup/preview.svg?format_id={{ .ProjectForm.FormatID }}" alt="Preview of the selected page format">
+		<p class="preview-error" id="preview-error" hidden>Preview unavailable</p>
+	</section>
+</div>
+
+<dialog class="format-dialog" id="format-dialog" aria-labelledby="format-dialog-title">
+	<form id="format-form">
+		<header class="dialog-head">
+			<div><span class="dialog-kicker">Production contract</span><h2 id="format-dialog-title">Add book format</h2></div>
+			<button class="dialog-close" type="button" data-close-dialog="format-dialog" aria-label="Close">×</button>
+		</header>
+		<div class="dialog-toolbar">
+			<div class="field"><label for="format-name">Format name</label><input id="format-name" name="name" maxlength="100" required></div>
+			<button class="btn" id="preset-open" type="button" {{ if not .PresetProviders }}disabled title="Configure a print provider to load presets"{{ end }}>Load preset</button>
+		</div>
+		<p class="dialog-error" id="format-error" hidden></p>
+		<div class="parameter-sections">
+			<fieldset class="parameter-group"><legend>Normal pages</legend>
+				<div class="parameter-grid">
+					{{ template "parameter-input" (dict "ID" "content-width" "Label" "Trim width" "Path" "content.width_mm" "Required" true) }}
+					{{ template "parameter-input" (dict "ID" "content-height" "Label" "Trim height" "Path" "content.height_mm" "Required" true) }}
+				</div>
+				<h3>Bleed</h3><div class="parameter-grid edge-grid">{{ template "edge-inputs" (dict "Prefix" "content-bleed" "Path" "content.bleed") }}</div>
+				<h3>Safe area</h3><div class="parameter-grid edge-grid">{{ template "edge-inputs" (dict "Prefix" "content-safe" "Path" "content.safe") }}</div>
+			</fieldset>
+			<fieldset class="parameter-group"><legend>Cover panels</legend>
+				<div class="parameter-grid">
+					{{ template "parameter-input" (dict "ID" "cover-width" "Label" "Panel width" "Path" "cover.panel_width_mm" "Required" true) }}
+					{{ template "parameter-input" (dict "ID" "cover-height" "Label" "Panel height" "Path" "cover.panel_height_mm" "Required" true) }}
+				</div>
+				<h3>Bleed</h3><div class="parameter-grid edge-grid">{{ template "edge-inputs" (dict "Prefix" "cover-bleed" "Path" "cover.bleed") }}</div>
+				<h3>Safe area</h3><div class="parameter-grid edge-grid">{{ template "edge-inputs" (dict "Prefix" "cover-safe" "Path" "cover.safe") }}</div>
+			</fieldset>
+			<fieldset class="parameter-group"><legend>Binding</legend>
+				<div class="parameter-grid">
+					{{ template "parameter-input" (dict "ID" "spine-width" "Label" "Spine width" "Path" "cover.spine.width_mm") }}
+					{{ template "parameter-input" (dict "ID" "spine-text-width" "Label" "Spine text width" "Path" "cover.spine.text_width_mm") }}
+					{{ template "parameter-input" (dict "ID" "spine-text-height" "Label" "Max text height" "Path" "cover.spine.max_text_height_mm") }}
+					{{ template "parameter-input" (dict "ID" "hinge-width" "Label" "Hinge width" "Path" "cover.hinge_width_mm") }}
+					{{ template "parameter-input" (dict "ID" "required-pages" "Label" "Required pages" "Path" "required_page_count" "Integer" true) }}
+				</div>
+			</fieldset>
+			<fieldset class="parameter-group"><legend>Barcode reservation</legend>
+				<label class="check-field"><input id="barcode-enabled" type="checkbox"> Reserve a barcode area</label>
+				<div class="parameter-grid" id="barcode-fields" hidden>
+					{{ template "parameter-input" (dict "ID" "barcode-page" "Label" "Page number" "Path" "cover.barcode.page_number" "Integer" true) }}
+					{{ template "parameter-input" (dict "ID" "barcode-left" "Label" "Left" "Path" "cover.barcode.left_mm") }}
+					{{ template "parameter-input" (dict "ID" "barcode-top" "Label" "Top" "Path" "cover.barcode.top_mm") }}
+					{{ template "parameter-input" (dict "ID" "barcode-width" "Label" "Width" "Path" "cover.barcode.width_mm") }}
+					{{ template "parameter-input" (dict "ID" "barcode-height" "Label" "Height" "Path" "cover.barcode.height_mm") }}
+				</div>
+			</fieldset>
+		</div>
+		<footer class="dialog-actions"><button class="btn" type="button" data-close-dialog="format-dialog">Cancel</button><button class="btn primary" type="submit">Add format</button></footer>
+	</form>
+</dialog>
+
+<dialog class="preset-dialog" id="preset-dialog" aria-labelledby="preset-dialog-title">
+	<form id="preset-form">
+		<header class="dialog-head"><div><span class="dialog-kicker">Provider catalog</span><h2 id="preset-dialog-title">Load print preset</h2></div><button class="dialog-close" type="button" data-close-dialog="preset-dialog" aria-label="Close">×</button></header>
+		<div class="field"><label for="preset-provider">Print provider</label><select id="preset-provider" required><option value="">Choose provider</option>{{ range .PresetProviders }}<option value="{{ .ID }}">{{ .Name }}</option>{{ end }}</select></div>
+		<div id="preset-fields"></div>
+		<p class="dialog-error" id="preset-error" hidden></p>
+		<footer class="dialog-actions"><button class="btn" type="button" data-close-dialog="preset-dialog">Back</button><button class="btn primary" id="preset-apply" type="submit" disabled>Apply preset</button></footer>
+	</form>
+</dialog>
+
+<script src="/static/js/setup.js" defer></script>
+{{ end }}
+
+{{ define "parameter-input" }}<div class="field parameter-field"><label for="{{ .ID }}">{{ .Label }}{{ if not .Integer }} (mm){{ end }}</label><input id="{{ .ID }}" type="number" min="0" max="2000" step="{{ if .Integer }}1{{ else }}0.01{{ end }}" data-parameter="{{ .Path }}" {{ if .Required }}required{{ end }}></div>{{ end }}
+
+{{ define "edge-inputs" }}
+	{{ template "parameter-input" (dict "ID" (printf "%s-top" .Prefix) "Label" "Top" "Path" (printf "%s.top_mm" .Path)) }}
+	{{ template "parameter-input" (dict "ID" (printf "%s-bottom" .Prefix) "Label" "Bottom" "Path" (printf "%s.bottom_mm" .Path)) }}
+	{{ template "parameter-input" (dict "ID" (printf "%s-inside" .Prefix) "Label" "Inside" "Path" (printf "%s.inside_mm" .Path)) }}
+	{{ template "parameter-input" (dict "ID" (printf "%s-outside" .Prefix) "Label" "Outside" "Path" (printf "%s.outside_mm" .Path)) }}
+{{ end }}

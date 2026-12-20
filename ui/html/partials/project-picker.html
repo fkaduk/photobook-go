@@ -1,0 +1,15 @@
+{{ define "project-picker" }}
+<details class="project-wrap" id="project-picker">
+	<summary class="project-picker">
+		<span class="project-mark">{{ initial .ProjectName }}</span>
+		<span class="project-copy"><span class="project-kicker">Project</span><span class="project-name">{{ .ProjectName }}</span></span>
+		<span class="caret">⌄</span>
+	</summary>
+	<div class="project-menu">
+		{{ range .Projects }}
+			<a href="/projects/{{ .ID }}"><span>{{ .Name }}</span><span>{{ pages .PageCount }}</span></a>
+		{{ end }}
+		<a class="new" href="/projects/new"><span>＋ New project</span></a>
+	</div>
+</details>
+{{ end }}

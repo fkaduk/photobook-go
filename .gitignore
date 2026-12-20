@@ -1,0 +1,9 @@
+photobook.db
+photobook.db-shm
+photobook.db-wal
+build/
+.typst-preview-*
+node_modules/
+/photos/
+playwright-report/
+test-results/

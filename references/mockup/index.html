@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Set up your book · Summer 2026</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="app-header">
+  <details class="project-wrap">
+    <summary class="project-picker">
+      <span class="project-mark">S</span>
+      <span class="project-copy"><span class="project-kicker">Project</span><span class="project-name">Summer 2026</span></span>
+      <span class="caret">⌄</span>
+    </summary>
+    <div class="project-menu">
+      <a href="#"><span>Summer 2026</span><span>24 pages</span></a>
+      <a href="#"><span>Family Christmas</span><span>32 pages</span></a>
+      <a href="#"><span>Leo's First Year</span><span>40 pages</span></a>
+      <a class="new" href="#"><span>＋ New project</span></a>
+    </div>
+  </details>
+  <nav class="workflow" aria-label="Book creation progress"><div class="steps"><span class="step active"><span class="step-dot">1</span><span class="step-label">Setup</span></span><span class="step disabled"><span class="step-dot">2</span><span class="step-label">Import</span></span><span class="step disabled"><span class="step-dot">3</span><span class="step-label">Assign</span></span><span class="step disabled"><span class="step-dot">4</span><span class="step-label">Layout</span></span><span class="step disabled"><span class="step-dot">5</span><span class="step-label">Cover</span></span></div></nav>
+  <div class="header-right"><a class="next" href="import.html">Import <span>→</span></a></div>
+</header>
+
+
+<main class="page">
+  <div class="setup-grid">
+    <section class="card card-pad">
+      <form class="setup-form" action="index.html" method="post">
+        <div class="field"><label for="project-name">Project name</label><input id="project-name" name="name" value="Summer 2026"></div>
+        <div class="field">
+          <label for="book-format">Book format</label>
+          <div class="format-control"><select id="book-format" name="format_id"><option>Square · 21 × 21 cm</option></select><button class="btn format-add" type="button" popovertarget="format-popover">＋ Add format</button></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="book-style">Style</label><select id="book-style" name="style"><option selected>Default</option></select></div>
+          <div class="field"><label for="page-background">Page background</label><input id="page-background" name="background_hex" type="color" value="#292e33"></div>
+        </div>
+        <div class="setup-actions"><button class="btn primary" type="submit">Save</button></div>
+      </form>
+
+      <div class="format-popover" id="format-popover" popover="auto">
+        <div class="format-popover-head"><h2>Add a book format</h2><button class="btn ghost" type="button" popovertarget="format-popover" popovertargetaction="hide">Close</button></div>
+        <form action="index.html" method="post">
+          <div class="format-fields">
+            <label>Format name<input name="name" placeholder="Square lay-flat 30 × 30 cm" required></label>
+            <label>Width (mm)<input name="width_mm" value="210" type="number" min="1" step="0.1" required></label>
+            <label>Height (mm)<input name="height_mm" value="210" type="number" min="1" step="0.1" required></label>
+            <label>Content bleed (mm)<input name="bleed_mm" value="3" type="number" min="0" step="0.1"></label>
+            <label>Cover bleed (mm)<input name="cover_bleed_mm" value="10" type="number" min="0" step="0.1"></label>
+            <label>Target PPI<input name="target_ppi" value="300" type="number" min="1" step="1"></label>
+            <label>Binding type<select name="binding_type"><option value="perfect-bound">Perfect bound</option><option value="lay-flat">Lay-flat</option></select></label>
+            <label>Minimum pages<input name="min_pages" value="24" type="number" min="1" step="1"></label>
+            <label>Maximum pages<input name="max_pages" value="202" type="number" min="1" step="1"></label>
+            <label>Page increment<input name="page_increment" value="2" type="number" min="1" step="1"></label>
+            <label>Spine rule<input name="spine_rule" value="manual" placeholder="pages + paper"></label>
+            <label>Color space<select name="color_space"><option>sRGB</option><option>RGB</option></select></label>
+            <label>PDF profile<input name="pdf_profile" value="provider-preset" placeholder="PDF preset"></label>
+            <label>Font policy<select name="font_policy"><option value="embedded">Embedded</option><option value="outlined">Outlined</option><option value="embedded-or-outlined">Embedded or outlined</option></select></label>
+            <label>Safe inner margin (mm)<input name="safe_inner_mm" value="5" type="number" min="0" step="0.1"></label>
+            <label>Safe outer margin (mm)<input name="safe_outer_mm" value="5" type="number" min="0" step="0.1"></label>
+            <label>Safe top margin (mm)<input name="safe_top_mm" value="5" type="number" min="0" step="0.1"></label>
+            <label>Safe bottom margin (mm)<input name="safe_bottom_mm" value="5" type="number" min="0" step="0.1"></label>
+          </div>
+          <div class="format-checks"><label><input name="allow_spot_colors" type="checkbox"> Allow spot colors</label><label><input name="include_crop_marks" type="checkbox"> Include crop marks</label></div>
+          <div class="format-actions"><button class="btn" type="button" popovertarget="format-popover" popovertargetaction="hide">Cancel</button><button class="btn primary" type="submit">Save format</button></div>
+        </form>
+      </div>
+    </section>
+    <section class="card preview-stage">
+      <div class="album-page">
+        <div class="photo-ph"></div>
+        <div class="caption-line"></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+</body>
+</html>

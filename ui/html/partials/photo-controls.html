@@ -1,0 +1,30 @@
+{{ define "photo-favorite" }}
+{{ with .Photo }}
+	<form class="photo-star" method="post" action="/projects/{{ .ProjectID }}/photos/{{ .ID }}/favorite{{ if $.IsGalleryView }}?view=gallery{{ end }}" hx-post="/projects/{{ .ProjectID }}/photos/{{ .ID }}/favorite{{ if $.IsGalleryView }}?view=gallery{{ end }}" hx-target="this" hx-swap="outerHTML" hx-disabled-elt="find button" hx-sync="this:drop">
+		<button id="photo-favorite-{{ .ID }}" type="submit" name="value" value="{{ if .Favorite }}off{{ else }}on{{ end }}" aria-pressed="{{ .Favorite }}" aria-label="Star {{ .Filename }}" title="Give this photo more space on its page"><svg viewBox="0 0 24 24" width="22" height="22" fill="{{ if .Favorite }}currentColor{{ else }}none{{ end }}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9Z"></path></svg></button>
+	</form>
+{{ end }}
+{{ end }}
+
+{{ define "photo-cover" }}
+{{ with .Photo }}
+	<form class="photo-cover" method="post" action="/projects/{{ .ProjectID }}/photos/{{ .ID }}/cover{{ if $.IsGalleryView }}?view=gallery{{ end }}" hx-post="/projects/{{ .ProjectID }}/photos/{{ .ID }}/cover{{ if $.IsGalleryView }}?view=gallery{{ end }}" hx-disabled-elt="find button" hx-sync="this:drop">
+		<button id="photo-cover-{{ .ID }}" type="submit" name="value" value="{{ if .Cover }}off{{ else }}on{{ end }}" aria-pressed="{{ .Cover }}" aria-label="Use {{ .Filename }} for the cover" title="{{ if .Cover }}Return this photo to the included tray{{ else if not $.CoverEligible }}This photo's aspect ratio is not suitable for the cover{{ else }}Reserve this photo for the cover{{ end }}" {{ if and (not $.CoverEligible) (not .Cover) }}disabled{{ end }}><svg viewBox="0 0 24 24" width="22" height="22" fill="{{ if .Cover }}currentColor{{ else }}none{{ end }}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 3h13a3 3 0 0 1 3 3v15H7a3 3 0 0 1-3-3V3Z"></path><path d="M7 3v18"></path></svg></button>
+		{{ if and (not $.CoverEligible) (not .Cover) }}<span class="visually-hidden">Cover unavailable: this photo's aspect ratio differs too much from the book</span>{{ end }}
+	</form>
+{{ end }}
+{{ end }}
+
+{{ define "photo-inclusion" }}
+{{ with .Photo }}
+	<form class="photo-inclusion" method="post" action="/projects/{{ .ProjectID }}/photos/{{ .ID }}/excluded{{ if $.IsGalleryView }}?view=gallery{{ end }}" hx-post="/projects/{{ .ProjectID }}/photos/{{ .ID }}/excluded{{ if $.IsGalleryView }}?view=gallery{{ end }}" hx-target="this" hx-swap="outerHTML" hx-disabled-elt="find button" hx-sync="this:drop">
+		<button id="photo-inclusion-{{ .ID }}" type="submit" name="value" value="{{ if .Excluded }}off{{ else }}on{{ end }}" aria-pressed="{{ not .Excluded }}" aria-label="Include {{ .Filename }}" title="{{ if .Cover }}Reserved for the cover; clear Cover before including it{{ else if .Excluded }}Include in automatic assignment{{ else }}Omit from automatic assignment{{ end }}" {{ if .Cover }}disabled{{ end }}>
+			<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+				<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"></path>
+				<circle cx="12" cy="12" r="3"></circle>
+				{{ if .Excluded }}<path d="m3 3 18 18"></path>{{ end }}
+			</svg>
+		</button>
+	</form>
+{{ end }}
+{{ end }}

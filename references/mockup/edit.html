@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Edit custom spread · Summer 2026</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="app-header">
+  <details class="project-wrap">
+    <summary class="project-picker">
+      <span class="project-mark">S</span>
+      <span class="project-copy"><span class="project-kicker">Project</span><span class="project-name">Summer 2026</span></span>
+      <span class="caret">⌄</span>
+    </summary>
+    <div class="project-menu">
+      <a href="#"><span>Summer 2026</span><span>24 pages</span></a>
+      <a href="#"><span>Family Christmas</span><span>32 pages</span></a>
+      <a href="#"><span>Leo's First Year</span><span>40 pages</span></a>
+      <a class="new" href="#"><span>＋ New project</span></a>
+    </div>
+  </details>
+  <nav class="workflow" aria-label="Book creation progress"><div class="steps"><a class="step done" href="index.html"><span class="step-dot">✓</span><span class="step-label">Setup</span></a><a class="step done" href="import.html"><span class="step-dot">✓</span><span class="step-label">Import</span></a><a class="step done" href="assign.html"><span class="step-dot">✓</span><span class="step-label">Assign</span></a><span class="step active"><span class="step-dot">4</span><span class="step-label">Layout</span></span><span class="step disabled"><span class="step-dot">5</span><span class="step-label">Cover</span></span></div></nav>
+  <div class="header-right"></div>
+</header>
+
+
+<main class="page">
+  <div class="editor-shell">
+    <div class="editor-toolbar">
+      <span class="chip active">Page 7</span>
+      <div class="toolbar-group"><a class="btn" href="layouts.html?page=7#spread">Cancel</a><a class="btn primary" href="layouts.html?page=7&amp;layout=custom#spread">Save layout</a></div>
+    </div>
+    <section class="editor-stage">
+      <div class="edit-spread" aria-label="Pages 6 and 7, editing page 7">
+        <div class="edit-spread-page readonly" aria-label="Page 6, read-only context">
+          <span class="edit-page-label">Page 6 · Context</span>
+          <div class="edit-item item-left-main"></div>
+          <div class="edit-item item-left-top"></div>
+          <div class="edit-item item-left-bottom"></div>
+        </div>
+        <div class="edit-spread-page editable" aria-label="Page 7, editable">
+          <span class="edit-page-label">Page 7 · Editing</span>
+          <div class="edit-item item-right-wide selected">
+            <span class="handle h1"></span><span class="handle h2"></span><span class="handle h3"></span><span class="handle h4"></span>
+          </div>
+          <div class="edit-item item-right-left"></div>
+          <div class="edit-item item-right-right"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+</body>
+</html>

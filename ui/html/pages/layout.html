@@ -1,0 +1,32 @@
+{{ define "title" }}Photobook Go · {{ .ProjectName }} · Layout{{ end }}
+{{ define "main" }}
+<p id="layout-error" class="import-errors" role="alert" hidden></p>
+{{ template "layout-workspace" . }}
+<script src="/static/js/htmx.min.js" defer></script>
+<script src="/static/js/layout.js" defer></script>
+{{ end }}
+
+{{ define "layout-workspace" }}
+<div id="layout-workspace">
+	<nav class="page-ribbon" aria-label="Book pages">
+		{{ range .Pages }}<a class="page-tick{{ if eq .ID $.SelectedPage.ID }} current{{ end }}" href="/projects/{{ $.ProjectID }}/layout?page={{ .ID }}" {{ if eq .ID $.SelectedPage.ID }}aria-current="page"{{ end }}><img src="{{ .PreviewURL }}" alt="Typst preview of page {{ .Number }}" loading="lazy"><span>{{ .Number }}</span></a>{{ end }}
+	</nav>
+	<div class="layouts-grid">
+		<section class="card layout-stage" aria-label="Selected spread">
+			<div class="layout-spread{{ if eq (len .Spread) 1 }} standalone{{ end }}">
+				{{ range .Spread }}<a class="layout-preview-page{{ if eq .ID $.SelectedPage.ID }} selected{{ end }}" href="/projects/{{ $.ProjectID }}/layout?page={{ .ID }}" {{ if eq .ID $.SelectedPage.ID }}aria-current="page"{{ end }}><span>Page {{ .Number }}</span><img src="{{ .PreviewURL }}" alt="Rendered page {{ .Number }}"></a>{{ end }}
+			</div>
+		</section>
+		<aside class="card candidates" aria-label="Layout options">
+			<h1>Page {{ .SelectedPage.Number }} Layout</h1>
+			{{ range .Options }}
+				<form class="layout-candidate{{ if .Selected }} selected{{ end }}" method="post" action="/projects/{{ $.ProjectID }}/layout/pages/{{ $.SelectedPage.ID }}/select" hx-post="/projects/{{ $.ProjectID }}/layout/pages/{{ $.SelectedPage.ID }}/select" hx-target="#layout-workspace" hx-swap="outerHTML" hx-disabled-elt="find button" hx-sync="#layout-workspace:drop">
+					<input type="hidden" name="option" value="{{ .Number }}"><input type="hidden" name="fingerprint" value="{{ $.Fingerprint }}">
+					<button aria-label="Choose layout {{ .Number }}" aria-pressed="{{ .Selected }}"><span class="candidate-head"><span>Option {{ .Number }}</span><span>{{ if .Selected }}Selected{{ else }}Choose{{ end }}</span></span><img src="{{ .PreviewURL }}" alt="Typst layout option {{ .Number }}"></button>
+				</form>
+			{{ end }}
+			<button class="btn manual-layout" disabled>Manual edit · Coming later</button>
+		</aside>
+	</div>
+</div>
+{{ end }}

@@ -1,0 +1,48 @@
+{{ define "base" }}
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width,initial-scale=1">
+		<meta name="color-scheme" content="dark">
+		<meta name="htmx-config" content='{"allowEval":false,"allowScriptTags":false,"includeIndicatorStyles":false}'>
+		<title>{{ template "title" . }}</title>
+		<link rel="stylesheet" href="/static/css/main.css">
+	</head>
+	<body>
+		{{ template "app-header" . }}
+		<main class="page">{{ template "main" . }}</main>
+	</body>
+</html>
+{{ end }}
+
+{{ define "app-header" }}
+<header class="app-header" id="app-header">
+	{{ template "project-picker" . }}
+	<nav class="workflow" aria-label="Book creation progress">
+		<div class="steps">
+			{{ if eq .ActiveStep "setup" }}<span class="step active" aria-current="step"><span class="step-dot">1</span><span class="step-label">Setup</span></span>{{ else }}<a class="step done" href="/projects/{{ .ProjectID }}"><span class="step-dot">✓</span><span class="step-label">Setup</span></a>{{ end }}
+			{{ if eq .ActiveStep "import" }}<span class="step active" aria-current="step"><span class="step-dot">2</span><span class="step-label">Import</span></span>{{ else if .ProjectID }}<a class="step{{ if or (eq .ActiveStep "assign") (eq .ActiveStep "layout") (eq .ActiveStep "cover") }} done{{ end }}" href="/projects/{{ .ProjectID }}/import"><span class="step-dot">{{ if or (eq .ActiveStep "assign") (eq .ActiveStep "layout") (eq .ActiveStep "cover") }}✓{{ else }}2{{ end }}</span><span class="step-label">Import</span></a>{{ else }}<span class="step disabled"><span class="step-dot">2</span><span class="step-label">Import</span></span>{{ end }}
+			{{ if eq .ActiveStep "assign" }}<span class="step active" aria-current="step"><span class="step-dot">3</span><span class="step-label">Assign</span></span>{{ else if or (eq .ActiveStep "layout") (eq .ActiveStep "cover") }}<a class="step done" href="/projects/{{ .ProjectID }}/assign"><span class="step-dot">✓</span><span class="step-label">Assign</span></a>{{ else if .HasIncludedPhotos }}<form method="post" action="/projects/{{ .ProjectID }}/assign/initialize"><button class="step"><span class="step-dot">3</span><span class="step-label">Assign</span></button></form>{{ else }}<span class="step disabled"><span class="step-dot">3</span><span class="step-label">Assign</span></span>{{ end }}
+			{{ if eq .ActiveStep "layout" }}<span class="step active" aria-current="step"><span class="step-dot">4</span><span class="step-label">Layout</span></span>{{ else if eq .ActiveStep "cover" }}<a class="step done" href="/projects/{{ .ProjectID }}/layout"><span class="step-dot">✓</span><span class="step-label">Layout</span></a>{{ else if .CanProceedToLayout }}<a class="step" href="/projects/{{ .ProjectID }}/layout"><span class="step-dot">4</span><span class="step-label">Layout</span></a>{{ else }}<span class="step disabled"><span class="step-dot">4</span><span class="step-label">Layout</span></span>{{ end }}
+			{{ if eq .ActiveStep "cover" }}<span class="step active" aria-current="step"><span class="step-dot">5</span><span class="step-label">Cover</span></span>{{ else if and (eq .ActiveStep "layout") .CanProceedToLayout }}<a class="step" href="/projects/{{ .ProjectID }}/cover"><span class="step-dot">5</span><span class="step-label">Cover</span></a>{{ else }}<span class="step disabled"><span class="step-dot">5</span><span class="step-label">Cover</span></span>{{ end }}
+		</div>
+	</nav>
+	<div class="header-right">
+		{{ if eq .ActiveStep "layout" }}
+			<a class="btn" href="/projects/{{ .ProjectID }}/export.pdf">Export book</a>
+			<a class="next" href="/projects/{{ .ProjectID }}/cover">Cover <span>→</span></a>
+		{{ else if eq .ActiveStep "cover" }}
+			<a class="btn" href="/projects/{{ .ProjectID }}/export.pdf">Export book</a>
+			<a id="cover-export" class="next{{ if not .CanExportCover }} disabled-action{{ end }}" {{ if .CanExportCover }}href="/projects/{{ .ProjectID }}/cover.pdf"{{ else }}aria-disabled="true" title="Enter a spine width first"{{ end }}>Export cover</a>
+		{{ else if eq .ActiveStep "assign" }}
+			<form id="auto-assign-form" class="assignment-action" method="post" action="/projects/{{ .ProjectID }}/assign/auto" hx-post="/projects/{{ .ProjectID }}/assign/auto" hx-target="#assignment-board" hx-swap="outerHTML" hx-disabled-elt="find button" hx-sync="#assignment-board:drop"><button class="btn" title="Rebuild all pages; replaces manual adjustments">Auto Assign</button></form>
+			{{ if .CanProceedToLayout }}<a class="next" href="/projects/{{ .ProjectID }}/layout">Layout <span>→</span></a>{{ else }}<button class="next" disabled>Layout <span>→</span></button>{{ end }}
+		{{ else if eq .ActiveStep "import" }}
+			{{ if .HasIncludedPhotos }}<form method="post" action="/projects/{{ .ProjectID }}/assign/initialize"><button class="next">Assign <span>→</span></button></form>{{ else }}<button class="next" disabled>Assign <span>→</span></button>{{ end }}
+		{{ else if .ProjectID }}<a class="next" href="/projects/{{ .ProjectID }}/import">Import <span>→</span></a>
+		{{ else }}<button class="next" disabled>Import <span>→</span></button>
+		{{ end }}
+	</div>
+</header>
+{{ end }}

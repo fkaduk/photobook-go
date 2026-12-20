@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Add your photos · Summer 2026</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="app-header">
+  <details class="project-wrap">
+    <summary class="project-picker">
+      <span class="project-mark">S</span>
+      <span class="project-copy"><span class="project-kicker">Project</span><span class="project-name">Summer 2026</span></span>
+      <span class="caret">⌄</span>
+    </summary>
+    <div class="project-menu">
+      <a href="#"><span>Summer 2026</span><span>24 pages</span></a>
+      <a href="#"><span>Family Christmas</span><span>32 pages</span></a>
+      <a href="#"><span>Leo's First Year</span><span>40 pages</span></a>
+      <a class="new" href="#"><span>＋ New project</span></a>
+    </div>
+  </details>
+  <nav class="workflow" aria-label="Book creation progress"><div class="steps"><a class="step done" href="index.html"><span class="step-dot">✓</span><span class="step-label">Setup</span></a><span class="step active"><span class="step-dot">2</span><span class="step-label">Import</span></span><span class="step disabled"><span class="step-dot">3</span><span class="step-label">Assign</span></span><span class="step disabled"><span class="step-dot">4</span><span class="step-label">Layout</span></span><span class="step disabled"><span class="step-dot">5</span><span class="step-label">Cover</span></span></div></nav>
+  <div class="header-right"><a class="next" href="assign.html">Assign <span>→</span></a></div>
+</header>
+
+
+<main class="page">
+  <section class="card import-list">
+    <div class="import-upload">
+      <div class="import-upload-mark">＋</div>
+      <div class="import-upload-copy"><strong>Add photos</strong><span>Drop JPG, JPEG, PNG, HEIC, HEIF, TIFF, WebP, AVIF, DNG, CR2, CR3, NEF, ARW, RAF, ORF, or RW2 photos here.</span></div>
+      <div class="import-upload-actions"><button class="btn primary">Choose photos</button><button class="btn ghost">Use demo photos</button></div>
+    </div>
+    <div class="import-toolbar">
+      <span><strong id="photo-count">8 photos</strong> · Star favorites before automatic assignment</span>
+      <div class="view-switch" role="group" aria-label="Photo view">
+        <input id="view-list" name="photo-view" type="radio" checked><label for="view-list">List</label>
+        <input id="view-gallery" name="photo-view" type="radio"><label for="view-gallery">Gallery</label>
+      </div>
+    </div>
+    <div class="photo-list">
+      <div class="photo-list-columns" aria-hidden="true"><span></span><div class="photo-columns-meta"><span>Photo</span><span>Dimensions</span><span>Size</span><span>Date</span></div><span>Status</span></div>
+      <div class="photo-row"><div class="photo-preview"><div class="photo-thumb"></div><label class="photo-star" title="Prioritize during automatic assignment"><input type="checkbox" checked aria-label="Star IMG_1842.JPG"><span aria-hidden="true"></span></label></div><div class="photo-meta"><strong>IMG_1842.JPG</strong><span>4032 × 3024</span><span>5.8 MB</span><span>18 Jul 2026</span></div><span class="photo-status">Ready</span></div>
+      <div class="photo-row"><div class="photo-preview"><div class="photo-thumb"></div><label class="photo-star" title="Prioritize during automatic assignment"><input type="checkbox" aria-label="Star IMG_1850.JPG"><span aria-hidden="true"></span></label></div><div class="photo-meta"><strong>IMG_1850.JPG</strong><span>4032 × 3024</span><span>6.1 MB</span><span>18 Jul 2026</span></div><span class="photo-status">Ready</span></div>
+      <div class="photo-row"><div class="photo-preview"><div class="photo-thumb"></div><label class="photo-star" title="Prioritize during automatic assignment"><input type="checkbox" checked aria-label="Star IMG_1879.JPG"><span aria-hidden="true"></span></label></div><div class="photo-meta"><strong>IMG_1879.JPG</strong><span>4032 × 3024</span><span>5.4 MB</span><span>19 Jul 2026</span></div><span class="photo-status">Ready</span></div>
+      <div class="photo-row"><div class="photo-preview"><div class="photo-thumb"></div><label class="photo-star" title="Prioritize during automatic assignment"><input type="checkbox" aria-label="Star IMG_1902.JPG"><span aria-hidden="true"></span></label></div><div class="photo-meta"><strong>IMG_1902.JPG</strong><span>1280 × 960</span><span>620 KB</span><span>19 Jul 2026</span></div><span class="photo-status review">Low resolution</span></div>
+      <div class="photo-row"><div class="photo-preview"><div class="photo-thumb"></div><label class="photo-star" title="Prioritize during automatic assignment"><input type="checkbox" aria-label="Star IMG_1928.JPG"><span aria-hidden="true"></span></label></div><div class="photo-meta"><strong>IMG_1928.JPG</strong><span>4032 × 3024</span><span>6.3 MB</span><span>20 Jul 2026</span></div><span class="photo-status">Ready</span></div>
+      <div class="photo-row"><div class="photo-preview"><div class="photo-thumb"></div><label class="photo-star" title="Prioritize during automatic assignment"><input type="checkbox" aria-label="Star IMG_1951.JPG"><span aria-hidden="true"></span></label></div><div class="photo-meta"><strong>IMG_1951.JPG</strong><span>4032 × 3024</span><span>5.6 MB</span><span>20 Jul 2026</span></div><div class="photo-statuses"><span class="photo-status">Ready</span><span class="photo-status excluded">Excluded</span></div></div>
+      <div class="photo-row"><div class="photo-preview"><div class="photo-thumb"></div><label class="photo-star" title="Prioritize during automatic assignment"><input type="checkbox" aria-label="Star IMG_1988.JPG"><span aria-hidden="true"></span></label></div><div class="photo-meta"><strong>IMG_1988.JPG</strong><span>4032 × 3024</span><span>4.7 MB</span><span>21 Jul 2026</span></div><span class="photo-status review">Possible duplicate</span></div>
+      <div class="photo-row"><div class="photo-preview"><div class="photo-thumb"></div><label class="photo-star" title="Prioritize during automatic assignment"><input type="checkbox" aria-label="Star IMG_2011.JPG"><span aria-hidden="true"></span></label></div><div class="photo-meta"><strong>IMG_2011.JPG</strong><span>4032 × 3024</span><span>5.9 MB</span><span>21 Jul 2026</span></div><span class="photo-status">Ready</span></div>
+    </div>
+  </section>
+</main>
+
+<script>
+  const photoCount = document.querySelector('#photo-count');
+  const photoList = document.querySelector('.photo-list');
+
+  photoList.querySelectorAll('.photo-row').forEach((row) => {
+    const name = row.querySelector('.photo-meta strong').textContent;
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'photo-remove';
+    remove.setAttribute('aria-label', `Remove ${name} from project`);
+    remove.setAttribute('title', 'Remove from project');
+    row.querySelector('.photo-preview').append(remove);
+  });
+
+  photoList.addEventListener('click', (event) => {
+    const remove = event.target.closest('.photo-remove');
+    if (!remove) return;
+
+    remove.closest('.photo-row').remove();
+    const count = photoList.querySelectorAll('.photo-row').length;
+    photoCount.textContent = `${count} ${count === 1 ? 'photo' : 'photos'}`;
+  });
+</script>
+</body>
+</html>

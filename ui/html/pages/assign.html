@@ -1,0 +1,56 @@
+{{ define "title" }}Photobook Go · {{ .ProjectName }} · Assign{{ end }}
+{{ define "main" }}
+<p class="import-errors" id="assignment-error" role="alert" hidden></p>
+{{ template "assignment-board" . }}
+<script src="/static/js/htmx.min.js" defer></script>
+<script src="/static/js/assign.js" defer></script>
+{{ end }}
+
+{{ define "assignment-board" }}
+<div id="assignment-board" data-project-id="{{ .ProjectID }}">
+	{{ if .Error }}<p class="import-errors" role="alert">{{ .Error }}</p>{{ end }}
+	{{ if .NeedsInitialization }}
+		<form class="assignment-action" method="post" action="/projects/{{ .ProjectID }}/assign/initialize" hx-post="/projects/{{ .ProjectID }}/assign/initialize" hx-trigger="load" hx-target="#assignment-board" hx-swap="outerHTML" hx-sync="#assignment-board:drop"><button class="btn primary">Build initial pages</button></form>
+	{{ end }}
+	<div class="assignment-toolbar"><span><strong>{{ len .Book.Pages }} {{ if eq (len .Book.Pages) 1 }}page{{ else }}pages{{ end }}</strong> · Grouped by capture time and location · Drag photos to move them</span></div>
+	<input form="auto-assign-form" type="hidden" name="density" value="{{ .Book.OrdinaryPhotosPerPage }}">
+	<section class="spread-grid" aria-label="Book spreads">
+		{{ range .Spreads }}
+			<article class="spread-card">
+				<div class="overview-spread{{ if not .Right }} standalone{{ end }}">
+					{{ template "assign-page" (bookPage .Left $.ProjectID) }}
+					{{ with .Right }}{{ template "assign-page" (bookPage . $.ProjectID) }}{{ end }}
+				</div>
+			</article>
+		{{ else }}<section class="card card-pad assignment-empty"><h1>Build your story</h1><p>No book pages yet. Import and include photos, then enter Assign to build the initial book.</p><a class="btn" href="/projects/{{ .ProjectID }}/import">Import photos</a></section>
+		{{ end }}
+	</section>
+	<section class="tray" id="unassigned-tray" aria-label="Unassigned photos">
+		<div class="tray-title"><strong>Photos</strong><span>{{ len .Book.UnassignedPhotos }} unassigned</span><small>Omitted photos stay in Import</small></div>
+		{{ range .Book.UnassignedPhotos }}{{ template "assignment-photo" (assignmentPhoto . true) }}{{ else }}<span class="tray-empty">All included photos are assigned.</span>{{ end }}
+	</section>
+</div>
+{{ if .IsHTMXFragment }}<div hx-swap-oob="outerHTML:#app-header">{{ template "app-header" . }}</div>{{ end }}
+{{ end }}
+
+{{ define "assign-page" }}
+<section class="book-page" data-page-id="{{ .Page.ID }}" aria-label="Page {{ .Page.Number }}">
+	<div class="book-page-head"><span>Page {{ .Page.Number }} · {{ len .Page.Photos }} photos</span><div class="book-page-actions"><form class="assignment-action" method="post" action="/projects/{{ .ProjectID }}/assign/pages/{{ .Page.ID }}/split" hx-post="/projects/{{ .ProjectID }}/assign/pages/{{ .Page.ID }}/split" hx-target="#assignment-board" hx-swap="outerHTML" hx-disabled-elt="find button" hx-sync="#assignment-board:drop"><button class="page-split" aria-label="Split page {{ .Page.Number }}" title="Split this page in two">Split</button></form><form class="assignment-action" method="post" action="/projects/{{ .ProjectID }}/assign/pages/{{ .Page.ID }}/remove" hx-post="/projects/{{ .ProjectID }}/assign/pages/{{ .Page.ID }}/remove" hx-target="#assignment-board" hx-swap="outerHTML" hx-disabled-elt="find button" hx-sync="#assignment-board:drop"><button class="page-remove" aria-label="Remove page {{ .Page.Number }}" title="Remove page; photos return to tray">×</button></form></div></div>
+	<div class="page-photos{{ if eq (len .Page.Photos) 1 }} single-photo{{ end }}">
+		{{ range .Page.Photos }}{{ template "assignment-photo" (assignmentPhoto . false) }}{{ else }}<span class="page-empty">Drop photo here</span>{{ end }}
+	</div>
+</section>
+{{ end }}
+
+{{ define "assignment-photo" }}
+{{ $data := . }}
+{{ with .Photo }}
+	<div class="assign-photo{{ if .Favorite }} favorite{{ end }}{{ if $data.IsInTray }} tray-photo{{ end }}" data-photo-id="{{ .ID }}">
+		<img src="/projects/{{ .ProjectID }}/photos/{{ .ID }}/thumbnail" alt="{{ .Filename }}" title="{{ .Filename }}" loading="lazy" draggable="true">
+		{{ if .Favorite }}<span class="assigned-favorite" title="Favorite: its own page on Auto Assign">★</span>{{ end }}
+		{{ if $data.IsInTray }}
+			<form class="assignment-action tray-hide" method="post" action="/projects/{{ .ProjectID }}/assign/photos/{{ .ID }}/omit" hx-post="/projects/{{ .ProjectID }}/assign/photos/{{ .ID }}/omit" hx-target="#assignment-board" hx-swap="outerHTML" hx-disabled-elt="find button" hx-sync="#assignment-board:drop"><button aria-label="Hide {{ .Filename }} from assignment" title="Hide from assignment"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></form>
+		{{ end }}
+	</div>
+{{ end }}
+{{ end }}

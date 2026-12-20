@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Finish the cover · Summer 2026</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="app-header">
+  <details class="project-wrap">
+    <summary class="project-picker">
+      <span class="project-mark">S</span>
+      <span class="project-copy"><span class="project-kicker">Project</span><span class="project-name">Summer 2026</span></span>
+      <span class="caret">⌄</span>
+    </summary>
+    <div class="project-menu">
+      <a href="#"><span>Summer 2026</span><span>24 pages</span></a>
+      <a href="#"><span>Family Christmas</span><span>32 pages</span></a>
+      <a href="#"><span>Leo's First Year</span><span>40 pages</span></a>
+      <a class="new" href="#"><span>＋ New project</span></a>
+    </div>
+  </details>
+  <nav class="workflow" aria-label="Book creation progress"><div class="steps"><a class="step done" href="index.html"><span class="step-dot">✓</span><span class="step-label">Setup</span></a><a class="step done" href="import.html"><span class="step-dot">✓</span><span class="step-label">Import</span></a><a class="step done" href="assign.html"><span class="step-dot">✓</span><span class="step-label">Assign</span></a><a class="step done" href="layouts.html"><span class="step-dot">✓</span><span class="step-label">Layout</span></a><span class="step active"><span class="step-dot">5</span><span class="step-label">Cover</span></span></div></nav>
+  <div class="header-right"><a class="btn" href="#">Export cover</a><a class="next" href="#">Export</a></div>
+</header>
+
+
+<main class="page">
+  <div class="cover-grid">
+    <section class="card card-pad">
+      <h2 class="section-title">Front cover</h2>
+      <div class="field"><label for="cover-style">Cover style</label><select id="cover-style" name="cover_style"><option selected>Basic</option></select></div>
+      <div class="field"><label for="cover-background">Cover background</label><select id="cover-background" name="cover_background"><option>Dark grey</option></select></div>
+      <div class="field"><label for="spine-thickness">Spine thickness</label><select id="spine-thickness" name="spine_thickness"><option>12 mm · automatic</option></select></div>
+      <div class="field">
+        <label>Front image</label>
+        <div class="cover-photo-choice">
+          <div class="cover-photo-thumb"></div>
+          <div class="cover-photo-copy"><strong>IMG_1842.JPG</strong><span>Selected photo</span></div>
+          <button class="btn" type="button" popovertarget="cover-photo-picker">Choose photo</button>
+        </div>
+      </div>
+      <div class="field"><label for="cover-text">Cover text</label><input id="cover-text" name="cover_text" value="Summer 2026"></div>
+      <div class="photo-popover" id="cover-photo-picker" popover>
+        <div class="photo-popover-head"><h2>Choose front image</h2><button class="btn ghost" type="button" popovertarget="cover-photo-picker" popovertargetaction="hide">Close</button></div>
+        <div class="photo-picker-grid">
+          <label class="picker-photo"><input type="radio" name="cover_photo" value="IMG_1842.JPG" checked><span class="picker-thumb"></span><span>IMG_1842.JPG</span></label>
+          <label class="picker-photo"><input type="radio" name="cover_photo" value="IMG_1850.JPG"><span class="picker-thumb"></span><span>IMG_1850.JPG</span></label>
+          <label class="picker-photo"><input type="radio" name="cover_photo" value="IMG_1879.JPG"><span class="picker-thumb"></span><span>IMG_1879.JPG</span></label>
+          <label class="picker-photo"><input type="radio" name="cover_photo" value="IMG_1902.JPG"><span class="picker-thumb"></span><span>IMG_1902.JPG</span></label>
+          <label class="picker-photo"><input type="radio" name="cover_photo" value="IMG_1928.JPG"><span class="picker-thumb"></span><span>IMG_1928.JPG</span></label>
+          <label class="picker-photo"><input type="radio" name="cover_photo" value="IMG_1951.JPG"><span class="picker-thumb"></span><span>IMG_1951.JPG</span></label>
+          <label class="picker-photo"><input type="radio" name="cover_photo" value="IMG_1988.JPG"><span class="picker-thumb"></span><span>IMG_1988.JPG</span></label>
+          <label class="picker-photo"><input type="radio" name="cover_photo" value="IMG_2011.JPG"><span class="picker-thumb"></span><span>IMG_2011.JPG</span></label>
+        </div>
+        <div class="photo-popover-actions"><button class="btn" type="button" popovertarget="cover-photo-picker" popovertargetaction="hide">Cancel</button><button class="btn primary" type="button" popovertarget="cover-photo-picker" popovertargetaction="hide">Use selected photo</button></div>
+      </div>
+    </section>
+    <section class="card cover-stage">
+      <div class="cover">
+        <div class="cover-side cover-back"></div>
+        <div class="spine"></div>
+        <div class="cover-side cover-front">
+          <div class="cover-title">Summer 2026</div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+</body>
+</html>
