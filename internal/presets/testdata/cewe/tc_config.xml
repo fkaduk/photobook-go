@@ -1,0 +1,2326 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- diese Datei enthaelt die notwendigen konfigurationen des clients -->
+<!-- Fehlkonfiguration kann dazu fuehren, dass das Programm unerwartetes Verhalten zeigt -->
+
+<!-- Alle Angaben in 10 mm. -->
+
+<tcconfig>
+<settings 
+customerlogo="custlogo.png"
+applicationlogo="applogo.png"
+updatelink="http://dls.photoprintit.com/pdf2book/6822/updates.xml"
+forcelanguage="de"
+ignore_missing_id="yes"
+ignore_missing_fbb="yes"
+darkbackground="no"
+app_title="CEWE FOTOBUCH Vorlagen Generator"
+joboptions_filename="CEWE_FOTOBUCH_v3.0.joboptions"
+customer_name="CEWE Fotoservice"
+min_x="555"
+min_y="180"
+>
+
+</settings>
+<basic_cover_templates>
+       <template name="A4_Upright_Hard" spinewidth="75"/>
+       <template name="A4_Across_Hard" spinewidth="75"/>
+	   <template name="A4_Upright_Soft" spinewidth="32"/>
+	   <template name="A4_Across_Soft" spinewidth="32"/>
+	   <template name="A5_Across_Hard" spinewidth="75"/>
+	   <template name="A5_Across_Soft" spinewidth="32"/>
+	   <template name="A6_Across_Soft" spinewidth="32"/>
+	   <template name="Quad_Hard" spinewidth="75"/>
+	   <template name="Quad_Soft" spinewidth="32"/>
+	   <template name="XL_Hard" spinewidth="75"/>
+	   <template name="XXL_Upright_Hard" spinewidth="75"/>
+	   <template name="XXL_Across_Hard" spinewidth="86"/>
+</basic_cover_templates> 
+<fonts>
+      <font usedby="toptext" style="b" size="15" color="100,100,100"/>
+      <font usedby="lsttext" size="12" color="0,0,0"/>
+	  <font usedby="pdltext" size="12" color="0,0,0"/>
+      <font usedby="albtext" style="bi" size="13" color="192,42,38"/>
+      <font usedby="btntext" style="b" size="13" color="192,42,38"/>
+</fonts>
+<keys>
+       <key id="1" path="" name="binding" title="$cover_title"/>
+       <key id="2" path="" name="paper" title="$paper_title" default="$paper_def"/>
+	   <key id="3" path="tcc:" name="albumsize" title="$type_title"/>
+	   <key id="4" path="spine" name="pages" title="$pages_title"/>
+</keys>
+<list>
+      <listentry key="1" type="0"/>
+      <listentry key="2" type="0"/>
+      <listentry key="3" type="0"/>
+      <listentry key="4" type="1"/>
+</list>
+<sorting>
+      <sortitem name="small_landscape" priority="1"/>
+	  <sortitem name="landscape" priority="2"/>
+      <sortitem name="large_landscape" priority="3"/>
+	  <sortitem name="square" priority="4"/>
+	  <sortitem name="large_square" priority="5"/>
+      <sortitem name="portrait" priority="6"/>
+	  <sortitem name="large_portrait" priority="7"/>
+	  <sortitem name="orientation_def" priority="3"/>
+      <sortitem name="paper_def" priority="1"/>
+	  <sortitem name="glossy" priority="2"/>
+	  <sortitem name="fotopaper" priority="3"/>
+	  <sortitem name="fotopaper-glossy" priority="4"/>
+	  <sortitem name="fotopaper-matte" priority="5"/>
+	  <sortitem name="matte_paper" priority="6"/>
+	  <sortitem name="hardcover" priority="1"/>
+	  <sortitem name="softcover" priority="2"/>
+</sorting>
+<common_var_texts>
+	  <vtext name="fronttext" text="$fronttext$"/>
+	  <vtext name="producttitle2" text="$PagesText$"/>
+	  <vtext name="producttitle3" text="$producttitle3$"/>
+	  <vtext name="title1" text="$title1$"/>
+	  <vtext name="subtitle1" text="$subtitle1$"/>
+	  <vtext name="text1" text="$text1$"/>
+	  <vtext name="subtitle2" text="$subtitle2$"/>
+	  <vtext name="text2" text="$text2$"/>
+	  <vtext name="bleed" text="$bleed$"/>
+	  <vtext name="bleedtext" text="$bleedtext$"/>
+	  <vtext name="finalsize" text="$finalsize$"/>
+	  <vtext name="finalsizetext" text="$finalsizetext$"/>
+	  <vtext name="designarea" text="$designarea$"/>
+	  <vtext name="designareatext" text="$designareatext$"/>
+	  <vtext name="subtitle3" text="$subtitle3$"/>
+	  <vtext name="text3" text="$text3a$ $JoboptionsFilename$ $text3b$"/>
+	  <vtext name="comment1" text="$comment1$"/>
+	  <vtext name="comment2" text="$comment2a$ $CustomerName$ $comment2b$"/>
+	  <vtext name="creasetext" text="$creasetext$"/>
+	  <vtext name="spinetext1" text="$spinetext1$"/>
+	  <vtext name="spinetext2" text="$spinetext2$ $PagesText$)"/>
+	  <vtext name="backtext" text="$backtext$"/>
+	  <vtext name="codetext1" text="$codetext1$"/>
+	  <vtext name="codetext2" text="$codetext2$"/>
+	  <vtext name="bleedpointer" text="$bleedpointer$"/>
+	  <vtext name="finalsizepointer" text="$finalsizepointer$"/>
+	  <vtext name="designareapointer" text="$designareapointer$"/>
+	  <vtext name="ctitle1" text="$ctitle1$"/>
+	  <vtext name="csubtitle1" text="$csubtitle1$"/>
+	  <vtext name="ctext2" text="$ctext2$"/>
+	  <vtext name="lastpage" text="$lastpage$"/>
+	  <vtext name="textsize_a4_across_content_producttitle" text="$textsize_a4_across_content_producttitle$"/>
+	  <vtext name="textsize_a4_across_content_title" text="$textsize_a4_across_content_title$"/>
+	  <vtext name="textsize_a4_across_content_subtitle" text="$textsize_a4_across_content_subtitle$"/>
+	  <vtext name="textsize_a4_across_content_text" text="$textsize_a4_across_content_text$"/>
+	  <vtext name="textsize_a4_across_content_pointer" text="$textsize_a4_across_content_pointer$"/>
+	  <vtext name="textsize_a4_across_cover_frontbacktext" text="$textsize_a4_across_cover_frontbacktext$"/>
+	  <vtext name="textsize_a4_across_cover_producttitle" text="$textsize_a4_across_cover_producttitle$"/>
+	  <vtext name="textsize_a4_across_cover_title" text="$textsize_a4_across_cover_title$"/>
+	  <vtext name="textsize_a4_across_cover_subtitle" text="$textsize_a4_across_cover_subtitle$"/>
+	  <vtext name="textsize_a4_across_cover_text" text="$textsize_a4_across_cover_text$"/>
+	  <vtext name="textsize_a4_across_cover_pointer" text="$textsize_a4_across_cover_pointer$"/>
+	  <vtext name="textsize_a4_across_cover_crease" text="$textsize_a4_across_cover_crease$"/>
+	  <vtext name="textsize_a4_across_cover_spine" text="$textsize_a4_across_cover_spine$"/>
+	  <vtext name="textsize_a4_across_cover_code" text="$textsize_a4_across_cover_code$"/>
+	  <vtext name="textsize_a4_upright_content_producttitle" text="$textsize_a4_upright_content_producttitle$"/>
+	  <vtext name="textsize_a4_upright_content_title" text="$textsize_a4_upright_content_title$"/>
+	  <vtext name="textsize_a4_upright_content_subtitle" text="$textsize_a4_upright_content_subtitle$"/>
+	  <vtext name="textsize_a4_upright_content_text" text="$textsize_a4_upright_content_text$"/>
+	  <vtext name="textsize_a4_upright_content_pointer" text="$textsize_a4_upright_content_pointer$"/>
+	  <vtext name="textsize_a4_upright_cover_frontbacktext" text="$textsize_a4_upright_cover_frontbacktext$"/>
+	  <vtext name="textsize_a4_upright_cover_producttitle" text="$textsize_a4_upright_cover_producttitle$"/>
+	  <vtext name="textsize_a4_upright_cover_title" text="$textsize_a4_upright_cover_title$"/>
+	  <vtext name="textsize_a4_upright_cover_subtitle" text="$textsize_a4_upright_cover_subtitle$"/>
+	  <vtext name="textsize_a4_upright_cover_text" text="$textsize_a4_upright_cover_text$"/>
+	  <vtext name="textsize_a4_upright_cover_pointer" text="$textsize_a4_upright_cover_pointer$"/>
+	  <vtext name="textsize_a4_upright_cover_crease" text="$textsize_a4_upright_cover_crease$"/>
+	  <vtext name="textsize_a4_upright_cover_spine" text="$textsize_a4_upright_cover_spine$"/>
+	  <vtext name="textsize_a4_upright_cover_code" text="$textsize_a4_upright_cover_code$"/>
+	  <vtext name="textsize_a5_across_content_producttitle" text="$textsize_a5_across_content_producttitle$"/>
+	  <vtext name="textsize_a5_across_content_title" text="$textsize_a5_across_content_title$"/>
+	  <vtext name="textsize_a5_across_content_subtitle" text="$textsize_a5_across_content_subtitle$"/>
+	  <vtext name="textsize_a5_across_content_text" text="$textsize_a5_across_content_text$"/>
+	  <vtext name="textsize_a5_across_content_pointer" text="$textsize_a5_across_content_pointer$"/>
+	  <vtext name="textsize_a5_across_cover_frontbacktext" text="$textsize_a5_across_cover_frontbacktext$"/>
+	  <vtext name="textsize_a5_across_cover_producttitle" text="$textsize_a5_across_cover_producttitle$"/>
+	  <vtext name="textsize_a5_across_cover_title" text="$textsize_a5_across_cover_title$"/>
+	  <vtext name="textsize_a5_across_cover_subtitle" text="$textsize_a5_across_cover_subtitle$"/>
+	  <vtext name="textsize_a5_across_cover_text" text="$textsize_a5_across_cover_text$"/>
+	  <vtext name="textsize_a5_across_cover_pointer" text="$textsize_a5_across_cover_pointer$"/>
+	  <vtext name="textsize_a5_across_cover_crease" text="$textsize_a5_across_cover_crease$"/>
+	  <vtext name="textsize_a5_across_cover_spine" text="$textsize_a5_across_cover_spine$"/>
+	  <vtext name="textsize_a5_across_cover_code" text="$textsize_a5_across_cover_code$"/>
+	  <vtext name="textsize_a6_across_content_producttitle" text="$textsize_a6_across_content_producttitle$"/>
+	  <vtext name="textsize_a6_across_content_title" text="$textsize_a6_across_content_title$"/>
+	  <vtext name="textsize_a6_across_content_subtitle" text="$textsize_a6_across_content_subtitle$"/>
+	  <vtext name="textsize_a6_across_content_text" text="$textsize_a6_across_content_text$"/>
+	  <vtext name="textsize_a6_across_content_pointer" text="$textsize_a6_across_content_pointer$"/>
+	  <vtext name="textsize_a6_across_cover_frontbacktext" text="$textsize_a6_across_cover_frontbacktext$"/>
+	  <vtext name="textsize_a6_across_cover_producttitle" text="$textsize_a6_across_cover_producttitle$"/>
+	  <vtext name="textsize_a6_across_cover_title" text="$textsize_a6_across_cover_title$"/>
+	  <vtext name="textsize_a6_across_cover_subtitle" text="$textsize_a6_across_cover_subtitle$"/>
+	  <vtext name="textsize_a6_across_cover_text" text="$textsize_a6_across_cover_text$"/>
+	  <vtext name="textsize_a6_across_cover_pointer" text="$textsize_a6_across_cover_pointer$"/>
+	  <vtext name="textsize_a6_across_cover_crease" text="$textsize_a6_across_cover_crease$"/>
+	  <vtext name="textsize_a6_across_cover_spine" text="$textsize_a6_across_cover_spine$"/>
+	  <vtext name="textsize_a6_across_cover_code" text="$textsize_a6_across_cover_code$"/>
+	  <vtext name="textsize_quad_content_producttitle" text="$textsize_quad_content_producttitle$"/>
+	  <vtext name="textsize_quad_content_title" text="$textsize_quad_content_title$"/>
+	  <vtext name="textsize_quad_content_subtitle" text="$textsize_quad_content_subtitle$"/>
+	  <vtext name="textsize_quad_content_text" text="$textsize_quad_content_text$"/>
+	  <vtext name="textsize_quad_content_pointer" text="$textsize_quad_content_pointer$"/>
+	  <vtext name="textsize_quad_cover_frontbacktext" text="$textsize_quad_cover_frontbacktext$"/>
+	  <vtext name="textsize_quad_cover_producttitle" text="$textsize_quad_cover_producttitle$"/>
+	  <vtext name="textsize_quad_cover_title" text="$textsize_quad_cover_title$"/>
+	  <vtext name="textsize_quad_cover_subtitle" text="$textsize_quad_cover_subtitle$"/>
+	  <vtext name="textsize_quad_cover_text" text="$textsize_quad_cover_text$"/>
+	  <vtext name="textsize_quad_cover_pointer" text="$textsize_quad_cover_pointer$"/>
+	  <vtext name="textsize_quad_cover_crease" text="$textsize_quad_cover_crease$"/>
+	  <vtext name="textsize_quad_cover_spine" text="$textsize_quad_cover_spine$"/>
+	  <vtext name="textsize_quad_cover_code" text="$textsize_quad_cover_code$"/>
+	  <vtext name="textsize_xl_content_producttitle" text="$textsize_xl_content_producttitle$"/>
+	  <vtext name="textsize_xl_content_title" text="$textsize_xl_content_title$"/>
+	  <vtext name="textsize_xl_content_subtitle" text="$textsize_xl_content_subtitle$"/>
+	  <vtext name="textsize_xl_content_text" text="$textsize_xl_content_text$"/>
+	  <vtext name="textsize_xl_content_pointer" text="$textsize_xl_content_pointer$"/>
+	  <vtext name="textsize_xl_cover_frontbacktext" text="$textsize_xl_cover_frontbacktext$"/>
+	  <vtext name="textsize_xl_cover_producttitle" text="$textsize_xl_cover_producttitle$"/>
+	  <vtext name="textsize_xl_cover_title" text="$textsize_xl_cover_title$"/>
+	  <vtext name="textsize_xl_cover_subtitle" text="$textsize_xl_cover_subtitle$"/>
+	  <vtext name="textsize_xl_cover_text" text="$textsize_xl_cover_text$"/>
+	  <vtext name="textsize_xl_cover_pointer" text="$textsize_xl_cover_pointer$"/>
+	  <vtext name="textsize_xl_cover_crease" text="$textsize_xl_cover_crease$"/>
+	  <vtext name="textsize_xl_cover_spine" text="$textsize_xl_cover_spine$"/>
+	  <vtext name="textsize_xl_cover_code" text="$textsize_xl_cover_code$"/>
+	  <vtext name="textsize_xxl_across_content_producttitle" text="$textsize_xxl_across_content_producttitle$"/>
+	  <vtext name="textsize_xxl_across_content_title" text="$textsize_xxl_across_content_title$"/>
+	  <vtext name="textsize_xxl_across_content_subtitle" text="$textsize_xxl_across_content_subtitle$"/>
+	  <vtext name="textsize_xxl_across_content_text" text="$textsize_xxl_across_content_text$"/>
+	  <vtext name="textsize_xxl_across_content_pointer" text="$textsize_xxl_across_content_pointer$"/>
+	  <vtext name="textsize_xxl_across_cover_frontbacktext" text="$textsize_xxl_across_cover_frontbacktext$"/>
+	  <vtext name="textsize_xxl_across_cover_producttitle" text="$textsize_xxl_across_cover_producttitle$"/>
+	  <vtext name="textsize_xxl_across_cover_title" text="$textsize_xxl_across_cover_title$"/>
+	  <vtext name="textsize_xxl_across_cover_subtitle" text="$textsize_xxl_across_cover_subtitle$"/>
+	  <vtext name="textsize_xxl_across_cover_text" text="$textsize_xxl_across_cover_text$"/>
+	  <vtext name="textsize_xxl_across_cover_pointer" text="$textsize_xxl_across_cover_pointer$"/>
+	  <vtext name="textsize_xxl_across_cover_crease" text="$textsize_xxl_across_cover_crease$"/>
+	  <vtext name="textsize_xxl_across_cover_spine" text="$textsize_xxl_across_cover_spine$"/>
+	  <vtext name="textsize_xxl_across_cover_code" text="$textsize_xxl_across_cover_code$"/>
+	  <vtext name="textsize_xxl_upright_content_producttitle" text="$textsize_xxl_upright_content_producttitle$"/>
+	  <vtext name="textsize_xxl_upright_content_title" text="$textsize_xxl_upright_content_title$"/>
+	  <vtext name="textsize_xxl_upright_content_subtitle" text="$textsize_xxl_upright_content_subtitle$"/>
+	  <vtext name="textsize_xxl_upright_content_text" text="$textsize_xxl_upright_content_text$"/>
+	  <vtext name="textsize_xxl_upright_content_pointer" text="$textsize_xxl_upright_content_pointer$"/>
+	  <vtext name="textsize_xxl_upright_cover_frontbacktext" text="$textsize_xxl_upright_cover_frontbacktext$"/>
+	  <vtext name="textsize_xxl_upright_cover_producttitle" text="$textsize_xxl_upright_cover_producttitle$"/>
+	  <vtext name="textsize_xxl_upright_cover_title" text="$textsize_xxl_upright_cover_title$"/>
+	  <vtext name="textsize_xxl_upright_cover_subtitle" text="$textsize_xxl_upright_cover_subtitle$"/>
+	  <vtext name="textsize_xxl_upright_cover_text" text="$textsize_xxl_upright_cover_text$"/>
+	  <vtext name="textsize_xxl_upright_cover_pointer" text="$textsize_xxl_upright_cover_pointer$"/>
+	  <vtext name="textsize_xxl_upright_cover_crease" text="$textsize_xxl_upright_cover_crease$"/>
+	  <vtext name="textsize_xxl_upright_cover_spine" text="$textsize_xxl_upright_cover_spine$"/>
+	  <vtext name="textsize_xxl_upright_cover_code" text="$textsize_xxl_upright_cover_code$"/>
+</common_var_texts>
+ 
+<fotobookdefinitions>
+<!-- A4 Fotobuch Hardcover mit gestaltbarem Cover = ALB15 -->
+  <album  name="ALB15" albumtitle="photobook_a4_hard" albumsize="portrait" albumlinkcontent="A4_Upright" albumlinkcover="A4_Upright_Hard">
+
+    <var_texts>
+	  <vtext name="producttitle1" text="$photobook_a4_hard$"/>
+	  <vtext name="ctext1" text="$ctext1a$ 26 $ctext1b$ 4 $ctext1c$ 202 $ctext1d$"/>
+	  <vtext name="lastpagetext" text="$lastpagetexta$ 26 $lastpagetextb$ 4 $lastpagetextc$ 202 $lastpagetextd$"/>
+	</var_texts>
+
+    <spines>
+      <spine pages="26" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="30" pagestext="26 $to$ 38 $pages$"/>
+      <spine pages="34" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="38" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="42" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="46" pagestext="42 $to$ 54 $pages$"/>
+      <spine pages="50" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="54" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="58" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="62" pagestext="58 $to$ 70 $pages$"/>
+      <spine pages="66" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="70" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="74" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="78" pagestext="74 $to$ 86 $pages$"/>
+      <spine pages="82" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="86" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="90" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="94" pagestext="90 $to$ 102 $pages$"/>
+      <spine pages="98" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="102" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="106" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="110" pagestext="106 $to$ 118 $pages$"/>
+      <spine pages="114" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="118" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="122" pagestext="122 $to$ 134 $pages$"/>
+	  <spine pages="126" pagestext="122 $to$ 134 $pages$"/>
+      <spine pages="130" pagestext="122 $to$ 134 $pages$"/>
+	  <spine pages="134" pagestext="122 $to$ 134 $pages$"/>
+	  <spine pages="138" pagestext="138 $to$ 150 $pages$"/>
+	  <spine pages="142" pagestext="138 $to$ 150 $pages$"/>
+      <spine pages="146" pagestext="138 $to$ 150 $pages$"/>
+	  <spine pages="150" pagestext="138 $to$ 150 $pages$"/>
+	  <spine pages="154" pagestext="154 $to$ 166 $pages$"/>
+	  <spine pages="158" pagestext="154 $to$ 166 $pages$"/>
+      <spine pages="162" pagestext="154 $to$ 166 $pages$"/>
+	  <spine pages="166" pagestext="154 $to$ 166 $pages$"/>
+	  <spine pages="170" pagestext="170 $to$ 182 $pages$"/>
+	  <spine pages="174" pagestext="170 $to$ 182 $pages$"/>
+      <spine pages="178" pagestext="170 $to$ 182 $pages$"/>
+	  <spine pages="182" pagestext="170 $to$ 182 $pages$"/>
+	  <spine pages="186" pagestext="186 $to$ 198 $pages$"/>
+	  <spine pages="190" pagestext="186 $to$ 198 $pages$"/>
+      <spine pages="194" pagestext="186 $to$ 198 $pages$"/>
+	  <spine pages="198" pagestext="186 $to$ 198 $pages$"/>
+	  <spine pages="202" pagestext="202 $pages$"/>
+    </spines>
+  </album>
+
+<!-- Luxusfotobuch A4 quer mit gestaltbarem HardCover = ALB35 -->
+  <album  name="ALB35" albumtitle="photobook_a4_hard_across" albumsize="landscape" albumlinkcontent="A4_Across" albumlinkcover="A4_Across_Hard">
+  
+    <var_texts>
+	  <vtext name="producttitle1" text="$photobook_a4_hard_across$"/>
+	  <vtext name="ctext1" text="$ctext1a$ 26 $ctext1b$ 4 $ctext1c$ 202 $ctext1d$"/>
+	  <vtext name="lastpagetext" text="$lastpagetexta$ 26 $lastpagetextb$ 4 $lastpagetextc$ 202 $lastpagetextd$"/>
+	</var_texts>
+
+    <spines>
+     <spine pages="26" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="30" pagestext="26 $to$ 38 $pages$"/>
+      <spine pages="34" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="38" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="42" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="46" pagestext="42 $to$ 54 $pages$"/>
+      <spine pages="50" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="54" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="58" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="62" pagestext="58 $to$ 70 $pages$"/>
+      <spine pages="66" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="70" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="74" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="78" pagestext="74 $to$ 86 $pages$"/>
+      <spine pages="82" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="86" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="90" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="94" pagestext="90 $to$ 102 $pages$"/>
+      <spine pages="98" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="102" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="106" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="110" pagestext="106 $to$ 118 $pages$"/>
+      <spine pages="114" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="118" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="122" pagestext="122 $to$ 134 $pages$"/>
+	  <spine pages="126" pagestext="122 $to$ 134 $pages$"/>
+      <spine pages="130" pagestext="122 $to$ 134 $pages$"/>
+	  <spine pages="134" pagestext="122 $to$ 134 $pages$"/>
+	  <spine pages="138" pagestext="138 $to$ 150 $pages$"/>
+	  <spine pages="142" pagestext="138 $to$ 150 $pages$"/>
+      <spine pages="146" pagestext="138 $to$ 150 $pages$"/>
+	  <spine pages="150" pagestext="138 $to$ 150 $pages$"/>
+	  <spine pages="154" pagestext="154 $to$ 166 $pages$"/>
+	  <spine pages="158" pagestext="154 $to$ 166 $pages$"/>
+      <spine pages="162" pagestext="154 $to$ 166 $pages$"/>
+	  <spine pages="166" pagestext="154 $to$ 166 $pages$"/>
+	  <spine pages="170" pagestext="170 $to$ 182 $pages$"/>
+	  <spine pages="174" pagestext="170 $to$ 182 $pages$"/>
+      <spine pages="178" pagestext="170 $to$ 182 $pages$"/>
+	  <spine pages="182" pagestext="170 $to$ 182 $pages$"/>
+	  <spine pages="186" pagestext="186 $to$ 198 $pages$"/>
+	  <spine pages="190" pagestext="186 $to$ 198 $pages$"/>
+      <spine pages="194" pagestext="186 $to$ 198 $pages$"/>
+	  <spine pages="198" pagestext="186 $to$ 198 $pages$"/>
+	  <spine pages="202" pagestext="202 $pages$"/>
+    </spines>
+  </album>
+
+<!-- Luxusfotobuch A4 quer mit gestaltbarem HardCover auf Hochgalnzpapier = ALB63 -->
+  <album  name="ALB63" albumtitle="photobook_a4_hard_across_glossy" albumsize="landscape" albumlinkcontent="A4_Across" albumlinkcover="A4_Across_Hard">
+  
+    <var_texts>
+	  <vtext name="producttitle1" text="$photobook_a4_hard_across_glossy$"/>
+	  <vtext name="ctext1" text="$ctext1a$ 26 $ctext1b$ 4 $ctext1c$ 154 $ctext1d$"/>
+	  <vtext name="lastpagetext" text="$lastpagetexta$ 26 $lastpagetextb$ 4 $lastpagetextc$ 154 $lastpagetextd$"/>
+	</var_texts>
+
+    <spines>
+      <spine pages="26" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="30" pagestext="26 $to$ 38 $pages$"/>
+      <spine pages="34" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="38" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="42" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="46" pagestext="42 $to$ 54 $pages$"/>
+      <spine pages="50" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="54" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="58" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="62" pagestext="58 $to$ 70 $pages$"/>
+      <spine pages="66" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="70" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="74" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="78" pagestext="74 $to$ 86 $pages$"/>
+      <spine pages="82" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="86" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="90" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="94" pagestext="90 $to$ 102 $pages$"/>
+      <spine pages="98" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="102" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="106" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="110" pagestext="106 $to$ 118 $pages$"/>
+      <spine pages="114" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="118" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="122" pagestext="122 $to$ 134 $pages$"/>
+	  <spine pages="126" pagestext="122 $to$ 134 $pages$"/>
+      <spine pages="130" pagestext="122 $to$ 134 $pages$"/>
+	  <spine pages="134" pagestext="122 $to$ 134 $pages$"/>
+	  <spine pages="138" pagestext="138 $to$ 150 $pages$"/>
+	  <spine pages="142" pagestext="138 $to$ 150 $pages$"/>
+      <spine pages="146" pagestext="138 $to$ 150 $pages$"/>
+	  <spine pages="150" pagestext="138 $to$ 150 $pages$"/>
+	  <spine pages="154" pagestext="154 $pages$"/>
+    </spines>
+  </album>
+
+<!-- CEWE Fotobuch A4 quer auf Fotopapier mit gestaltbarem HardCover = ALB41 -->
+  <album  name="ALB41" albumtitle="photobook_a4_hard_across_photopaper" albumsize="landscape" albumlinkcontent="A4_Across" albumlinkcover="A4_Across_Hard">
+  
+    <var_texts>
+	  <vtext name="producttitle1" text="$photobook_a4_hard_across_photopaper$"/>
+	  <vtext name="ctext1" text="$ctext1a$ 26 $ctext1b$ 4 $ctext1c$ 130 $ctext1d$"/>
+	  <vtext name="lastpagetext" text="$lastpagetexta$ 26 $lastpagetextb$ 4 $lastpagetextc$ 130 $lastpagetextd$"/>
+	</var_texts>
+
+    <spines>
+      <spine pages="26" pagestext="26 $pages$"/>
+	  <spine pages="30" pagestext="30 $pages$"/>
+      <spine pages="34" pagestext="34 $pages$"/>
+	  <spine pages="38" pagestext="38 $pages$"/>
+	  <spine pages="42" pagestext="42 $pages$"/>
+	  <spine pages="46" pagestext="46 $pages$"/>
+      <spine pages="50" pagestext="50 $pages$"/>
+	  <spine pages="54" pagestext="54 $pages$"/>
+	  <spine pages="58" pagestext="58 $pages$"/>
+	  <spine pages="62" pagestext="62 $pages$"/>
+      <spine pages="66" pagestext="66 $pages$"/>
+	  <spine pages="70" pagestext="70 $pages$"/>
+	  <spine pages="74" pagestext="74 $pages$"/>
+	  <spine pages="78" pagestext="78 $pages$"/>
+      <spine pages="82" pagestext="82 $pages$"/>
+	  <spine pages="86" pagestext="86 $pages$"/>
+	  <spine pages="90" pagestext="90 $pages$"/>
+	  <spine pages="94" pagestext="94 $pages$"/>
+      <spine pages="98" pagestext="98 $pages$"/>
+	  <spine pages="102" pagestext="102 $pages$"/>
+	  <spine pages="106" pagestext="106 $pages$"/>
+	  <spine pages="110" pagestext="110 $pages$"/>
+      <spine pages="114" pagestext="114 $pages$"/>
+	  <spine pages="118" pagestext="118 $pages$"/>
+	  <spine pages="122" pagestext="122 $pages$"/>
+	  <spine pages="126" pagestext="126 $pages$"/>
+      <spine pages="130" pagestext="130 $pages$"/>
+    </spines>
+  </album>
+
+<!-- A4 Panorama HardCover auf Hochglanzfotopapier = ALB74 -->
+  <album  name="ALB74" albumtitle="photobook_a4_hard_across_photopaper_glossy" albumsize="landscape" albumlinkcontent="A4_Across" albumlinkcover="A4_Across_Hard">
+  
+    <var_texts>
+	  <vtext name="producttitle1" text="$photobook_a4_hard_across_photopaper_glossy$"/>
+	  <vtext name="ctext1" text="$ctext1a$ 26 $ctext1b$ 4 $ctext1c$ 130 $ctext1d$"/>
+	  <vtext name="lastpagetext" text="$lastpagetexta$ 26 $lastpagetextb$ 4 $lastpagetextc$ 130 $lastpagetextd$"/>
+	</var_texts>
+
+    <spines>
+      <spine pages="26" pagestext="26 $pages$"/>
+	  <spine pages="30" pagestext="30 $pages$"/>
+      <spine pages="34" pagestext="34 $pages$"/>
+	  <spine pages="38" pagestext="38 $pages$"/>
+	  <spine pages="42" pagestext="42 $pages$"/>
+	  <spine pages="46" pagestext="46 $pages$"/>
+      <spine pages="50" pagestext="50 $pages$"/>
+	  <spine pages="54" pagestext="54 $pages$"/>
+	  <spine pages="58" pagestext="58 $pages$"/>
+	  <spine pages="62" pagestext="62 $pages$"/>
+      <spine pages="66" pagestext="66 $pages$"/>
+	  <spine pages="70" pagestext="70 $pages$"/>
+	  <spine pages="74" pagestext="74 $pages$"/>
+	  <spine pages="78" pagestext="78 $pages$"/>
+      <spine pages="82" pagestext="82 $pages$"/>
+	  <spine pages="86" pagestext="86 $pages$"/>
+	  <spine pages="90" pagestext="90 $pages$"/>
+	  <spine pages="94" pagestext="94 $pages$"/>
+      <spine pages="98" pagestext="98 $pages$"/>
+	  <spine pages="102" pagestext="102 $pages$"/>
+	  <spine pages="106" pagestext="106 $pages$"/>
+	  <spine pages="110" pagestext="110 $pages$"/>
+      <spine pages="114" pagestext="114 $pages$"/>
+	  <spine pages="118" pagestext="118 $pages$"/>
+	  <spine pages="122" pagestext="122 $pages$"/>
+	  <spine pages="126" pagestext="126 $pages$"/>
+      <spine pages="130" pagestext="130 $pages$"/>
+    </spines>
+  </album>
+
+<!-- A4 Fotobuch Hardcover mit gestaltbarem Cover auf Hochglanzpapier = ALB62 --> 
+  <album  name="ALB62" albumtitle="photobook_a4_hard_glossy" albumsize="portrait" albumlinkcontent="A4_Upright" albumlinkcover="A4_Upright_Hard">
+  
+    <var_texts>
+	  <vtext name="producttitle1" text="$photobook_a4_hard_glossy$"/>
+	  <vtext name="ctext1" text="$ctext1a$ 26 $ctext1b$ 4 $ctext1c$ 154 $ctext1d$"/>
+	  <vtext name="lastpagetext" text="$lastpagetexta$ 26 $lastpagetextb$ 4 $lastpagetextc$ 154 $lastpagetextd$"/>
+	</var_texts>
+
+    <spines>
+      <spine pages="26" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="30" pagestext="26 $to$ 38 $pages$"/>
+      <spine pages="34" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="38" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="42" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="46" pagestext="42 $to$ 54 $pages$"/>
+      <spine pages="50" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="54" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="58" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="62" pagestext="58 $to$ 70 $pages$"/>
+      <spine pages="66" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="70" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="74" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="78" pagestext="74 $to$ 86 $pages$"/>
+      <spine pages="82" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="86" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="90" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="94" pagestext="90 $to$ 102 $pages$"/>
+      <spine pages="98" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="102" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="106" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="110" pagestext="106 $to$ 118 $pages$"/>
+      <spine pages="114" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="118" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="122" pagestext="122 $to$ 134 $pages$"/>
+	  <spine pages="126" pagestext="122 $to$ 134 $pages$"/>
+      <spine pages="130" pagestext="122 $to$ 134 $pages$"/>
+	  <spine pages="134" pagestext="122 $to$ 134 $pages$"/>
+	  <spine pages="138" pagestext="138 $to$ 150 $pages$"/>
+	  <spine pages="142" pagestext="138 $to$ 150 $pages$"/>
+      <spine pages="146" pagestext="138 $to$ 150 $pages$"/>
+	  <spine pages="150" pagestext="138 $to$ 150 $pages$"/>
+	  <spine pages="154" pagestext="154 $pages$"/>
+    </spines>
+  </album>
+
+<!-- A4 Fotobuch Hardcover auf Fotopapier = ALB72 -->  
+  <album  name="ALB72" albumtitle="photobook_a4_hard_photopaper" albumsize="portrait" albumlinkcontent="A4_Upright" albumlinkcover="A4_Upright_Hard">
+
+    <var_texts>
+	  <vtext name="producttitle1" text="$photobook_a4_hard_photopaper$"/>
+	  <vtext name="ctext1" text="$ctext1a$ 26 $ctext1b$ 4 $ctext1c$ 130 $ctext1d$"/>
+	  <vtext name="lastpagetext" text="$lastpagetexta$ 26 $lastpagetextb$ 4 $lastpagetextc$ 130 $lastpagetextd$"/>
+	</var_texts>
+
+  <spines>
+     <spine pages="26" pagestext="26 $pages$"/>
+	  <spine pages="30" pagestext="30 $pages$"/>
+      <spine pages="34" pagestext="34 $pages$"/>
+	  <spine pages="38" pagestext="38 $pages$"/>
+	  <spine pages="42" pagestext="42 $pages$"/>
+	  <spine pages="46" pagestext="46 $pages$"/>
+      <spine pages="50" pagestext="50 $pages$"/>
+	  <spine pages="54" pagestext="54 $pages$"/>
+	  <spine pages="58" pagestext="58 $pages$"/>
+	  <spine pages="62" pagestext="62 $pages$"/>
+      <spine pages="66" pagestext="66 $pages$"/>
+	  <spine pages="70" pagestext="70 $pages$"/>
+	  <spine pages="74" pagestext="74 $pages$"/>
+	  <spine pages="78" pagestext="78 $pages$"/>
+      <spine pages="82" pagestext="82 $pages$"/>
+	  <spine pages="86" pagestext="86 $pages$"/>
+	  <spine pages="90" pagestext="90 $pages$"/>
+	  <spine pages="94" pagestext="94 $pages$"/>
+      <spine pages="98" pagestext="98 $pages$"/>
+	  <spine pages="102" pagestext="102 $pages$"/>
+	  <spine pages="106" pagestext="106 $pages$"/>
+	  <spine pages="110" pagestext="110 $pages$"/>
+      <spine pages="114" pagestext="114 $pages$"/>
+	  <spine pages="118" pagestext="118 $pages$"/>
+	  <spine pages="122" pagestext="122 $pages$"/>
+	  <spine pages="126" pagestext="126 $pages$"/>
+      <spine pages="130" pagestext="130 $pages$"/>
+    </spines>
+  </album>
+
+<!-- A4 Fotobuch Hardcover auf Hochglanzfotopapier = ALB73 --> 
+  <album  name="ALB73" albumtitle="photobook_a4_hard_photopaper_glossy" albumsize="portrait" albumlinkcontent="A4_Upright" albumlinkcover="A4_Upright_Hard">
+
+    <var_texts>
+	  <vtext name="producttitle1" text="$photobook_a4_hard_photopaper_glossy$"/>
+	  <vtext name="ctext1" text="$ctext1a$ 26 $ctext1b$ 4 $ctext1c$ 130 $ctext1d$"/>
+	  <vtext name="lastpagetext" text="$lastpagetexta$ 26 $lastpagetextb$ 4 $lastpagetextc$ 130 $lastpagetextd$"/>
+	</var_texts>
+
+    <spines>
+      <spine pages="26" pagestext="26 $pages$"/>
+	  <spine pages="30" pagestext="30 $pages$"/>
+      <spine pages="34" pagestext="34 $pages$"/>
+	  <spine pages="38" pagestext="38 $pages$"/>
+	  <spine pages="42" pagestext="42 $pages$"/>
+	  <spine pages="46" pagestext="46 $pages$"/>
+      <spine pages="50" pagestext="50 $pages$"/>
+	  <spine pages="54" pagestext="54 $pages$"/>
+	  <spine pages="58" pagestext="58 $pages$"/>
+	  <spine pages="62" pagestext="62 $pages$"/>
+      <spine pages="66" pagestext="66 $pages$"/>
+	  <spine pages="70" pagestext="70 $pages$"/>
+	  <spine pages="74" pagestext="74 $pages$"/>
+	  <spine pages="78" pagestext="78 $pages$"/>
+      <spine pages="82" pagestext="82 $pages$"/>
+	  <spine pages="86" pagestext="86 $pages$"/>
+	  <spine pages="90" pagestext="90 $pages$"/>
+	  <spine pages="94" pagestext="94 $pages$"/>
+      <spine pages="98" pagestext="98 $pages$"/>
+	  <spine pages="102" pagestext="102 $pages$"/>
+	  <spine pages="106" pagestext="106 $pages$"/>
+	  <spine pages="110" pagestext="110 $pages$"/>
+      <spine pages="114" pagestext="114 $pages$"/>
+	  <spine pages="118" pagestext="118 $pages$"/>
+	  <spine pages="122" pagestext="122 $pages$"/>
+	  <spine pages="126" pagestext="126 $pages$"/>
+      <spine pages="130" pagestext="130 $pages$"/>
+    </spines>
+  </album>
+
+<!-- A4 Fotobuch Softcover mit gestaltbarem Cover = ALB14 --> 
+  <album  name="ALB14" albumtitle="photobook_a4_soft" albumsize="portrait" albumlinkcontent="A4_Upright" albumlinkcover="A4_Upright_Soft">
+  
+    <var_texts>
+	  <vtext name="producttitle1" text="$photobook_a4_soft$"/>
+	  <vtext name="ctext1" text="$ctext1a$ 26 $ctext1b$ 4 $ctext1c$ 130 $ctext1d$"/>
+	  <vtext name="lastpagetext" text="$lastpagetexta$ 26 $lastpagetextb$ 4 $lastpagetextc$ 130 $lastpagetextd$"/>
+	</var_texts>
+
+    <spines>
+ <spine pages="26" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="30" pagestext="26 $to$ 38 $pages$"/>
+      <spine pages="34" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="38" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="42" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="46" pagestext="42 $to$ 54 $pages$"/>
+      <spine pages="50" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="54" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="58" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="62" pagestext="58 $to$ 70 $pages$"/>
+      <spine pages="66" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="70" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="74" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="78" pagestext="74 $to$ 86 $pages$"/>
+      <spine pages="82" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="86" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="90" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="94" pagestext="90 $to$ 102 $pages$"/>
+      <spine pages="98" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="102" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="106" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="110" pagestext="106 $to$ 118 $pages$"/>
+      <spine pages="114" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="118" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="122" pagestext="122 $to$ 134 $pages$"/>
+	  <spine pages="126" pagestext="122 $to$ 134 $pages$"/>
+	  <spine pages="130" pagestext="130 $pages$"/>
+    </spines>
+  </album>
+
+<!-- A4 Panorama mit gestaltbarem Softcover = ALB76 -->
+  <album  name="ALB76" albumtitle="photobook_a4_soft_across" albumsize="landscape" albumlinkcontent="A4_Across" albumlinkcover="A4_Across_Soft">
+  
+    <var_texts>
+	  <vtext name="producttitle1" text="$photobook_a4_soft_across$"/>
+	  <vtext name="ctext1" text="$ctext1a$ 26 $ctext1b$ 4 $ctext1c$ 130 $ctext1d$"/>
+	  <vtext name="lastpagetext" text="$lastpagetexta$ 26 $lastpagetextb$ 4 $lastpagetextc$ 130 $lastpagetextd$"/>
+	</var_texts>
+
+    <spines>
+ <spine pages="26" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="30" pagestext="26 $to$ 38 $pages$"/>
+      <spine pages="34" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="38" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="42" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="46" pagestext="42 $to$ 54 $pages$"/>
+      <spine pages="50" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="54" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="58" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="62" pagestext="58 $to$ 70 $pages$"/>
+      <spine pages="66" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="70" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="74" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="78" pagestext="74 $to$ 86 $pages$"/>
+      <spine pages="82" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="86" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="90" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="94" pagestext="90 $to$ 102 $pages$"/>
+      <spine pages="98" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="102" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="106" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="110" pagestext="106 $to$ 118 $pages$"/>
+      <spine pages="114" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="118" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="122" pagestext="122 $to$ 134 $pages$"/>
+	  <spine pages="126" pagestext="122 $to$ 134 $pages$"/>
+      <spine pages="130" pagestext="122 $to$ 134 $pages$"/>
+    </spines>
+  </album>
+
+<!-- CEWE FOTOBUCH Compact Panorama Hardcover bis 74 Seiten = ALB45 -->  
+  <album  name="ALB45" albumtitle="photobook_a5_hard_across" albumsize="small_landscape" albumlinkcontent="A5_Across" albumlinkcover="A5_Across_Hard">
+
+    <var_texts>
+	  <vtext name="producttitle1" text="$photobook_a5_hard_across$"/>
+	  <vtext name="ctext1" text="$ctext1a$ 26 $ctext1b$ 4 $ctext1c$ 202 $ctext1d$"/>
+	  <vtext name="lastpagetext" text="$lastpagetexta$ 26 $lastpagetextb$ 4 $lastpagetextc$ 202 $lastpagetextd$"/>
+	</var_texts>
+
+	<spines>
+	  <spine pages="26" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="30" pagestext="26 $to$ 38 $pages$"/>
+      <spine pages="34" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="38" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="42" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="46" pagestext="42 $to$ 54 $pages$"/>
+      <spine pages="50" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="54" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="58" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="62" pagestext="58 $to$ 70 $pages$"/>
+      <spine pages="66" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="70" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="74" pagestext="74 $to$ 86 $pages$"/>	  
+	  <spine pages="78" pagestext="74 $to$ 86 $pages$"/>
+      <spine pages="82" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="86" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="90" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="94" pagestext="90 $to$ 102 $pages$"/>
+      <spine pages="98" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="102" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="106" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="110" pagestext="106 $to$ 118 $pages$"/>
+      <spine pages="114" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="118" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="122" pagestext="122 $to$ 134 $pages$"/>
+	  <spine pages="126" pagestext="122 $to$ 134 $pages$"/>
+      <spine pages="130" pagestext="122 $to$ 134 $pages$"/>
+	  <spine pages="134" pagestext="122 $to$ 134 $pages$"/>
+	  <spine pages="138" pagestext="138 $to$ 150 $pages$"/>
+	  <spine pages="142" pagestext="138 $to$ 150 $pages$"/>
+      <spine pages="146" pagestext="138 $to$ 150 $pages$"/>
+	  <spine pages="150" pagestext="138 $to$ 150 $pages$"/>
+	  <spine pages="154" pagestext="154 $to$ 166 $pages$"/>
+	  <spine pages="158" pagestext="154 $to$ 166 $pages$"/>
+      <spine pages="162" pagestext="154 $to$ 166 $pages$"/>
+	  <spine pages="166" pagestext="154 $to$ 166 $pages$"/>
+	  <spine pages="170" pagestext="170 $to$ 182 $pages$"/>
+	  <spine pages="174" pagestext="170 $to$ 182 $pages$"/>
+      <spine pages="178" pagestext="170 $to$ 182 $pages$"/>
+	  <spine pages="182" pagestext="170 $to$ 182 $pages$"/>
+	  <spine pages="186" pagestext="186 $to$ 198 $pages$"/>
+	  <spine pages="190" pagestext="186 $to$ 198 $pages$"/>
+      <spine pages="194" pagestext="186 $to$ 198 $pages$"/>
+	  <spine pages="198" pagestext="186 $to$ 198 $pages$"/>
+	  <spine pages="202" pagestext="202 $pages$"/>
+	  
+    </spines>
+  </album>
+
+<!-- Compact Panorama Hardcover auf Fotopapier = ALB71 -->
+  <album  name="ALB71" albumtitle="photobook_a5_hard_across_photopaper" albumsize="small_landscape" albumlinkcontent="A5_Across" albumlinkcover="A5_Across_Hard">
+  
+    <var_texts>
+	  <vtext name="producttitle1" text="$photobook_a5_hard_across_photopaper$"/>
+	  <vtext name="ctext1" text="$ctext1a$ 26 $ctext1b$ 4 $ctext1c$ 130 $ctext1d$"/>
+	  <vtext name="lastpagetext" text="$lastpagetexta$ 26 $lastpagetextb$ 4 $lastpagetextc$ 130 $lastpagetextd$"/>
+	</var_texts>
+
+    <spines>
+      <spine pages="26" pagestext="26 $pages$"/>
+	  <spine pages="30" pagestext="30 $pages$"/>
+      <spine pages="34" pagestext="34 $pages$"/>
+	  <spine pages="38" pagestext="38 $pages$"/>
+	  <spine pages="42" pagestext="42 $pages$"/>
+	  <spine pages="46" pagestext="46 $pages$"/>
+      <spine pages="50" pagestext="50 $pages$"/>
+	  <spine pages="54" pagestext="54 $pages$"/>
+	  <spine pages="58" pagestext="58 $pages$"/>
+	  <spine pages="62" pagestext="62 $pages$"/>
+      <spine pages="66" pagestext="66 $pages$"/>
+	  <spine pages="70" pagestext="70 $pages$"/>
+	  <spine pages="74" pagestext="74 $pages$"/>	  
+	  <spine pages="78" pagestext="78 $pages$"/>
+      <spine pages="82" pagestext="82 $pages$"/>
+	  <spine pages="86" pagestext="86 $pages$"/>
+	  <spine pages="90" pagestext="90 $pages$"/>
+	  <spine pages="94" pagestext="94 $pages$"/>
+      <spine pages="98" pagestext="98 $pages$"/>
+	  <spine pages="102" pagestext="102 $pages$"/>
+	  <spine pages="106" pagestext="106 $pages$"/>
+	  <spine pages="110" pagestext="110 $pages$"/>
+      <spine pages="114" pagestext="114 $pages$"/>
+	  <spine pages="118" pagestext="118 $pages$"/>
+	  <spine pages="122" pagestext="122 $pages$"/>
+	  <spine pages="126" pagestext="126 $pages$"/>
+	  <spine pages="130" pagestext="130 $pages$"/>
+	  
+    </spines>
+  </album>
+  
+<!-- CEWE FOTOBUCH Compact Panorama Softcover bis 74 Seiten = ALB44 -->
+  <album  name="ALB44" albumtitle="photobook_a5_soft_across" albumsize="small_landscape" albumlinkcontent="A5_Across" albumlinkcover="A5_Across_Soft">
+  
+    <var_texts>
+	  <vtext name="producttitle1" text="$photobook_a5_soft_across$"/>
+	  <vtext name="ctext1" text="$ctext1a$ 26 $ctext1b$ 4 $ctext1c$ 74 $ctext1d$"/>
+	  <vtext name="lastpagetext" text="$lastpagetexta$ 26 $lastpagetextb$ 4 $lastpagetextc$ 74 $lastpagetextd$"/>
+	</var_texts>
+
+    <spines>
+	  <spine pages="26" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="30" pagestext="26 $to$ 38 $pages$"/>
+      <spine pages="34" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="38" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="42" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="46" pagestext="42 $to$ 54 $pages$"/>
+      <spine pages="50" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="54" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="58" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="62" pagestext="58 $to$ 70 $pages$"/>
+      <spine pages="66" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="70" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="74" pagestext="74 $pages$"/>
+    </spines>
+  </album>
+
+<!-- Quad Fotobuch Hardcover mit gestaltbarem Cover = ALB17-->
+  <album  name="ALB17" albumtitle="photobook_quad_hard" albumsize="square" albumlinkcontent="Quad" albumlinkcover="Quad_Hard">
+  
+    <var_texts>
+	  <vtext name="producttitle1" text="$photobook_quad_hard$"/>
+	  <vtext name="ctext1" text="$ctext1a$ 26 $ctext1b$ 4 $ctext1c$ 202 $ctext1d$"/>
+	  <vtext name="lastpagetext" text="$lastpagetexta$ 26 $lastpagetextb$ 4 $lastpagetextc$ 202 $lastpagetextd$"/>
+	</var_texts>
+
+    <spines>
+      <spine pages="26" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="30" pagestext="26 $to$ 38 $pages$"/>
+      <spine pages="34" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="38" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="42" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="46" pagestext="42 $to$ 54 $pages$"/>
+      <spine pages="50" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="54" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="58" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="62" pagestext="58 $to$ 70 $pages$"/>
+      <spine pages="66" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="70" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="74" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="78" pagestext="74 $to$ 86 $pages$"/>
+      <spine pages="82" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="86" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="90" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="94" pagestext="90 $to$ 102 $pages$"/>
+      <spine pages="98" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="102" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="106" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="110" pagestext="106 $to$ 118 $pages$"/>
+      <spine pages="114" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="118" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="122" pagestext="122 $to$ 134 $pages$"/>
+	  <spine pages="126" pagestext="122 $to$ 134 $pages$"/>
+      <spine pages="130" pagestext="122 $to$ 134 $pages$"/>	  
+	  <spine pages="134" pagestext="122 $to$ 134 $pages$"/>
+	  <spine pages="138" pagestext="138 $to$ 150 $pages$"/>
+	  <spine pages="142" pagestext="138 $to$ 150 $pages$"/>
+      <spine pages="146" pagestext="138 $to$ 150 $pages$"/>
+	  <spine pages="150" pagestext="138 $to$ 150 $pages$"/>
+	  <spine pages="154" pagestext="154 $to$ 166 $pages$"/>
+	  <spine pages="158" pagestext="154 $to$ 166 $pages$"/>
+      <spine pages="162" pagestext="154 $to$ 166 $pages$"/>
+	  <spine pages="166" pagestext="154 $to$ 166 $pages$"/>
+	  <spine pages="170" pagestext="170 $to$ 182 $pages$"/>
+	  <spine pages="174" pagestext="170 $to$ 182 $pages$"/>
+      <spine pages="178" pagestext="170 $to$ 182 $pages$"/>
+	  <spine pages="182" pagestext="170 $to$ 182 $pages$"/>
+	  <spine pages="186" pagestext="186 $to$ 198 $pages$"/>
+	  <spine pages="190" pagestext="186 $to$ 198 $pages$"/>
+      <spine pages="194" pagestext="186 $to$ 198 $pages$"/>
+	  <spine pages="198" pagestext="186 $to$ 198 $pages$"/>
+	  <spine pages="202" pagestext="202 $pages$"/>
+
+
+    </spines>
+  </album>
+
+<!-- CEWE Fotobuch quadratisch auf Fotopapier mit gestaltbarem HardCover = ALB40 -->
+  <album  name="ALB40" albumtitle="photobook_quad_hard_photopaper" albumsize="square" albumlinkcontent="Quad" albumlinkcover="Quad_Hard">
+  
+    <var_texts>
+	  <vtext name="producttitle1" text="$photobook_quad_hard_photopaper$"/>
+	  <vtext name="ctext1" text="$ctext1a$ 26 $ctext1b$ 4 $ctext1c$ 130 $ctext1d$"/>
+	  <vtext name="lastpagetext" text="$lastpagetexta$ 26 $lastpagetextb$ 4 $lastpagetextc$ 130 $lastpagetextd$"/>
+	</var_texts>
+
+    <spines>
+	  <spine pages="26" pagestext="26 $pages$"/>
+	  <spine pages="30" pagestext="30 $pages$"/>
+      <spine pages="34" pagestext="34 $pages$"/>
+	  <spine pages="38" pagestext="38 $pages$"/>
+	  <spine pages="42" pagestext="42 $pages$"/>
+	  <spine pages="46" pagestext="46 $pages$"/>
+      <spine pages="50" pagestext="50 $pages$"/>
+	  <spine pages="54" pagestext="54 $pages$"/>
+	  <spine pages="58" pagestext="58 $pages$"/>
+	  <spine pages="62" pagestext="62 $pages$"/>
+      <spine pages="66" pagestext="66 $pages$"/>
+	  <spine pages="70" pagestext="70 $pages$"/>
+	  <spine pages="74" pagestext="74 $pages$"/>
+	  <spine pages="78" pagestext="78 $pages$"/>
+      <spine pages="82" pagestext="82 $pages$"/>
+	  <spine pages="86" pagestext="86 $pages$"/>
+	  <spine pages="90" pagestext="90 $pages$"/>
+	  <spine pages="94" pagestext="94 $pages$"/>
+      <spine pages="98" pagestext="98 $pages$"/>	  
+	  <spine pages="102" pagestext="102 $pages$"/>
+	  <spine pages="106" pagestext="106 $pages$"/>
+	  <spine pages="110" pagestext="110 $pages$"/>
+      <spine pages="114" pagestext="114 $pages$"/>
+	  <spine pages="118" pagestext="118 $pages$"/>
+	  <spine pages="122" pagestext="122 $pages$"/>
+	  <spine pages="126" pagestext="126 $pages$"/>
+	  <spine pages="130" pagestext="130 $pages$"/>
+	  
+    </spines>
+  </album>
+
+<!-- Quad Fotobuch Softcover mit gestaltbarem Cover = ALB16 -->
+  <album  name="ALB16" albumtitle="photobook_quad_soft" albumsize="square" albumlinkcontent="Quad" albumlinkcover="Quad_Soft">
+  
+    <var_texts>
+	  <vtext name="producttitle1" text="$photobook_quad_soft$"/>
+	  <vtext name="ctext1" text="$ctext1a$ 26 $ctext1b$ 4 $ctext1c$ 98 $ctext1d$"/>
+	  <vtext name="lastpagetext" text="$lastpagetexta$ 26 $lastpagetextb$ 4 $lastpagetextc$ 98 $lastpagetextd$"/>
+	</var_texts>
+
+    <spines>
+      <spine pages="26" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="30" pagestext="26 $to$ 38 $pages$"/>
+      <spine pages="34" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="38" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="42" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="46" pagestext="42 $to$ 54 $pages$"/>
+      <spine pages="50" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="54" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="58" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="62" pagestext="58 $to$ 70 $pages$"/>
+      <spine pages="66" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="70" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="74" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="78" pagestext="74 $to$ 86 $pages$"/>
+      <spine pages="82" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="86" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="90" pagestext="90 $to$ 98 $pages$"/>
+	  <spine pages="94" pagestext="90 $to$ 98 $pages$"/>
+	  <spine pages="98" pagestext="98 $pages$"/>
+	</spines>
+  </album>
+
+<!-- XL Fotobuch Book mit gestaltbarem HardCover = ALB32 --> 
+  <album  name="ALB32" albumtitle="photobook_xl_hard" albumsize="large_square" albumlinkcontent="XL" albumlinkcover="XL_Hard">
+  
+    <var_texts>
+	  <vtext name="producttitle1" text="$photobook_xl_hard$"/>
+	  <vtext name="ctext1" text="$ctext1a$ 26 $ctext1b$ 4 $ctext1c$ 202 $ctext1d$"/>
+	  <vtext name="lastpagetext" text="$lastpagetexta$ 26 $lastpagetextb$ 4 $lastpagetextc$ 202 $lastpagetextd$"/>
+	</var_texts>
+
+    <spines>
+      <spine pages="26" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="30" pagestext="26 $to$ 38 $pages$"/>
+      <spine pages="34" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="38" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="42" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="46" pagestext="42 $to$ 54 $pages$"/>
+      <spine pages="50" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="54" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="58" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="62" pagestext="58 $to$ 70 $pages$"/>
+      <spine pages="66" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="70" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="74" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="78" pagestext="74 $to$ 86 $pages$"/>
+      <spine pages="82" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="86" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="90" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="94" pagestext="90 $to$ 102 $pages$"/>
+      <spine pages="98" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="102" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="106" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="110" pagestext="106 $to$ 118 $pages$"/>
+      <spine pages="114" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="118" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="122" pagestext="122 $to$ 134 $pages$"/>
+	  <spine pages="126" pagestext="122 $to$ 134 $pages$"/>
+      <spine pages="130" pagestext="122 $to$ 134 $pages$"/>
+	  <spine pages="134" pagestext="122 $to$ 134 $pages$"/>
+	  <spine pages="138" pagestext="138 $to$ 150 $pages$"/>
+	  <spine pages="142" pagestext="138 $to$ 150 $pages$"/>
+      <spine pages="146" pagestext="138 $to$ 150 $pages$"/>
+	  <spine pages="150" pagestext="138 $to$ 150 $pages$"/>
+	  <spine pages="154" pagestext="154 $to$ 166 $pages$"/>
+	  <spine pages="158" pagestext="154 $to$ 166 $pages$"/>
+      <spine pages="162" pagestext="154 $to$ 166 $pages$"/>
+	  <spine pages="166" pagestext="154 $to$ 166 $pages$"/>
+	  <spine pages="170" pagestext="170 $to$ 182 $pages$"/>
+	  <spine pages="174" pagestext="170 $to$ 182 $pages$"/>
+      <spine pages="178" pagestext="170 $to$ 182 $pages$"/>
+	  <spine pages="182" pagestext="170 $to$ 182 $pages$"/>
+	  <spine pages="186" pagestext="186 $to$ 198 $pages$"/>
+	  <spine pages="190" pagestext="186 $to$ 198 $pages$"/>
+      <spine pages="194" pagestext="186 $to$ 198 $pages$"/>
+	  <spine pages="198" pagestext="186 $to$ 198 $pages$"/>
+	  <spine pages="202" pagestext="202 $pages$"/>
+    </spines>
+  </album>
+
+<!-- XL Fotobuch Book mit gestaltbarem HardCover auf Hochglanzpapier = ALB64 -->
+  <album  name="ALB64" albumtitle="photobook_xl_hard_glossy" albumsize="large_square" albumlinkcontent="XL" albumlinkcover="XL_Hard">
+  
+    <var_texts>
+	  <vtext name="producttitle1" text="$photobook_xl_hard_glossy$"/>
+	  <vtext name="ctext1" text="$ctext1a$ 26 $ctext1b$ 4 $ctext1c$ 154 $ctext1d$"/>
+	  <vtext name="lastpagetext" text="$lastpagetexta$ 26 $lastpagetextb$ 4 $lastpagetextc$ 154 $lastpagetextd$"/>
+	</var_texts>
+
+    <spines>
+      <spine pages="26" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="30" pagestext="26 $to$ 38 $pages$"/>
+      <spine pages="34" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="38" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="42" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="46" pagestext="42 $to$ 54 $pages$"/>
+      <spine pages="50" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="54" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="58" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="62" pagestext="58 $to$ 70 $pages$"/>
+      <spine pages="66" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="70" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="74" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="78" pagestext="74 $to$ 86 $pages$"/>
+      <spine pages="82" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="86" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="90" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="94" pagestext="90 $to$ 102 $pages$"/>
+      <spine pages="98" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="102" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="106" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="110" pagestext="106 $to$ 118 $pages$"/>
+      <spine pages="114" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="118" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="122" pagestext="122 $to$ 134 $pages$"/>
+	  <spine pages="126" pagestext="122 $to$ 134 $pages$"/>
+      <spine pages="130" pagestext="122 $to$ 134 $pages$"/>
+	  <spine pages="134" pagestext="122 $to$ 134 $pages$"/>
+	  <spine pages="138" pagestext="138 $to$ 150 $pages$"/>
+	  <spine pages="142" pagestext="138 $to$ 150 $pages$"/>
+      <spine pages="146" pagestext="138 $to$ 150 $pages$"/>
+	  <spine pages="150" pagestext="138 $to$ 150 $pages$"/>
+	  <spine pages="154" pagestext="154 $pages$"/>
+	</spines>
+  </album>
+
+<!-- CEWE Fotobuch XL auf Fotopapier mit gestaltbarem HardCover = ALB39 -->
+  <album  name="ALB39" albumtitle="photobook_xl_hard_photopaper" albumsize="large_square" albumlinkcontent="XL" albumlinkcover="XL_Hard">
+  
+    <var_texts>
+	  <vtext name="producttitle1" text="$photobook_xl_hard_photopaper$"/>
+	  <vtext name="ctext1" text="$ctext1a$ 26 $ctext1b$ 4 $ctext1c$ 130 $ctext1d$"/>
+	  <vtext name="lastpagetext" text="$lastpagetexta$ 26 $lastpagetextb$ 4 $lastpagetextc$ 130 $lastpagetextd$"/>
+	</var_texts>
+
+    <spines>
+	  <spine pages="26" pagestext="26 $pages$"/>
+	  <spine pages="30" pagestext="30 $pages$"/>
+      <spine pages="34" pagestext="34 $pages$"/>
+	  <spine pages="38" pagestext="38 $pages$"/>
+	  <spine pages="42" pagestext="42 $pages$"/>
+	  <spine pages="46" pagestext="46 $pages$"/>
+      <spine pages="50" pagestext="50 $pages$"/>
+	  <spine pages="54" pagestext="54 $pages$"/>
+	  <spine pages="58" pagestext="58 $pages$"/>
+	  <spine pages="62" pagestext="62 $pages$"/>
+      <spine pages="66" pagestext="66 $pages$"/>
+	  <spine pages="70" pagestext="70 $pages$"/>
+	  <spine pages="74" pagestext="74 $pages$"/>
+	  <spine pages="78" pagestext="78 $pages$"/>
+      <spine pages="82" pagestext="82 $pages$"/>
+	  <spine pages="86" pagestext="86 $pages$"/>
+	  <spine pages="90" pagestext="90 $pages$"/>
+	  <spine pages="94" pagestext="94 $pages$"/>
+      <spine pages="98" pagestext="98 $pages$"/>
+	  <spine pages="102" pagestext="102 $pages$"/>
+	  <spine pages="106" pagestext="106 $pages$"/>
+	  <spine pages="110" pagestext="110 $pages$"/>
+      <spine pages="114" pagestext="114 $pages$"/>
+	  <spine pages="118" pagestext="118 $pages$"/>
+	  <spine pages="122" pagestext="122 $pages$"/>
+	  <spine pages="126" pagestext="126 $pages$"/>
+      <spine pages="130" pagestext="130 $pages$"/>
+    </spines>
+  </album>
+
+<!-- XL Hardcover auf Hochglanzfotopapier = ALB75 -->
+  <album  name="ALB75" albumtitle="photobook_xl_hard_photopaper_glossy" albumsize="large_square" albumlinkcontent="XL" albumlinkcover="XL_Hard">
+  
+    <var_texts>
+	  <vtext name="producttitle1" text="$photobook_xl_hard_photopaper_glossy$"/>
+	  <vtext name="ctext1" text="$ctext1a$ 26 $ctext1b$ 4 $ctext1c$ 130 $ctext1d$"/>
+	  <vtext name="lastpagetext" text="$lastpagetexta$ 26 $lastpagetextb$ 4 $lastpagetextc$ 130 $lastpagetextd$"/>
+	</var_texts>
+
+    <spines>
+      <spine pages="26" pagestext="26 $pages$"/>
+	  <spine pages="30" pagestext="30 $pages$"/>
+      <spine pages="34" pagestext="34 $pages$"/>
+	  <spine pages="38" pagestext="38 $pages$"/>
+	  <spine pages="42" pagestext="42 $pages$"/>
+	  <spine pages="46" pagestext="46 $pages$"/>
+      <spine pages="50" pagestext="50 $pages$"/>
+	  <spine pages="54" pagestext="54 $pages$"/>
+	  <spine pages="58" pagestext="58 $pages$"/>
+	  <spine pages="62" pagestext="62 $pages$"/>
+      <spine pages="66" pagestext="66 $pages$"/>
+	  <spine pages="70" pagestext="70 $pages$"/>
+	  <spine pages="74" pagestext="74 $pages$"/>
+	  <spine pages="78" pagestext="78 $pages$"/>
+      <spine pages="82" pagestext="82 $pages$"/>
+	  <spine pages="86" pagestext="86 $pages$"/>
+	  <spine pages="90" pagestext="90 $pages$"/>
+	  <spine pages="94" pagestext="94 $pages$"/>
+      <spine pages="98" pagestext="98 $pages$"/>
+	  <spine pages="102" pagestext="102 $pages$"/>
+	  <spine pages="106" pagestext="106 $pages$"/>
+	  <spine pages="110" pagestext="110 $pages$"/>
+      <spine pages="114" pagestext="114 $pages$"/>
+	  <spine pages="118" pagestext="118 $pages$"/>
+	  <spine pages="122" pagestext="122 $pages$"/>
+	  <spine pages="126" pagestext="126 $pages$"/>
+      <spine pages="130" pagestext="130 $pages$"/>
+    </spines>
+  </album>
+  
+<!-- XXL mit gestaltbarem HardCover = ALB38 -->
+  <album  name="ALB38" albumtitle="photobook_xxl_hard" albumsize="large_portrait" albumlinkcontent="XXL_Upright" albumlinkcover="XXL_Upright_Hard">
+  
+    <var_texts>
+	  <vtext name="producttitle1" text="$photobook_xxl_hard$"/>
+	  <vtext name="ctext1" text="$ctext1a$ 26 $ctext1b$ 4 $ctext1c$ 202 $ctext1d$"/>
+	  <vtext name="lastpagetext" text="$lastpagetexta$ 26 $lastpagetextb$ 4 $lastpagetextc$ 202 $lastpagetextd$"/>
+	</var_texts>
+
+    <spines>
+      <spine pages="26" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="30" pagestext="26 $to$ 38 $pages$"/>
+      <spine pages="34" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="38" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="42" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="46" pagestext="42 $to$ 54 $pages$"/>
+      <spine pages="50" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="54" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="58" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="62" pagestext="58 $to$ 70 $pages$"/>
+      <spine pages="66" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="70" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="74" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="78" pagestext="74 $to$ 86 $pages$"/>
+      <spine pages="82" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="86" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="90" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="94" pagestext="90 $to$ 102 $pages$"/>
+      <spine pages="98" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="102" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="106" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="110" pagestext="106 $to$ 118 $pages$"/>
+      <spine pages="114" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="118" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="122" pagestext="122 $to$ 134 $pages$"/>
+	  <spine pages="126" pagestext="122 $to$ 134 $pages$"/>
+      <spine pages="130" pagestext="122 $to$ 134 $pages$"/>
+	  <spine pages="134" pagestext="122 $to$ 134 $pages$"/>
+	  <spine pages="138" pagestext="138 $to$ 150 $pages$"/>
+	  <spine pages="142" pagestext="138 $to$ 150 $pages$"/>
+      <spine pages="146" pagestext="138 $to$ 150 $pages$"/>
+	  <spine pages="150" pagestext="138 $to$ 150 $pages$"/>
+	  <spine pages="154" pagestext="154 $to$ 166 $pages$"/>
+	  <spine pages="158" pagestext="154 $to$ 166 $pages$"/>
+      <spine pages="162" pagestext="154 $to$ 166 $pages$"/>
+	  <spine pages="166" pagestext="154 $to$ 166 $pages$"/>
+	  <spine pages="170" pagestext="170 $to$ 182 $pages$"/>
+	  <spine pages="174" pagestext="170 $to$ 182 $pages$"/>
+      <spine pages="178" pagestext="170 $to$ 182 $pages$"/>
+	  <spine pages="182" pagestext="170 $to$ 182 $pages$"/>  
+	  <spine pages="186" pagestext="186 $to$ 198 $pages$"/>
+	  <spine pages="190" pagestext="186 $to$ 198 $pages$"/>
+      <spine pages="194" pagestext="186 $to$ 198 $pages$"/>
+	  <spine pages="198" pagestext="186 $to$ 198 $pages$"/>
+	  <spine pages="202" pagestext="202 $pages$"/>
+	  
+    </spines>
+  </album>
+
+<!-- XXL "Panorama" mit gestaltbarem HardCover = ALB42 -->
+  <album  name="ALB42" albumtitle="photobook_xxl_hard_across" albumsize="large_landscape" albumlinkcontent="XXL_Across" albumlinkcover="XXL_Across_Hard">
+  
+    <var_texts>
+	  <vtext name="producttitle1" text="$photobook_xxl_hard_across$"/>
+	  <vtext name="ctext1" text="$ctext1a$ 26 $ctext1b$ 4 $ctext1c$ 202 $ctext1d$"/>
+	  <vtext name="lastpagetext" text="$lastpagetexta$ 26 $lastpagetextb$ 4 $lastpagetextc$ 202 $lastpagetextd$"/>
+	</var_texts>
+
+    <spines>
+      <spine pages="26" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="30" pagestext="26 $to$ 38 $pages$"/>
+      <spine pages="34" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="38" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="42" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="46" pagestext="42 $to$ 54 $pages$"/>
+      <spine pages="50" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="54" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="58" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="62" pagestext="58 $to$ 70 $pages$"/>
+      <spine pages="66" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="70" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="74" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="78" pagestext="74 $to$ 86 $pages$"/>
+      <spine pages="82" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="86" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="90" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="94" pagestext="90 $to$ 102 $pages$"/>
+      <spine pages="98" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="102" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="106" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="110" pagestext="106 $to$ 118 $pages$"/>
+      <spine pages="114" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="118" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="122" pagestext="122 $to$ 134 $pages$"/>
+	  <spine pages="126" pagestext="122 $to$ 134 $pages$"/>
+      <spine pages="130" pagestext="122 $to$ 134 $pages$"/>
+	  <spine pages="134" pagestext="122 $to$ 134 $pages$"/>
+	  <spine pages="138" pagestext="138 $to$ 150 $pages$"/>
+	  <spine pages="142" pagestext="138 $to$ 150 $pages$"/>
+      <spine pages="146" pagestext="138 $to$ 150 $pages$"/>
+	  <spine pages="150" pagestext="138 $to$ 150 $pages$"/>
+	  <spine pages="154" pagestext="154 $to$ 166 $pages$"/>
+	  <spine pages="158" pagestext="154 $to$ 166 $pages$"/>
+      <spine pages="162" pagestext="154 $to$ 166 $pages$"/>
+	  <spine pages="166" pagestext="154 $to$ 166 $pages$"/>
+	  <spine pages="170" pagestext="170 $to$ 182 $pages$"/>
+	  <spine pages="174" pagestext="170 $to$ 182 $pages$"/>
+      <spine pages="178" pagestext="170 $to$ 182 $pages$"/>
+	  <spine pages="182" pagestext="170 $to$ 182 $pages$"/>  
+	  <spine pages="186" pagestext="186 $to$ 198 $pages$"/>
+	  <spine pages="190" pagestext="186 $to$ 198 $pages$"/>
+      <spine pages="194" pagestext="186 $to$ 198 $pages$"/>
+	  <spine pages="198" pagestext="186 $to$ 198 $pages$"/>
+	  <spine pages="202" pagestext="202 $pages$"/>
+    </spines>
+  </album>
+
+<!-- XXL "Panorama" mit gestaltbarem HardCover mit Hochglanzveredelung = ALB70 -->
+  <album  name="ALB70" albumtitle="photobook_xxl_hard_across_glossy" albumsize="large_landscape" albumlinkcontent="XXL_Across" albumlinkcover="XXL_Across_Hard">
+  
+    <var_texts>
+	  <vtext name="producttitle1" text="$photobook_xxl_hard_across_glossy$"/>
+	  <vtext name="ctext1" text="$ctext1a$ 26 $ctext1b$ 4 $ctext1c$ 154 $ctext1d$"/>
+	  <vtext name="lastpagetext" text="$lastpagetexta$ 26 $lastpagetextb$ 4 $lastpagetextc$ 154 $lastpagetextd$"/>
+	</var_texts>
+
+    <spines>
+      <spine pages="26" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="30" pagestext="26 $to$ 38 $pages$"/>
+      <spine pages="34" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="38" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="42" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="46" pagestext="42 $to$ 54 $pages$"/>
+      <spine pages="50" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="54" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="58" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="62" pagestext="58 $to$ 70 $pages$"/>
+      <spine pages="66" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="70" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="74" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="78" pagestext="74 $to$ 86 $pages$"/>
+      <spine pages="82" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="86" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="90" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="94" pagestext="90 $to$ 102 $pages$"/>
+      <spine pages="98" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="102" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="106" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="110" pagestext="106 $to$ 118 $pages$"/>
+      <spine pages="114" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="118" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="122" pagestext="122 $to$ 134 $pages$"/>
+	  <spine pages="126" pagestext="122 $to$ 134 $pages$"/>
+      <spine pages="130" pagestext="122 $to$ 134 $pages$"/>
+	  <spine pages="134" pagestext="122 $to$ 134 $pages$"/>
+	  <spine pages="138" pagestext="138 $to$ 150 $pages$"/>
+	  <spine pages="142" pagestext="138 $to$ 150 $pages$"/>
+      <spine pages="146" pagestext="138 $to$ 150 $pages$"/>
+	  <spine pages="150" pagestext="138 $to$ 150 $pages$"/>
+	  <spine pages="154" pagestext="154 $to$ 166 $pages$"/> 
+    </spines>
+  </album>
+
+<!-- A4 Fotobuch Hardcover mit gestaltbarem Cover (Matt Finishing) = ALB82 -->
+  <album  name="ALB82" albumtitle="photobook_a4_hard_matte" albumsize="portrait" albumlinkcontent="A4_Upright" albumlinkcover="A4_Upright_Hard">
+  
+    <var_texts>
+	  <vtext name="producttitle1" text="$photobook_a4_hard_matte$"/>
+	  <vtext name="ctext1" text="$ctext1a$ 26 $ctext1b$ 4 $ctext1c$ 202 $ctext1d$"/>
+	  <vtext name="lastpagetext" text="$lastpagetexta$ 26 $lastpagetextb$ 4 $lastpagetextc$ 202 $lastpagetextd$"/>
+	</var_texts>
+
+    <spines>
+      <spine pages="26" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="30" pagestext="26 $to$ 38 $pages$"/>
+      <spine pages="34" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="38" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="42" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="46" pagestext="42 $to$ 54 $pages$"/>
+      <spine pages="50" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="54" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="58" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="62" pagestext="58 $to$ 70 $pages$"/>
+      <spine pages="66" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="70" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="74" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="78" pagestext="74 $to$ 86 $pages$"/>
+      <spine pages="82" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="86" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="90" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="94" pagestext="90 $to$ 102 $pages$"/>
+      <spine pages="98" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="102" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="106" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="110" pagestext="106 $to$ 118 $pages$"/>
+      <spine pages="114" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="118" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="122" pagestext="122 $to$ 134 $pages$"/>
+	  <spine pages="126" pagestext="122 $to$ 134 $pages$"/>
+      <spine pages="130" pagestext="122 $to$ 134 $pages$"/>
+	  <spine pages="134" pagestext="122 $to$ 134 $pages$"/>
+	  <spine pages="138" pagestext="138 $to$ 150 $pages$"/>
+	  <spine pages="142" pagestext="138 $to$ 150 $pages$"/>
+      <spine pages="146" pagestext="138 $to$ 150 $pages$"/>
+	  <spine pages="150" pagestext="138 $to$ 150 $pages$"/>
+	  <spine pages="154" pagestext="154 $to$ 166 $pages$"/>
+	  <spine pages="158" pagestext="154 $to$ 166 $pages$"/>
+      <spine pages="162" pagestext="154 $to$ 166 $pages$"/>
+	  <spine pages="166" pagestext="154 $to$ 166 $pages$"/>
+	  <spine pages="170" pagestext="170 $to$ 182 $pages$"/>
+	  <spine pages="174" pagestext="170 $to$ 182 $pages$"/>
+      <spine pages="178" pagestext="170 $to$ 182 $pages$"/>
+	  <spine pages="182" pagestext="170 $to$ 182 $pages$"/>
+	  <spine pages="186" pagestext="186 $to$ 198 $pages$"/>
+	  <spine pages="190" pagestext="186 $to$ 198 $pages$"/>
+      <spine pages="194" pagestext="186 $to$ 198 $pages$"/>
+	  <spine pages="198" pagestext="186 $to$ 198 $pages$"/>
+	  <spine pages="202" pagestext="202 $pages$"/>
+    </spines>
+  </album>
+  
+<!-- Luxusfotobuch A4 quer mit gestaltbarem HardCover (Matt Finishing) = ALB83 -->
+  <album  name="ALB83" albumtitle="photobook_a4_hard_across_matte" albumsize="landscape" albumlinkcontent="A4_Across" albumlinkcover="A4_Across_Hard">
+  
+    <var_texts>
+	  <vtext name="producttitle1" text="$photobook_a4_hard_across_matte$"/>
+	  <vtext name="ctext1" text="$ctext1a$ 26 $ctext1b$ 4 $ctext1c$ 202 $ctext1d$"/>
+	  <vtext name="lastpagetext" text="$lastpagetexta$ 26 $lastpagetextb$ 4 $lastpagetextc$ 202 $lastpagetextd$"/>
+	</var_texts>
+
+    <spines>
+      <spine pages="26" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="30" pagestext="26 $to$ 38 $pages$"/>
+      <spine pages="34" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="38" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="42" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="46" pagestext="42 $to$ 54 $pages$"/>
+      <spine pages="50" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="54" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="58" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="62" pagestext="58 $to$ 70 $pages$"/>
+      <spine pages="66" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="70" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="74" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="78" pagestext="74 $to$ 86 $pages$"/>
+      <spine pages="82" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="86" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="90" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="94" pagestext="90 $to$ 102 $pages$"/>
+      <spine pages="98" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="102" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="106" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="110" pagestext="106 $to$ 118 $pages$"/>
+      <spine pages="114" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="118" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="122" pagestext="122 $to$ 134 $pages$"/>
+	  <spine pages="126" pagestext="122 $to$ 134 $pages$"/>
+      <spine pages="130" pagestext="122 $to$ 134 $pages$"/>
+	  <spine pages="134" pagestext="122 $to$ 134 $pages$"/>
+	  <spine pages="138" pagestext="138 $to$ 150 $pages$"/>
+	  <spine pages="142" pagestext="138 $to$ 150 $pages$"/>
+      <spine pages="146" pagestext="138 $to$ 150 $pages$"/>
+	  <spine pages="150" pagestext="138 $to$ 150 $pages$"/>
+	  <spine pages="154" pagestext="154 $to$ 166 $pages$"/>
+	  <spine pages="158" pagestext="154 $to$ 166 $pages$"/>
+      <spine pages="162" pagestext="154 $to$ 166 $pages$"/>
+	  <spine pages="166" pagestext="154 $to$ 166 $pages$"/>
+	  <spine pages="170" pagestext="170 $to$ 182 $pages$"/>
+	  <spine pages="174" pagestext="170 $to$ 182 $pages$"/>
+      <spine pages="178" pagestext="170 $to$ 182 $pages$"/>
+	  <spine pages="182" pagestext="170 $to$ 182 $pages$"/>
+	  <spine pages="186" pagestext="186 $to$ 198 $pages$"/>
+	  <spine pages="190" pagestext="186 $to$ 198 $pages$"/>
+      <spine pages="194" pagestext="186 $to$ 198 $pages$"/>
+	  <spine pages="198" pagestext="186 $to$ 198 $pages$"/>
+	  <spine pages="202" pagestext="202 $pages$"/>
+    </spines>
+  </album>
+
+<!-- XL Fotobuch Book mit gestaltbarem HardCover (Matt Finishing) = ALB84 -->
+  <album  name="ALB84" albumtitle="photobook_xl_hard_matte" albumsize="large_square" albumlinkcontent="XL" albumlinkcover="XL_Hard">
+  
+    <var_texts>
+	  <vtext name="producttitle1" text="$photobook_xl_hard_matte$"/>
+	  <vtext name="ctext1" text="$ctext1a$ 26 $ctext1b$ 4 $ctext1c$ 202 $ctext1d$"/>
+	  <vtext name="lastpagetext" text="$lastpagetexta$ 26 $lastpagetextb$ 4 $lastpagetextc$ 202 $lastpagetextd$"/>
+	</var_texts>
+
+    <spines>
+      <spine pages="26" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="30" pagestext="26 $to$ 38 $pages$"/>
+      <spine pages="34" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="38" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="42" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="46" pagestext="42 $to$ 54 $pages$"/>
+      <spine pages="50" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="54" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="58" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="62" pagestext="58 $to$ 70 $pages$"/>
+      <spine pages="66" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="70" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="74" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="78" pagestext="74 $to$ 86 $pages$"/>
+      <spine pages="82" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="86" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="90" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="94" pagestext="90 $to$ 102 $pages$"/>
+      <spine pages="98" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="102" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="106" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="110" pagestext="106 $to$ 118 $pages$"/>
+      <spine pages="114" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="118" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="122" pagestext="122 $to$ 134 $pages$"/>
+	  <spine pages="126" pagestext="122 $to$ 134 $pages$"/>
+      <spine pages="130" pagestext="122 $to$ 134 $pages$"/>
+	  <spine pages="134" pagestext="122 $to$ 134 $pages$"/>
+	  <spine pages="138" pagestext="138 $to$ 150 $pages$"/>
+	  <spine pages="142" pagestext="138 $to$ 150 $pages$"/>
+      <spine pages="146" pagestext="138 $to$ 150 $pages$"/>
+	  <spine pages="150" pagestext="138 $to$ 150 $pages$"/>
+	  <spine pages="154" pagestext="154 $to$ 166 $pages$"/>
+	  <spine pages="158" pagestext="154 $to$ 166 $pages$"/>
+      <spine pages="162" pagestext="154 $to$ 166 $pages$"/>
+	  <spine pages="166" pagestext="154 $to$ 166 $pages$"/>
+	  <spine pages="170" pagestext="170 $to$ 182 $pages$"/>
+	  <spine pages="174" pagestext="170 $to$ 182 $pages$"/>
+      <spine pages="178" pagestext="170 $to$ 182 $pages$"/>
+	  <spine pages="182" pagestext="170 $to$ 182 $pages$"/>
+	  <spine pages="186" pagestext="186 $to$ 198 $pages$"/>
+	  <spine pages="190" pagestext="186 $to$ 198 $pages$"/>
+      <spine pages="194" pagestext="186 $to$ 198 $pages$"/>
+	  <spine pages="198" pagestext="186 $to$ 198 $pages$"/>
+	  <spine pages="202" pagestext="202 $pages$"/>
+   </spines>
+  </album>
+
+<!-- CEWE FOTOBUCH Compact Panorama Hardcover bis 74 Seiten (Matt Finishing) = ALB85 -->
+  <album  name="ALB85" albumtitle="photobook_a5_hard_across_matte" albumsize="small_landscape" albumlinkcontent="A5_Across" albumlinkcover="A5_Across_Hard">
+  
+    <var_texts>
+	  <vtext name="producttitle1" text="$photobook_a5_hard_across_matte$"/>
+	  <vtext name="ctext1" text="$ctext1a$ 26 $ctext1b$ 4 $ctext1c$ 202 $ctext1d$"/>
+	  <vtext name="lastpagetext" text="$lastpagetexta$ 26 $lastpagetextb$ 4 $lastpagetextc$ 202 $lastpagetextd$"/>
+	</var_texts>
+
+    <spines>
+      <spine pages="26" pagestext="26 $pages$"/>
+	  <spine pages="30" pagestext="30 $pages$"/>
+      <spine pages="34" pagestext="34 $pages$"/>
+	  <spine pages="38" pagestext="38 $pages$"/>
+	  <spine pages="42" pagestext="42 $pages$"/>
+	  <spine pages="46" pagestext="46 $pages$"/>
+      <spine pages="50" pagestext="50 $pages$"/>
+	  <spine pages="54" pagestext="54 $pages$"/>
+	  <spine pages="58" pagestext="58 $pages$"/>
+	  <spine pages="62" pagestext="62 $pages$"/>
+      <spine pages="66" pagestext="66 $pages$"/>
+	  <spine pages="70" pagestext="70 $pages$"/>
+	  <spine pages="74" pagestext="74 $pages$"/>  
+	  <spine pages="78" pagestext="78 $pages$"/>
+      <spine pages="82" pagestext="82 $pages$"/>
+	  <spine pages="86" pagestext="86 $pages$"/>
+	  <spine pages="90" pagestext="90 $pages$"/>
+	  <spine pages="94" pagestext="94 $pages$"/>
+      <spine pages="98" pagestext="98 $pages$"/>
+	  <spine pages="102" pagestext="102 $pages$"/>
+	  <spine pages="106" pagestext="106 $pages$"/>
+	  <spine pages="110" pagestext="110 $pages$"/>
+      <spine pages="114" pagestext="114 $pages$"/>
+	  <spine pages="118" pagestext="118 $pages$"/>
+	  <spine pages="122" pagestext="122 $pages$"/>
+	  <spine pages="126" pagestext="126 $pages$"/>
+      <spine pages="130" pagestext="130 $pages$"/>
+	  <spine pages="134" pagestext="134 $pages$"/>
+	  <spine pages="138" pagestext="138 $pages$"/>
+	  <spine pages="142" pagestext="142 $pages$"/>
+      <spine pages="146" pagestext="146 $pages$"/>
+	  <spine pages="150" pagestext="150 $pages$"/>
+	  <spine pages="154" pagestext="154 $pages$"/>
+	  <spine pages="158" pagestext="158 $pages$"/>
+      <spine pages="162" pagestext="162 $pages$"/>
+	  <spine pages="166" pagestext="166 $pages$"/>
+	  <spine pages="170" pagestext="170 $pages$"/>
+      <spine pages="174" pagestext="174 $pages$"/>
+	  <spine pages="178" pagestext="178 $pages$"/>
+	  <spine pages="182" pagestext="182 $pages$"/>
+	  <spine pages="186" pagestext="186 $pages$"/>
+      <spine pages="190" pagestext="190 $pages$"/>
+	  <spine pages="194" pagestext="194 $pages$"/>
+	  <spine pages="198" pagestext="198 $pages$"/>
+      <spine pages="202" pagestext="202 $pages$"/>
+	  
+    </spines>
+  </album>
+
+<!-- CEWE FOTOBUCH Compact Panorama Hardcover bis 74 Seiten mit Hochglanzveredelung = ALB67 -->
+  <album  name="ALB67" albumtitle="photobook_a5_hard_across_glossy" albumsize="small_landscape" albumlinkcontent="A5_Across" albumlinkcover="A5_Across_Hard">
+  
+    <var_texts>
+	  <vtext name="producttitle1" text="$photobook_a5_hard_across_glossy$"/>
+	  <vtext name="ctext1" text="$ctext1a$ 26 $ctext1b$ 4 $ctext1c$ 154 $ctext1d$"/>
+	  <vtext name="lastpagetext" text="$lastpagetexta$ 26 $lastpagetextb$ 4 $lastpagetextc$ 154 $lastpagetextd$"/>
+	</var_texts>
+
+    <spines>
+      <spine pages="26" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="30" pagestext="26 $to$ 38 $pages$"/>
+      <spine pages="34" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="38" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="42" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="46" pagestext="42 $to$ 54 $pages$"/>
+      <spine pages="50" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="54" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="58" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="62" pagestext="58 $to$ 70 $pages$"/>
+      <spine pages="66" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="70" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="74" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="78" pagestext="74 $to$ 86 $pages$"/>
+      <spine pages="82" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="86" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="90" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="94" pagestext="90 $to$ 102 $pages$"/>
+      <spine pages="98" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="102" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="106" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="110" pagestext="106 $to$ 118 $pages$"/>
+      <spine pages="114" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="118" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="122" pagestext="122 $to$ 134 $pages$"/>
+	  <spine pages="126" pagestext="122 $to$ 134 $pages$"/>
+      <spine pages="130" pagestext="122 $to$ 134 $pages$"/>
+	  <spine pages="134" pagestext="122 $to$ 134 $pages$"/>
+	  <spine pages="138" pagestext="138 $to$ 150 $pages$"/>
+	  <spine pages="142" pagestext="138 $to$ 150 $pages$"/>
+      <spine pages="146" pagestext="138 $to$ 150 $pages$"/>
+	  <spine pages="150" pagestext="138 $to$ 150 $pages$"/>
+	  <spine pages="154" pagestext="154 $pages$"/>
+    </spines>
+  </album>
+
+  <!-- XXL "Panorama" mit gestaltbarem HardCover auf mattem Fotopapier = ALB80 -->
+  <album  name="ALB80" albumtitle="photobook_xxl_hard_across_photopaper" albumsize="large_landscape" albumlinkcontent="XXL_Across" albumlinkcover="XXL_Across_Hard">
+  
+    <var_texts>
+	  <vtext name="producttitle1" text="$photobook_xxl_hard_across_photopaper$"/>
+	  <vtext name="ctext1" text="$ctext1a$ 26 $ctext1b$ 4 $ctext1c$ 106 $ctext1d$"/>
+	  <vtext name="lastpagetext" text="$lastpagetexta$ 26 $lastpagetextb$ 4 $lastpagetextc$ 106 $lastpagetextd$"/>
+	</var_texts>
+
+    <spines>
+      <spine pages="26" pagestext="26 $pages$"/>
+	  <spine pages="30" pagestext="30 $pages$"/>
+      <spine pages="34" pagestext="34 $pages$"/>
+	  <spine pages="38" pagestext="38 $pages$"/>
+	  <spine pages="42" pagestext="42 $pages$"/>
+	  <spine pages="46" pagestext="46 $pages$"/>
+      <spine pages="50" pagestext="50 $pages$"/>
+	  <spine pages="54" pagestext="54 $pages$"/>
+	  <spine pages="58" pagestext="58 $pages$"/>
+	  <spine pages="62" pagestext="62 $pages$"/>
+      <spine pages="66" pagestext="66 $pages$"/>
+	  <spine pages="70" pagestext="70 $pages$"/>
+	  <spine pages="74" pagestext="74 $pages$"/>
+	  <spine pages="78" pagestext="78 $pages$"/>
+      <spine pages="82" pagestext="82 $pages$"/>
+	  <spine pages="86" pagestext="86 $pages$"/>
+	  <spine pages="90" pagestext="90 $pages$"/>
+	  <spine pages="94" pagestext="94 $pages$"/>
+      <spine pages="98" pagestext="98 $pages$"/>
+	  <spine pages="102" pagestext="102 $pages$"/>
+	  <spine pages="106" pagestext="106 $pages$"/>
+    </spines>
+  </album>
+
+  <!-- XXL "Panorama" mit gestaltbarem HardCover auf glänzendem Fotopapier = ALB81 -->
+  <album  name="ALB81" albumtitle="photobook_xxl_hard_across_photopaper_glossy" albumsize="large_landscape" albumlinkcontent="XXL_Across" albumlinkcover="XXL_Across_Hard">
+  
+    <var_texts>
+	  <vtext name="producttitle1" text="$photobook_xxl_hard_across_photopaper_glossy$"/>
+	  <vtext name="ctext1" text="$ctext1a$ 26 $ctext1b$ 4 $ctext1c$ 106 $ctext1d$"/>
+	  <vtext name="lastpagetext" text="$lastpagetexta$ 26 $lastpagetextb$ 4 $lastpagetextc$ 106 $lastpagetextd$"/>
+	</var_texts>
+
+    <spines>
+	  <spine pages="26" pagestext="26 $pages$"/>
+	  <spine pages="30" pagestext="30 $pages$"/>
+      <spine pages="34" pagestext="34 $pages$"/>
+	  <spine pages="38" pagestext="38 $pages$"/>
+	  <spine pages="42" pagestext="42 $pages$"/>
+	  <spine pages="46" pagestext="46 $pages$"/>
+      <spine pages="50" pagestext="50 $pages$"/>
+	  <spine pages="54" pagestext="54 $pages$"/>
+	  <spine pages="58" pagestext="58 $pages$"/>
+	  <spine pages="62" pagestext="62 $pages$"/>
+      <spine pages="66" pagestext="66 $pages$"/>
+	  <spine pages="70" pagestext="70 $pages$"/>
+	  <spine pages="74" pagestext="74 $pages$"/>
+	  <spine pages="78" pagestext="78 $pages$"/>
+      <spine pages="82" pagestext="82 $pages$"/>
+	  <spine pages="86" pagestext="86 $pages$"/>
+	  <spine pages="90" pagestext="90 $pages$"/>
+	  <spine pages="94" pagestext="94 $pages$"/>
+      <spine pages="98" pagestext="98 $pages$"/>
+	  <spine pages="102" pagestext="102 $pages$"/>
+	  <spine pages="106" pagestext="106 $pages$"/>
+    </spines>
+  </album>
+
+<!-- XXL mit gestaltbarem HardCover (Matt Finishing) = ALB92 -->
+  <album  name="ALB92" albumtitle="photobook_xxl_hard_matte" albumsize="large_portrait" albumlinkcontent="XXL_Upright" albumlinkcover="XXL_Upright_Hard">
+  
+    <var_texts>
+	  <vtext name="producttitle1" text="$photobook_xxl_hard_matte$"/>
+	  <vtext name="ctext1" text="$ctext1a$ 26 $ctext1b$ 4 $ctext1c$ 202 $ctext1d$"/>
+	  <vtext name="lastpagetext" text="$lastpagetexta$ 26 $lastpagetextb$ 4 $lastpagetextc$ 202 $lastpagetextd$"/>
+	</var_texts>
+
+    <spines>
+      <spine pages="26" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="30" pagestext="26 $to$ 38 $pages$"/>
+      <spine pages="34" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="38" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="42" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="46" pagestext="42 $to$ 54 $pages$"/>
+      <spine pages="50" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="54" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="58" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="62" pagestext="58 $to$ 70 $pages$"/>
+      <spine pages="66" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="70" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="74" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="78" pagestext="74 $to$ 86 $pages$"/>
+      <spine pages="82" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="86" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="90" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="94" pagestext="90 $to$ 102 $pages$"/>
+      <spine pages="98" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="102" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="106" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="110" pagestext="106 $to$ 118 $pages$"/>
+      <spine pages="114" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="118" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="122" pagestext="122 $to$ 134 $pages$"/>
+	  <spine pages="126" pagestext="122 $to$ 134 $pages$"/>
+      <spine pages="130" pagestext="122 $to$ 134 $pages$"/>
+	  <spine pages="134" pagestext="122 $to$ 134 $pages$"/>
+	  <spine pages="138" pagestext="138 $to$ 150 $pages$"/>
+	  <spine pages="142" pagestext="138 $to$ 150 $pages$"/>
+      <spine pages="146" pagestext="138 $to$ 150 $pages$"/>
+	  <spine pages="150" pagestext="138 $to$ 150 $pages$"/>
+	  <spine pages="154" pagestext="154 $to$ 166 $pages$"/>
+	  <spine pages="158" pagestext="154 $to$ 166 $pages$"/>
+      <spine pages="162" pagestext="154 $to$ 166 $pages$"/>
+	  <spine pages="166" pagestext="154 $to$ 166 $pages$"/>
+	  <spine pages="170" pagestext="170 $to$ 182 $pages$"/>
+	  <spine pages="174" pagestext="170 $to$ 182 $pages$"/>
+      <spine pages="178" pagestext="170 $to$ 182 $pages$"/>
+	  <spine pages="182" pagestext="170 $to$ 182 $pages$"/>
+	  <spine pages="186" pagestext="186 $to$ 198 $pages$"/>
+	  <spine pages="190" pagestext="186 $to$ 198 $pages$"/>
+      <spine pages="194" pagestext="186 $to$ 198 $pages$"/>
+	  <spine pages="198" pagestext="186 $to$ 198 $pages$"/>
+	  <spine pages="202" pagestext="202 $pages$"/>
+	  
+    </spines>
+  </album>
+
+<!-- XXL "Panorama" mit gestaltbarem HardCover (Matt Finishing) = ALB93 -->
+  <album  name="ALB93" albumtitle="photobook_xxl_hard_across_matte" albumsize="large_landscape" albumlinkcontent="XXL_Across" albumlinkcover="XXL_Across_Hard">
+  
+    <var_texts>
+	  <vtext name="producttitle1" text="$photobook_xxl_hard_across_matte$"/>
+	  <vtext name="ctext1" text="$ctext1a$ 26 $ctext1b$ 4 $ctext1c$ 202 $ctext1d$"/>
+	  <vtext name="lastpagetext" text="$lastpagetexta$ 26 $lastpagetextb$ 4 $lastpagetextc$ 202 $lastpagetextd$"/>
+	</var_texts>
+
+    <spines>
+      <spine pages="26" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="30" pagestext="26 $to$ 38 $pages$"/>
+      <spine pages="34" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="38" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="42" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="46" pagestext="42 $to$ 54 $pages$"/>
+      <spine pages="50" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="54" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="58" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="62" pagestext="58 $to$ 70 $pages$"/>
+      <spine pages="66" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="70" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="74" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="78" pagestext="74 $to$ 86 $pages$"/>
+      <spine pages="82" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="86" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="90" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="94" pagestext="90 $to$ 102 $pages$"/>  
+	  <spine pages="98" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="102" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="106" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="110" pagestext="106 $to$ 118 $pages$"/>
+      <spine pages="114" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="118" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="122" pagestext="122 $to$ 134 $pages$"/>
+	  <spine pages="126" pagestext="122 $to$ 134 $pages$"/>
+      <spine pages="130" pagestext="122 $to$ 134 $pages$"/>
+	  <spine pages="134" pagestext="122 $to$ 134 $pages$"/>
+	  <spine pages="138" pagestext="138 $to$ 150 $pages$"/>
+	  <spine pages="142" pagestext="138 $to$ 150 $pages$"/>
+      <spine pages="146" pagestext="138 $to$ 150 $pages$"/>
+	  <spine pages="150" pagestext="138 $to$ 150 $pages$"/>
+	  <spine pages="154" pagestext="154 $to$ 166 $pages$"/>
+	  <spine pages="158" pagestext="154 $to$ 166 $pages$"/>
+      <spine pages="162" pagestext="154 $to$ 166 $pages$"/>
+	  <spine pages="166" pagestext="154 $to$ 166 $pages$"/>
+	  <spine pages="170" pagestext="170 $to$ 182 $pages$"/>
+	  <spine pages="174" pagestext="170 $to$ 182 $pages$"/>
+      <spine pages="178" pagestext="170 $to$ 182 $pages$"/>
+	  <spine pages="182" pagestext="170 $to$ 182 $pages$"/>
+	  <spine pages="186" pagestext="186 $to$ 198 $pages$"/>
+	  <spine pages="190" pagestext="186 $to$ 198 $pages$"/>
+      <spine pages="194" pagestext="186 $to$ 198 $pages$"/>
+	  <spine pages="198" pagestext="186 $to$ 198 $pages$"/>
+	  <spine pages="202" pagestext="202 $pages$"/>
+	  
+    </spines>
+  </album>
+
+<!-- Quad Fotobuch Hardcover mit gestaltbarem Cover auf Hochglanzpapier = ALB66-->
+  <album  name="ALB66" albumtitle="photobook_quad_hard_glossy" albumsize="square" albumlinkcontent="Quad" albumlinkcover="Quad_Hard">
+  
+    <var_texts>
+	  <vtext name="producttitle1" text="$photobook_quad_hard_glossy$"/>
+	  <vtext name="ctext1" text="$ctext1a$ 26 $ctext1b$ 4 $ctext1c$ 154 $ctext1d$"/>
+	  <vtext name="lastpagetext" text="$lastpagetexta$ 26 $lastpagetextb$ 4 $lastpagetextc$ 154 $lastpagetextd$"/>
+	</var_texts>
+
+    <spines>
+      <spine pages="26" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="30" pagestext="26 $to$ 38 $pages$"/>
+      <spine pages="34" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="38" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="42" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="46" pagestext="42 $to$ 54 $pages$"/>
+      <spine pages="50" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="54" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="58" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="62" pagestext="58 $to$ 70 $pages$"/>
+      <spine pages="66" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="70" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="74" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="78" pagestext="74 $to$ 86 $pages$"/>
+      <spine pages="82" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="86" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="90" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="94" pagestext="90 $to$ 102 $pages$"/>
+      <spine pages="98" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="102" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="106" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="110" pagestext="106 $to$ 118 $pages$"/>
+      <spine pages="114" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="118" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="122" pagestext="122 $to$ 134 $pages$"/>
+	  <spine pages="126" pagestext="122 $to$ 134 $pages$"/>
+      <spine pages="130" pagestext="122 $to$ 134 $pages$"/>	  
+	  <spine pages="134" pagestext="122 $to$ 134 $pages$"/>
+	  <spine pages="138" pagestext="138 $to$ 150 $pages$"/>
+	  <spine pages="142" pagestext="138 $to$ 150 $pages$"/>
+      <spine pages="146" pagestext="138 $to$ 150 $pages$"/>
+	  <spine pages="150" pagestext="138 $to$ 150 $pages$"/>
+	  <spine pages="154" pagestext="154 $to$ 166 $pages$"/>
+    </spines>
+  </album>
+
+<!-- XXL mit gestaltbarem HardCover auf Hochglanzpapier = ALB69 -->
+  <album  name="ALB69" albumtitle="photobook_xxl_hard_glossy" albumsize="large_portrait" albumlinkcontent="XXL_Upright" albumlinkcover="XXL_Upright_Hard">
+  
+    <var_texts>
+	  <vtext name="producttitle1" text="$photobook_xxl_hard_glossy$"/>
+	  <vtext name="ctext1" text="$ctext1a$ 26 $ctext1b$ 4 $ctext1c$ 154 $ctext1d$"/>
+	  <vtext name="lastpagetext" text="$lastpagetexta$ 26 $lastpagetextb$ 4 $lastpagetextc$ 154 $lastpagetextd$"/>
+	</var_texts>
+
+    <spines>
+      <spine pages="26" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="30" pagestext="26 $to$ 38 $pages$"/>
+      <spine pages="34" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="38" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="42" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="46" pagestext="42 $to$ 54 $pages$"/>
+      <spine pages="50" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="54" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="58" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="62" pagestext="58 $to$ 70 $pages$"/>
+      <spine pages="66" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="70" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="74" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="78" pagestext="74 $to$ 86 $pages$"/>
+      <spine pages="82" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="86" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="90" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="94" pagestext="90 $to$ 102 $pages$"/>
+      <spine pages="98" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="102" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="106" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="110" pagestext="106 $to$ 118 $pages$"/>
+      <spine pages="114" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="118" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="122" pagestext="122 $to$ 134 $pages$"/>
+	  <spine pages="126" pagestext="122 $to$ 134 $pages$"/>
+      <spine pages="130" pagestext="122 $to$ 134 $pages$"/>	  
+	  <spine pages="134" pagestext="122 $to$ 134 $pages$"/>
+	  <spine pages="138" pagestext="138 $to$ 150 $pages$"/>
+	  <spine pages="142" pagestext="138 $to$ 150 $pages$"/>
+      <spine pages="146" pagestext="138 $to$ 150 $pages$"/>
+	  <spine pages="150" pagestext="138 $to$ 150 $pages$"/>
+	  <spine pages="154" pagestext="154 $pages$"/>
+    </spines>
+  </album>
+
+<!-- Quad Fotobuch Softcover mit gestaltbarem Cover auf Hochglanzpapier = ALB86 -->
+  <album  name="ALB86" albumtitle="photobook_quad_soft_glossy" albumsize="square" albumlinkcontent="Quad" albumlinkcover="Quad_Soft">
+  
+    <var_texts>
+	  <vtext name="producttitle1" text="$photobook_quad_soft_glossy$"/>
+	  <vtext name="ctext1" text="$ctext1a$ 26 $ctext1b$ 4 $ctext1c$ 98 $ctext1d$"/>
+	  <vtext name="lastpagetext" text="$lastpagetexta$ 26 $lastpagetextb$ 4 $lastpagetextc$ 98 $lastpagetextd$"/>
+	</var_texts>
+
+    <spines>
+	  <spine pages="26" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="30" pagestext="26 $to$ 38 $pages$"/>
+      <spine pages="34" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="38" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="42" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="46" pagestext="42 $to$ 54 $pages$"/>
+      <spine pages="50" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="54" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="58" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="62" pagestext="58 $to$ 70 $pages$"/>
+      <spine pages="66" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="70" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="74" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="78" pagestext="74 $to$ 86 $pages$"/>
+      <spine pages="82" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="86" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="90" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="94" pagestext="90 $to$ 102 $pages$"/>
+      <spine pages="98" pagestext="90 $to$ 102 $pages$"/>
+    </spines>
+  </album>
+
+<!-- A4 Fotobuch Softcover mit gestaltbarem Cover auf Hochglanzpapier = ALB87 --> 
+  <album  name="ALB87" albumtitle="photobook_a4_soft_glossy" albumsize="portrait" albumlinkcontent="A4_Upright" albumlinkcover="A4_Upright_Soft">
+  
+    <var_texts>
+	  <vtext name="producttitle1" text="$photobook_a4_soft_glossy$"/>
+	  <vtext name="ctext1" text="$ctext1a$ 26 $ctext1b$ 4 $ctext1c$ 130 $ctext1d$"/>
+	  <vtext name="lastpagetext" text="$lastpagetexta$ 26 $lastpagetextb$ 4 $lastpagetextc$ 130 $lastpagetextd$"/>
+	</var_texts>
+
+    <spines>
+      <spine pages="26" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="30" pagestext="26 $to$ 38 $pages$"/>
+      <spine pages="34" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="38" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="42" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="46" pagestext="42 $to$ 54 $pages$"/>
+      <spine pages="50" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="54" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="58" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="62" pagestext="58 $to$ 70 $pages$"/>
+      <spine pages="66" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="70" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="74" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="78" pagestext="74 $to$ 86 $pages$"/>
+      <spine pages="82" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="86" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="90" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="94" pagestext="90 $to$ 102 $pages$"/>
+      <spine pages="98" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="102" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="106" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="110" pagestext="106 $to$ 118 $pages$"/>
+      <spine pages="114" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="118" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="122" pagestext="122 $to$ 134 $pages$"/>
+	  <spine pages="126" pagestext="122 $to$ 134 $pages$"/>
+      <spine pages="130" pagestext="122 $to$ 134 $pages$"/>
+    </spines>
+  </album>
+
+<!-- A4 Panorama mit gestaltbarem Softcover auf Hochglanzpapier = ALB88 -->
+  <album  name="ALB88" albumtitle="photobook_a4_soft_across_glossy" albumsize="landscape" albumlinkcontent="A4_Across" albumlinkcover="A4_Across_Soft">
+  
+    <var_texts>
+	  <vtext name="producttitle1" text="$photobook_a4_soft_across_glossy$"/>
+	  <vtext name="ctext1" text="$ctext1a$ 26 $ctext1b$ 4 $ctext1c$ 130 $ctext1d$"/>
+	  <vtext name="lastpagetext" text="$lastpagetexta$ 26 $lastpagetextb$ 4 $lastpagetextc$ 130 $lastpagetextd$"/>
+	</var_texts>
+
+    <spines>
+      <spine pages="26" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="30" pagestext="26 $to$ 38 $pages$"/>
+      <spine pages="34" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="38" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="42" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="46" pagestext="42 $to$ 54 $pages$"/>
+      <spine pages="50" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="54" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="58" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="62" pagestext="58 $to$ 70 $pages$"/>
+      <spine pages="66" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="70" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="74" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="78" pagestext="74 $to$ 86 $pages$"/>
+      <spine pages="82" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="86" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="90" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="94" pagestext="90 $to$ 102 $pages$"/>
+      <spine pages="98" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="102" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="106" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="110" pagestext="106 $to$ 118 $pages$"/>
+      <spine pages="114" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="118" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="122" pagestext="122 $to$ 134 $pages$"/>
+	  <spine pages="126" pagestext="122 $to$ 134 $pages$"/>
+      <spine pages="130" pagestext="122 $to$ 134 $pages$"/>
+    </spines>
+  </album>
+
+<!-- Quad Fotobuch Hardcover mit gestaltbarem Cover auf Hochglanzfotopapier = ALB89-->
+  <album  name="ALB89" albumtitle="photobook_quad_hard_photopaper_glossy" albumsize="square" albumlinkcontent="Quad" albumlinkcover="Quad_Hard">
+  
+    <var_texts>
+	  <vtext name="producttitle1" text="$photobook_quad_hard_photopaper_glossy$"/>
+	  <vtext name="ctext1" text="$ctext1a$ 26 $ctext1b$ 4 $ctext1c$ 130 $ctext1d$"/>
+	  <vtext name="lastpagetext" text="$lastpagetexta$ 26 $lastpagetextb$ 4 $lastpagetextc$ 130 $lastpagetextd$"/>
+	</var_texts>
+
+    <spines>
+	  <spine pages="26" pagestext="26 $pages$"/>
+	  <spine pages="30" pagestext="30 $pages$"/>
+      <spine pages="34" pagestext="34 $pages$"/>
+	  <spine pages="38" pagestext="38 $pages$"/>
+	  <spine pages="42" pagestext="42 $pages$"/>
+	  <spine pages="46" pagestext="46 $pages$"/>
+      <spine pages="50" pagestext="50 $pages$"/>
+	  <spine pages="54" pagestext="54 $pages$"/>
+	  <spine pages="58" pagestext="58 $pages$"/>
+	  <spine pages="62" pagestext="62 $pages$"/>
+      <spine pages="66" pagestext="66 $pages$"/>
+	  <spine pages="70" pagestext="70 $pages$"/>
+	  <spine pages="74" pagestext="74 $pages$"/>
+	  <spine pages="78" pagestext="78 $pages$"/>
+      <spine pages="82" pagestext="82 $pages$"/>
+	  <spine pages="86" pagestext="86 $pages$"/>
+	  <spine pages="90" pagestext="90 $pages$"/>
+	  <spine pages="94" pagestext="94 $pages$"/>
+      <spine pages="98" pagestext="98 $pages$"/>
+	  <spine pages="102" pagestext="102 $pages$"/>
+	  <spine pages="106" pagestext="106 $pages$"/>
+	  <spine pages="110" pagestext="110 $pages$"/>
+      <spine pages="114" pagestext="114 $pages$"/>
+	  <spine pages="118" pagestext="118 $pages$"/>
+	  <spine pages="122" pagestext="122 $pages$"/>
+	  <spine pages="126" pagestext="126 $pages$"/>
+      <spine pages="130" pagestext="130 $pages$"/>
+    </spines>
+  </album>
+
+  <!-- A4 Fotobuch Hardcover auf Fotopapier Premium-Matt = ALB98 -->  
+  <album  name="ALB98" albumtitle="photobook_a4_hard_photopaper_matte" albumsize="portrait" albumlinkcontent="A4_Upright" albumlinkcover="A4_Upright_Hard">
+
+    <var_texts>
+	  <vtext name="producttitle1" text="$photobook_a4_hard_photopaper_matte$"/>
+	  <vtext name="ctext1" text="$ctext1a$ 26 $ctext1b$ 4 $ctext1c$ 130 $ctext1d$"/>
+	  <vtext name="lastpagetext" text="$lastpagetexta$ 26 $lastpagetextb$ 4 $lastpagetextc$ 130 $lastpagetextd$"/>
+	</var_texts>
+
+  <spines>
+      <spine pages="26" pagestext="26 $pages$"/>
+	  <spine pages="30" pagestext="30 $pages$"/>
+      <spine pages="34" pagestext="34 $pages$"/>
+	  <spine pages="38" pagestext="38 $pages$"/>
+	  <spine pages="42" pagestext="42 $pages$"/>
+	  <spine pages="46" pagestext="46 $pages$"/>
+      <spine pages="50" pagestext="50 $pages$"/>
+	  <spine pages="54" pagestext="54 $pages$"/>
+	  <spine pages="58" pagestext="58 $pages$"/>
+	  <spine pages="62" pagestext="62 $pages$"/>
+      <spine pages="66" pagestext="66 $pages$"/>
+	  <spine pages="70" pagestext="70 $pages$"/>
+	  <spine pages="74" pagestext="74 $pages$"/>
+	  <spine pages="78" pagestext="78 $pages$"/>
+      <spine pages="82" pagestext="82 $pages$"/>
+	  <spine pages="86" pagestext="86 $pages$"/>
+	  <spine pages="90" pagestext="90 $pages$"/>
+	  <spine pages="94" pagestext="94 $pages$"/>
+      <spine pages="98" pagestext="98 $pages$"/>
+	  <spine pages="102" pagestext="102 $pages$"/>
+	  <spine pages="106" pagestext="106 $pages$"/>
+	  <spine pages="110" pagestext="110 $pages$"/>
+      <spine pages="114" pagestext="114 $pages$"/>
+	  <spine pages="118" pagestext="118 $pages$"/>
+	  <spine pages="122" pagestext="122 $pages$"/>
+	  <spine pages="126" pagestext="126 $pages$"/>
+      <spine pages="130" pagestext="130 $pages$"/>
+	  
+    </spines>
+  </album>
+  
+  
+  <!-- CEWE Fotobuch A4 quer auf Fotopapier Premium-Matt mit gestaltbarem HardCover = ALB99 -->
+  <album  name="ALB99" albumtitle="photobook_a4_hard_across_photopaper_matte" albumsize="landscape" albumlinkcontent="A4_Across" albumlinkcover="A4_Across_Hard">
+  
+    <var_texts>
+	  <vtext name="producttitle1" text="$photobook_a4_hard_across_photopaper_matte$"/>
+	  <vtext name="ctext1" text="$ctext1a$ 26 $ctext1b$ 4 $ctext1c$ 130 $ctext1d$"/>
+	  <vtext name="lastpagetext" text="$lastpagetexta$ 26 $lastpagetextb$ 4 $lastpagetextc$ 130 $lastpagetextd$"/>
+	</var_texts>
+
+    <spines>
+      <spine pages="26" pagestext="26 $pages$"/>
+	  <spine pages="30" pagestext="30 $pages$"/>
+      <spine pages="34" pagestext="34 $pages$"/>
+	  <spine pages="38" pagestext="38 $pages$"/>
+	  <spine pages="42" pagestext="42 $pages$"/>
+	  <spine pages="46" pagestext="46 $pages$"/>
+      <spine pages="50" pagestext="50 $pages$"/>
+	  <spine pages="54" pagestext="54 $pages$"/>
+	  <spine pages="58" pagestext="58 $pages$"/>
+	  <spine pages="62" pagestext="62 $pages$"/>
+      <spine pages="66" pagestext="66 $pages$"/>
+	  <spine pages="70" pagestext="70 $pages$"/>
+	  <spine pages="74" pagestext="74 $pages$"/>
+	  <spine pages="78" pagestext="78 $pages$"/>
+      <spine pages="82" pagestext="82 $pages$"/>
+	  <spine pages="86" pagestext="86 $pages$"/>
+	  <spine pages="90" pagestext="90 $pages$"/>
+	  <spine pages="94" pagestext="94 $pages$"/>
+      <spine pages="98" pagestext="98 $pages$"/>
+	  <spine pages="102" pagestext="102 $pages$"/>
+	  <spine pages="106" pagestext="106 $pages$"/>
+	  <spine pages="110" pagestext="110 $pages$"/>
+      <spine pages="114" pagestext="114 $pages$"/>
+	  <spine pages="118" pagestext="118 $pages$"/>
+	  <spine pages="122" pagestext="122 $pages$"/>
+	  <spine pages="126" pagestext="126 $pages$"/>
+      <spine pages="130" pagestext="130 $pages$"/>
+    </spines>
+  </album>
+ 
+ <!-- CEWE Fotobuch XL auf Fotopapier Premium-Matt mit gestaltbarem HardCover = ALB100 -->
+  <album  name="ALB100" albumtitle="photobook_xl_hard_photopaper_matte" albumsize="large_square" albumlinkcontent="XL" albumlinkcover="XL_Hard">
+  
+    <var_texts>
+	  <vtext name="producttitle1" text="$photobook_xl_hard_photopaper_matte$"/>
+	  <vtext name="ctext1" text="$ctext1a$ 26 $ctext1b$ 4 $ctext1c$ 130 $ctext1d$"/>
+	  <vtext name="lastpagetext" text="$lastpagetexta$ 26 $lastpagetextb$ 4 $lastpagetextc$ 130 $lastpagetextd$"/>
+	</var_texts>
+
+    <spines>
+      <spine pages="26" pagestext="26 $pages$"/>
+	  <spine pages="30" pagestext="30 $pages$"/>
+      <spine pages="34" pagestext="34 $pages$"/>
+	  <spine pages="38" pagestext="38 $pages$"/>
+	  <spine pages="42" pagestext="42 $pages$"/>
+	  <spine pages="46" pagestext="46 $pages$"/>
+      <spine pages="50" pagestext="50 $pages$"/>
+	  <spine pages="54" pagestext="54 $pages$"/>
+	  <spine pages="58" pagestext="58 $pages$"/>
+	  <spine pages="62" pagestext="62 $pages$"/>
+      <spine pages="66" pagestext="66 $pages$"/>
+	  <spine pages="70" pagestext="70 $pages$"/>
+	  <spine pages="74" pagestext="74 $pages$"/>
+	  <spine pages="78" pagestext="78 $pages$"/>
+      <spine pages="82" pagestext="82 $pages$"/>
+	  <spine pages="86" pagestext="86 $pages$"/>
+	  <spine pages="90" pagestext="90 $pages$"/>
+	  <spine pages="94" pagestext="94 $pages$"/>
+      <spine pages="98" pagestext="98 $pages$"/>
+	  <spine pages="102" pagestext="102 $pages$"/>
+	  <spine pages="106" pagestext="106 $pages$"/>
+	  <spine pages="110" pagestext="110 $pages$"/>
+      <spine pages="114" pagestext="114 $pages$"/>
+	  <spine pages="118" pagestext="118 $pages$"/>
+	  <spine pages="122" pagestext="122 $pages$"/>
+	  <spine pages="126" pagestext="126 $pages$"/>
+      <spine pages="130" pagestext="130 $pages$"/>
+    </spines>
+  </album>
+ 
+   <!-- XXL "Panorama" mit gestaltbarem HardCover auf Fotopapier Premium-Matt = ALB101 -->
+  <album  name="ALB101" albumtitle="photobook_xxl_hard_across_photopaper_matte" albumsize="large_landscape" albumlinkcontent="XXL_Across" albumlinkcover="XXL_Across_Hard">
+  
+    <var_texts>
+	  <vtext name="producttitle1" text="$photobook_xxl_hard_across_photopaper_matte$"/>
+	  <vtext name="ctext1" text="$ctext1a$ 26 $ctext1b$ 4 $ctext1c$ 106 $ctext1d$"/>
+	  <vtext name="lastpagetext" text="$lastpagetexta$ 26 $lastpagetextb$ 4 $lastpagetextc$ 106 $lastpagetextd$"/>
+	</var_texts>
+
+    <spines>
+      <spine pages="26" pagestext="26 $pages$"/>
+	  <spine pages="30" pagestext="30 $pages$"/>
+      <spine pages="34" pagestext="34 $pages$"/>
+	  <spine pages="38" pagestext="38 $pages$"/>
+	  <spine pages="42" pagestext="42 $pages$"/>
+	  <spine pages="46" pagestext="46 $pages$"/>
+      <spine pages="50" pagestext="50 $pages$"/>
+	  <spine pages="54" pagestext="54 $pages$"/>
+	  <spine pages="58" pagestext="58 $pages$"/>
+	  <spine pages="62" pagestext="62 $pages$"/>
+      <spine pages="66" pagestext="66 $pages$"/>
+	  <spine pages="70" pagestext="70 $pages$"/>
+	  <spine pages="74" pagestext="74 $pages$"/>
+	  <spine pages="78" pagestext="78 $pages$"/>
+      <spine pages="82" pagestext="82 $pages$"/>
+	  <spine pages="86" pagestext="86 $pages$"/>
+	  <spine pages="90" pagestext="90 $pages$"/>
+	  <spine pages="94" pagestext="94 $pages$"/>
+      <spine pages="98" pagestext="98 $pages$"/>  
+	  <spine pages="102" pagestext="102 $pages$"/>
+	  <spine pages="106" pagestext="106 $pages$"/>
+	  
+    </spines>
+  </album>
+ 
+ <!-- CEWE Fotobuch quadratisch auf Fotopapier Premium-Matt mit gestaltbarem HardCover = ALB97 -->
+  <album  name="ALB97" albumtitle="photobook_quad_hard_photopaper_matte" albumsize="square" albumlinkcontent="Quad" albumlinkcover="Quad_Hard">
+  
+    <var_texts>
+	  <vtext name="producttitle1" text="$photobook_quad_hard_photopaper_matte$"/>
+	  <vtext name="ctext1" text="$ctext1a$ 26 $ctext1b$ 4 $ctext1c$ 130 $ctext1d$"/>
+	  <vtext name="lastpagetext" text="$lastpagetexta$ 26 $lastpagetextb$ 4 $lastpagetextc$ 130 $lastpagetextd$"/>
+	</var_texts>
+
+    <spines>
+      <spine pages="26" pagestext="26 $pages$"/>
+	  <spine pages="30" pagestext="30 $pages$"/>
+      <spine pages="34" pagestext="34 $pages$"/>
+	  <spine pages="38" pagestext="38 $pages$"/>
+	  <spine pages="42" pagestext="42 $pages$"/>
+	  <spine pages="46" pagestext="46 $pages$"/>
+      <spine pages="50" pagestext="50 $pages$"/>
+	  <spine pages="54" pagestext="54 $pages$"/>
+	  <spine pages="58" pagestext="58 $pages$"/>
+	  <spine pages="62" pagestext="62 $pages$"/>
+      <spine pages="66" pagestext="66 $pages$"/>
+	  <spine pages="70" pagestext="70 $pages$"/>
+	  <spine pages="74" pagestext="74 $pages$"/>
+	  <spine pages="78" pagestext="78 $pages$"/>
+      <spine pages="82" pagestext="82 $pages$"/>
+	  <spine pages="86" pagestext="86 $pages$"/>
+	  <spine pages="90" pagestext="90 $pages$"/>
+	  <spine pages="94" pagestext="94 $pages$"/>
+      <spine pages="98" pagestext="98 $pages$"/>  
+	  <spine pages="102" pagestext="102 $pages$"/>
+	  <spine pages="106" pagestext="106 $pages$"/>
+	  <spine pages="110" pagestext="110 $pages$"/>
+      <spine pages="114" pagestext="114 $pages$"/>
+	  <spine pages="118" pagestext="118 $pages$"/>
+	  <spine pages="122" pagestext="122 $pages$"/>
+	  <spine pages="126" pagestext="126 $pages$"/>
+      <spine pages="130" pagestext="130 $pages$"/>
+	  
+    </spines>
+  </album>
+
+  <!-- Compact Panorama Hardcover auf Fotopapier Premium-Matt = ALB96 -->
+  <album  name="ALB96" albumtitle="photobook_a5_hard_across_photopaper_matte" albumsize="small_landscape" albumlinkcontent="A5_Across" albumlinkcover="A5_Across_Hard">
+  
+    <var_texts>
+	  <vtext name="producttitle1" text="$photobook_a5_hard_across_photopaper_matte$"/>
+	  <vtext name="ctext1" text="$ctext1a$ 26 $ctext1b$ 4 $ctext1c$ 130 $ctext1d$"/>
+	  <vtext name="lastpagetext" text="$lastpagetexta$ 26 $lastpagetextb$ 4 $lastpagetextc$ 130 $lastpagetextd$"/>
+	</var_texts>
+
+    <spines>
+      <spine pages="26" pagestext="26 $pages$"/>
+	  <spine pages="30" pagestext="30 $pages$"/>
+      <spine pages="34" pagestext="34 $pages$"/>
+	  <spine pages="38" pagestext="38 $pages$"/>
+	  <spine pages="42" pagestext="42 $pages$"/>
+	  <spine pages="46" pagestext="46 $pages$"/>
+      <spine pages="50" pagestext="50 $pages$"/>
+	  <spine pages="54" pagestext="54 $pages$"/>
+	  <spine pages="58" pagestext="58 $pages$"/>
+	  <spine pages="62" pagestext="62 $pages$"/>
+      <spine pages="66" pagestext="66 $pages$"/>
+	  <spine pages="70" pagestext="70 $pages$"/>
+	  <spine pages="74" pagestext="74 $pages$"/>
+	  <spine pages="78" pagestext="78 $pages$"/>
+      <spine pages="82" pagestext="82 $pages$"/>
+	  <spine pages="86" pagestext="86 $pages$"/>
+	  <spine pages="90" pagestext="90 $pages$"/>
+	  <spine pages="94" pagestext="94 $pages$"/>
+      <spine pages="98" pagestext="98 $pages$"/>  
+	  <spine pages="102" pagestext="102 $pages$"/>
+	  <spine pages="106" pagestext="106 $pages$"/>
+	  <spine pages="110" pagestext="110 $pages$"/>
+      <spine pages="114" pagestext="114 $pages$"/>
+	  <spine pages="118" pagestext="118 $pages$"/>
+	  <spine pages="122" pagestext="122 $pages$"/>
+	  <spine pages="126" pagestext="126 $pages$"/>
+      <spine pages="130" pagestext="130 $pages$"/>
+	  
+    </spines>
+  </album>
+ 
+ <!-- Quad Fotobuch Hardcover mit gestaltbarem Cover (Matt Finishing) = ALB95-->
+  <album  name="ALB95" albumtitle="photobook_quad_hard_matte" albumsize="square" albumlinkcontent="Quad" albumlinkcover="Quad_Hard">
+  
+    <var_texts>
+	  <vtext name="producttitle1" text="$photobook_quad_hard_matte$"/>
+	  <vtext name="ctext1" text="$ctext1a$ 26 $ctext1b$ 4 $ctext1c$ 202 $ctext1d$"/>
+	  <vtext name="lastpagetext" text="$lastpagetexta$ 26 $lastpagetextb$ 4 $lastpagetextc$ 202 $lastpagetextd$"/>
+	</var_texts>
+
+    <spines>
+      <spine pages="26" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="30" pagestext="26 $to$ 38 $pages$"/>
+      <spine pages="34" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="38" pagestext="26 $to$ 38 $pages$"/>
+	  <spine pages="42" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="46" pagestext="42 $to$ 54 $pages$"/>
+      <spine pages="50" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="54" pagestext="42 $to$ 54 $pages$"/>
+	  <spine pages="58" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="62" pagestext="58 $to$ 70 $pages$"/>
+      <spine pages="66" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="70" pagestext="58 $to$ 70 $pages$"/>
+	  <spine pages="74" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="78" pagestext="74 $to$ 86 $pages$"/>
+      <spine pages="82" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="86" pagestext="74 $to$ 86 $pages$"/>
+	  <spine pages="90" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="94" pagestext="90 $to$ 102 $pages$"/>
+      <spine pages="98" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="102" pagestext="90 $to$ 102 $pages$"/>
+	  <spine pages="106" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="110" pagestext="106 $to$ 118 $pages$"/>
+      <spine pages="114" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="118" pagestext="106 $to$ 118 $pages$"/>
+	  <spine pages="122" pagestext="122 $to$ 134 $pages$"/>
+	  <spine pages="126" pagestext="122 $to$ 134 $pages$"/>
+      <spine pages="130" pagestext="122 $to$ 134 $pages$"/>
+	  <spine pages="134" pagestext="122 $to$ 134 $pages$"/>
+	  <spine pages="138" pagestext="138 $to$ 150 $pages$"/>
+	  <spine pages="142" pagestext="138 $to$ 150 $pages$"/>
+      <spine pages="146" pagestext="138 $to$ 150 $pages$"/>
+	  <spine pages="150" pagestext="138 $to$ 150 $pages$"/>
+	  <spine pages="154" pagestext="154 $to$ 166 $pages$"/>
+	  <spine pages="158" pagestext="154 $to$ 166 $pages$"/>
+      <spine pages="162" pagestext="154 $to$ 166 $pages$"/>
+	  <spine pages="166" pagestext="154 $to$ 166 $pages$"/>
+	  <spine pages="170" pagestext="170 $to$ 182 $pages$"/>
+	  <spine pages="174" pagestext="170 $to$ 182 $pages$"/>
+      <spine pages="178" pagestext="170 $to$ 182 $pages$"/>
+	  <spine pages="182" pagestext="170 $to$ 182 $pages$"/>
+	  <spine pages="186" pagestext="186 $to$ 198 $pages$"/>
+	  <spine pages="190" pagestext="186 $to$ 198 $pages$"/>
+      <spine pages="194" pagestext="186 $to$ 198 $pages$"/>
+	  <spine pages="198" pagestext="186 $to$ 198 $pages$"/>
+	  <spine pages="202" pagestext="202 $pages$"/>
+	  
+    </spines>
+  </album>
+ 
+ 
+ <!-- Compact Panorama Hardcover auf Fotopapier glänzend = ALB94 -->
+  <album  name="ALB94" albumtitle="photobook_a5_hard_across_photopaper_glossy" albumsize="small_landscape" albumlinkcontent="A5_Across" albumlinkcover="A5_Across_Hard">
+  
+    <var_texts>
+	  <vtext name="producttitle1" text="$photobook_a5_hard_across_photopaper_glossy$"/>
+	  <vtext name="ctext1" text="$ctext1a$ 26 $ctext1b$ 4 $ctext1c$ 130 $ctext1d$"/>
+	  <vtext name="lastpagetext" text="$lastpagetexta$ 26 $lastpagetextb$ 4 $lastpagetextc$ 130 $lastpagetextd$"/>
+	</var_texts>
+
+    <spines>
+      <spine pages="26" pagestext="26 $pages$"/>
+	  <spine pages="30" pagestext="30 $pages$"/>
+      <spine pages="34" pagestext="34 $pages$"/>
+	  <spine pages="38" pagestext="38 $pages$"/>
+	  <spine pages="42" pagestext="42 $pages$"/>
+	  <spine pages="46" pagestext="46 $pages$"/>
+      <spine pages="50" pagestext="50 $pages$"/>
+	  <spine pages="54" pagestext="54 $pages$"/>
+	  <spine pages="58" pagestext="58 $pages$"/>
+	  <spine pages="62" pagestext="62 $pages$"/>
+      <spine pages="66" pagestext="66 $pages$"/>
+	  <spine pages="70" pagestext="70 $pages$"/>
+	  <spine pages="74" pagestext="74 $pages$"/> 
+	  <spine pages="78" pagestext="78 $pages$"/>
+      <spine pages="82" pagestext="82 $pages$"/>
+	  <spine pages="86" pagestext="86 $pages$"/>
+	  <spine pages="90" pagestext="90 $pages$"/>
+	  <spine pages="94" pagestext="94 $pages$"/>
+      <spine pages="98" pagestext="98 $pages$"/>  
+	  <spine pages="102" pagestext="102 $pages$"/>
+	  <spine pages="106" pagestext="106 $pages$"/>
+	  <spine pages="110" pagestext="110 $pages$"/>
+      <spine pages="114" pagestext="114 $pages$"/>
+	  <spine pages="118" pagestext="118 $pages$"/>
+	  <spine pages="122" pagestext="122 $pages$"/>
+	  <spine pages="126" pagestext="126 $pages$"/>
+      <spine pages="130" pagestext="130 $pages$"/>
+	  
+    </spines>
+  </album>
+  
+</fotobookdefinitions>
+</tcconfig>

@@ -1,0 +1,206 @@
+package presets
+
+import (
+	"archive/zip"
+	"bytes"
+	"context"
+	"encoding/xml"
+	"fmt"
+	"io/fs"
+	"math"
+	"os"
+	"os/exec"
+	"path/filepath"
+	"strconv"
+	"strings"
+	"testing"
+
+	"photobook/internal/cewe"
+	"photobook/internal/printing"
+)
+
+const (
+	ceweFixtures = "testdata/cewe"
+	mmPerPoint   = 25.4 / 72
+)
+
+type idmlPage struct {
+	Width   float64 `xml:"PageWidth,attr"`
+	Height  float64 `xml:"PageHeight,attr"`
+	Top     float64 `xml:"DocumentBleedTopOffset,attr"`
+	Bottom  float64 `xml:"DocumentBleedBottomOffset,attr"`
+	Inside  float64 `xml:"DocumentBleedInsideOrLeftOffset,attr"`
+	Outside float64 `xml:"DocumentBleedOutsideOrRightOffset,attr"`
+}
+
+// readIDMLPage reads the generator's final document preferences in points,
+// independently of the parser for the generator's input templates.
+func readIDMLPage(t *testing.T, name string) idmlPage {
+	t.Helper()
+	archive, err := zip.OpenReader(filepath.Join(ceweFixtures, name))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer archive.Close()
+	preferences, err := fs.ReadFile(archive, "Resources/Preferences.xml")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var document struct {
+		Page idmlPage `xml:"DocumentPreference"`
+	}
+	if err := xml.Unmarshal(preferences, &document); err != nil {
+		t.Fatal(err)
+	}
+	if document.Page.Width <= 0 || document.Page.Height <= 0 {
+		t.Fatalf("%s: missing or invalid document dimensions", name)
+	}
+	return document.Page
+}
+
+// resolveCEWE30PagePreset selects the product used for the reference IDML output.
+func resolveCEWE30PagePreset(t *testing.T) printing.FormatParameters {
+	t.Helper()
+	config, err := os.ReadFile(filepath.Join(ceweFixtures, "tc_config.xml"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	products, err := os.ReadFile(filepath.Join(ceweFixtures, "tc_fotobook.xml"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	catalog, err := cewe.Load(bytes.NewReader(config), bytes.NewReader(products), os.DirFS(filepath.Join(ceweFixtures, "Templates")))
+	if err != nil {
+		t.Fatal(err)
+	}
+	provider, err := NewCEWE(catalog)
+	if err != nil {
+		t.Fatal(err)
+	}
+	parameters, err := provider.Resolve(map[string]string{
+		"binding": "hardcover", "paper": "fotopaper-matte", "format": "large_square", "pages": "30",
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	return parameters
+}
+
+// checkIDMLGeometry compares the preset's trim and each bleed edge with the reference document.
+func checkIDMLGeometry(t *testing.T, want idmlPage, widthMM, heightMM float64, bleed printing.Edges) {
+	t.Helper()
+	for _, measurement := range []struct {
+		name          string
+		gotMM, wantPt float64
+	}{
+		{"trim width", widthMM, want.Width},
+		{"trim height", heightMM, want.Height},
+		{"top bleed", bleed.Top, want.Top},
+		{"bottom bleed", bleed.Bottom, want.Bottom},
+		{"inside/left bleed", bleed.Inside, want.Inside},
+		{"outside/right bleed", bleed.Outside, want.Outside},
+	} {
+		wantMM := measurement.wantPt * mmPerPoint
+		if math.Abs(measurement.gotMM-wantMM) > 0.001 {
+			t.Errorf("%s = %.3f mm, want %.3f mm", measurement.name, measurement.gotMM, wantMM)
+		}
+	}
+}
+
+// checkPDFMediaBoxes compares every exported page's canvas to the IDML trim plus bleed.
+func checkPDFMediaBoxes(t *testing.T, pdfinfo string, pdf []byte, pageCount int, reference idmlPage) {
+	t.Helper()
+	path := filepath.Join(t.TempDir(), "export.pdf")
+	if err := os.WriteFile(path, pdf, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	command := exec.Command(pdfinfo, "-box", "-f", "1", "-l", strconv.Itoa(pageCount), path)
+	command.Env = append(os.Environ(), "LC_ALL=C")
+	output, err := command.CombinedOutput()
+	if err != nil {
+		t.Fatalf("pdfinfo: %v\n%s", err, output)
+	}
+	wantBox := [4]float64{0, 0, reference.Width + reference.Inside + reference.Outside, reference.Height + reference.Top + reference.Bottom}
+	mediaBoxes := 0
+	pages := 0
+	for _, line := range strings.Split(string(output), "\n") {
+		if strings.HasPrefix(line, "Pages:") {
+			if _, err := fmt.Sscanf(line, "Pages: %d", &pages); err != nil {
+				t.Fatalf("cannot read page count: %q: %v", line, err)
+			}
+		}
+		if !strings.Contains(line, "MediaBox:") {
+			continue
+		}
+		var page int
+		var gotBox [4]float64
+		if _, err := fmt.Sscanf(line, "Page %d MediaBox: %f %f %f %f", &page, &gotBox[0], &gotBox[1], &gotBox[2], &gotBox[3]); err != nil {
+			t.Fatalf("cannot read page box: %q: %v", line, err)
+		}
+		mediaBoxes++
+		for i, want := range wantBox {
+			if math.Abs(gotBox[i]-want) > 0.02 { // pdfinfo rounds to two decimal places.
+				t.Errorf("page %d MediaBox = %.2f pt, want %.2f pt", page, gotBox, wantBox)
+				break
+			}
+		}
+	}
+	if pages != pageCount || mediaBoxes != pageCount {
+		t.Errorf("got %d pages and %d MediaBoxes, want %d of each", pages, mediaBoxes, pageCount)
+	}
+}
+
+// TestCEWEPresetMatchesIDML checks a real CEWE selection against the generator's output.
+func TestCEWEPresetMatchesIDML(t *testing.T) {
+	parameters := resolveCEWE30PagePreset(t)
+	if parameters.RequiredPageCount != 30 {
+		t.Errorf("preset requires %d pages, want 30", parameters.RequiredPageCount)
+	}
+	t.Run("content", func(t *testing.T) {
+		content := parameters.Content
+		checkIDMLGeometry(t, readIDMLPage(t, "CEWE-content.idml"), content.WidthMM, content.HeightMM, content.Bleed)
+	})
+	t.Run("cover", func(t *testing.T) {
+		cover := parameters.Cover
+		checkIDMLGeometry(t, readIDMLPage(t, "CEWE-cover.idml"), 2*cover.PanelWidthMM+cover.Spine.WidthMM, cover.PanelHeightMM, cover.Bleed)
+	})
+}
+
+// TestCEWEPDFIncludesDocumentBleed checks the rendered canvas, not PDF/X conformance.
+func TestCEWEPDFIncludesDocumentBleed(t *testing.T) {
+	typst, err := exec.LookPath("typst")
+	if err != nil {
+		t.Skip("typst executable is not installed")
+	}
+	pdfinfo, err := exec.LookPath("pdfinfo")
+	if err != nil {
+		t.Skip("pdfinfo executable is not installed (provided by poppler-utils)")
+	}
+	jobOptions, err := os.ReadFile(filepath.Join(ceweFixtures, "CEWE_FOTOBUCH_v3.0.joboptions"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(strings.Join(strings.Fields(string(jobOptions)), " "), "/UseDocumentBleed true ") {
+		t.Fatal("CEWE job options no longer call for including document bleed")
+	}
+	renderer, err := printing.NewTypstRenderer(typst)
+	if err != nil {
+		t.Fatal(err)
+	}
+	parameters := resolveCEWE30PagePreset(t)
+	format := printing.BookFormat{Parameters: parameters}
+	t.Run("content", func(t *testing.T) {
+		pdf, err := renderer.RenderBook(context.Background(), format, make([]printing.BookPage, 30))
+		if err != nil {
+			t.Fatal(err)
+		}
+		checkPDFMediaBoxes(t, pdfinfo, pdf, 30, readIDMLPage(t, "CEWE-content.idml"))
+	})
+	t.Run("cover", func(t *testing.T) {
+		pdf, err := renderer.RenderCover(context.Background(), format, printing.BookCover{SpineWidthMM: parameters.Cover.Spine.WidthMM})
+		if err != nil {
+			t.Fatal(err)
+		}
+		checkPDFMediaBoxes(t, pdfinfo, pdf, 1, readIDMLPage(t, "CEWE-cover.idml"))
+	})
+}

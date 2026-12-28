@@ -1,0 +1,3170 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- diese Datei enthaelt die notwendigen konfigurationen des clients -->
+<!-- Fehlkonfiguration kann dazu fuehren, dass das Programm unerwartetes Verhalten zeigt -->
+
+<!-- Alle Angaben in 10 mm. -->
+
+<fotobookdefinitions>
+	<!-- A4 Fotobuch Hardcover mit gestaltbarem Cover = ALB15 -->
+	<!-- rechecked by DF according to Image and Text Positioning V1.18 -->
+	<album name="ALB15"
+			safetymargin="50"
+			bleedmargin="30" bleedmargincover="100"
+			coverextravertical="50" coverextrahorizontal="50"
+			productionPageNumbering="cover_is_0" defaultSellingPages="26"
+			hasAssistant="true" hasLogoOnSpine="true"
+			space="600cm2" binding="hardcover" pageNamingStyle="book" sortSequence="100">
+		<barcodes>
+			<barcode left="980" bottom="2810" width="330" height="121" pageNr="0" reverseOrder="false"/>
+		</barcodes>
+		<usablesize width="2050" height="2700"/>
+		<productionnumbering>0,1,2,3,4</productionnumbering>
+		<pages>FullCover, Spine, FullCover, Empty, NormalPages, Empty</pages>
+		<spines>
+			<spine pages="26" maxfontheight="10" width="70" spinetextwidth="70"/>
+			<spine pages="30" maxfontheight="10" width="70" spinetextwidth="70"/>
+			<spine pages="34" maxfontheight="10" width="70" spinetextwidth="70"/>
+			<spine pages="38" maxfontheight="10" width="70" spinetextwidth="70"/>
+			<spine pages="42" maxfontheight="10" width="83" spinetextwidth="83"/>
+			<spine pages="46" maxfontheight="10" width="83" spinetextwidth="83"/>
+			<spine pages="50" maxfontheight="10" width="83" spinetextwidth="83"/>
+			<spine pages="54" maxfontheight="20" width="83" spinetextwidth="83"/>
+			<spine pages="58" maxfontheight="20" width="96" spinetextwidth="96"/>
+			<spine pages="62" maxfontheight="20" width="96" spinetextwidth="96"/>
+			<spine pages="66" maxfontheight="20" width="96" spinetextwidth="96"/>
+			<spine pages="70" maxfontheight="20" width="96" spinetextwidth="96"/>
+			<spine pages="74" maxfontheight="20" width="109" spinetextwidth="109"/>
+			<spine pages="78" maxfontheight="20" width="109" spinetextwidth="109"/>
+			<spine pages="82" maxfontheight="20" width="109" spinetextwidth="109"/>
+			<spine pages="86" maxfontheight="20" width="109" spinetextwidth="109"/>
+			<spine pages="90" maxfontheight="28" width="122" spinetextwidth="122"/>
+			<spine pages="94" maxfontheight="28" width="122" spinetextwidth="122"/>
+			<spine pages="98" maxfontheight="28" width="122" spinetextwidth="122"/>
+			<spine pages="102" maxfontheight="28" width="122" spinetextwidth="122"/>
+			<spine pages="106" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="110" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="114" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="118" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="122" maxfontheight="32" width="148" spinetextwidth="148"/>
+			<spine pages="126" maxfontheight="32" width="148" spinetextwidth="148"/>
+			<spine pages="130" maxfontheight="32" width="148" spinetextwidth="148"/>
+			<spine pages="134" maxfontheight="32" width="148" spinetextwidth="148"/>
+			<spine pages="138" maxfontheight="32" width="161" spinetextwidth="161"/>
+			<spine pages="142" maxfontheight="32" width="161" spinetextwidth="161"/>
+			<spine pages="146" maxfontheight="32" width="161" spinetextwidth="161"/>
+			<spine pages="150" maxfontheight="32" width="161" spinetextwidth="161"/>
+			<spine pages="154" maxfontheight="36" width="174" spinetextwidth="174"/>
+			<spine pages="158" maxfontheight="36" width="174" spinetextwidth="174"/>
+			<spine pages="162" maxfontheight="36" width="174" spinetextwidth="174"/>
+			<spine pages="166" maxfontheight="36" width="174" spinetextwidth="174"/>
+			<spine pages="170" maxfontheight="36" width="187" spinetextwidth="187"/>
+			<spine pages="174" maxfontheight="36" width="187" spinetextwidth="187"/>
+			<spine pages="178" maxfontheight="36" width="187" spinetextwidth="187"/>
+			<spine pages="182" maxfontheight="36" width="187" spinetextwidth="187"/>
+			<spine pages="186" maxfontheight="40" width="200" spinetextwidth="200"/>
+			<spine pages="190" maxfontheight="40" width="200" spinetextwidth="200"/>
+			<spine pages="194" maxfontheight="40" width="200" spinetextwidth="200"/>
+			<spine pages="198" maxfontheight="40" width="200" spinetextwidth="200"/>
+			<spine pages="202" maxfontheight="40" width="187" spinetextwidth="213"/>
+			
+		</spines>
+		<defaults>
+			<default pageType="FullCover" alignment="left" background="Weiß" layout="emptypage"/>
+			<default pageType="Spine" background="Weiß" layout="emptypage"/>
+			<default pageType="FullCover" alignment="right" background="Weiß" layout="4 Bilder vertikal rechts portrait"/>
+			<default pageType="Normal" alignment="left" background="Weiß" layout="schema_portrait_002"/>
+			<default pageType="Normal" alignment="right" background="Weiß" layout="schema_portrait_002"/>
+			<default pageType="Empty" background="empty-ffffff" layout="emptypage"/>
+			<default theme="albfreetheme" pageType="Normal" alignment="left" background="Weiß" layout="albfreetheme_a4_links_4_portrait"/>
+			<default theme="albfreetheme" pageType="Normal" alignment="right" background="Weiß" layout="albfreetheme_a4_links_4_portrait"/>
+		</defaults>
+		<surroundings>
+			<surrounding type="book" hasbindingshade="true" pageType="FullCover, Spine, Empty, NormalPage"/>
+		</surroundings>
+		<pageNumberConfig>
+			<margin verticalMargin = "50" horizontalMargin = "110" />
+			<font fontSize = "12"/>
+		</pageNumberConfig>
+	</album>
+
+	<!-- Luxusfotobuch A4 quer mit gestaltbarem HardCover = ALB35 -->
+	<!-- rechecked by DF according to Image and Text Positioning V1.18 -->
+	<album name="ALB35"
+			safetymargin="50"
+			bleedmargin="30" bleedmargincover="100"
+			coverextravertical="50" coverextrahorizontal="50"
+			productionPageNumbering="cover_is_0" orientation="landscape" defaultSellingPages="26"
+			hasAssistant="true" hasLogoOnSpine="true"
+			space="600cm2" binding="hardcover" pageNamingStyle="book" sortSequence="102">
+		<barcodes>
+			<barcode left="1305" bottom="2160" width="330" height="121" pageNr="0" reverseOrder="false"/>
+		</barcodes>
+		<usablesize width="2700" height="2050"/>
+		<productionnumbering>0,1,2,3,4</productionnumbering>
+		<pages>FullCover, Spine, FullCover, Empty, NormalPages, Empty</pages>
+		<spines>
+			<spine pages="26" maxfontheight="10" width="70" spinetextwidth="70"/>
+			<spine pages="30" maxfontheight="10" width="70" spinetextwidth="70"/>
+			<spine pages="34" maxfontheight="10" width="70" spinetextwidth="70"/>
+			<spine pages="38" maxfontheight="10" width="70" spinetextwidth="70"/>
+			<spine pages="42" maxfontheight="10" width="83" spinetextwidth="83"/>
+			<spine pages="46" maxfontheight="10" width="83" spinetextwidth="83"/>
+			<spine pages="50" maxfontheight="10" width="83" spinetextwidth="83"/>
+			<spine pages="54" maxfontheight="20" width="83" spinetextwidth="83"/>
+			<spine pages="58" maxfontheight="20" width="96" spinetextwidth="96"/>
+			<spine pages="62" maxfontheight="20" width="96" spinetextwidth="96"/>
+			<spine pages="66" maxfontheight="20" width="96" spinetextwidth="96"/>
+			<spine pages="70" maxfontheight="20" width="96" spinetextwidth="96"/>
+			<spine pages="74" maxfontheight="20" width="109" spinetextwidth="109"/>
+			<spine pages="78" maxfontheight="20" width="109" spinetextwidth="109"/>
+			<spine pages="82" maxfontheight="20" width="109" spinetextwidth="109"/>
+			<spine pages="86" maxfontheight="20" width="109" spinetextwidth="109"/>
+			<spine pages="90" maxfontheight="28" width="122" spinetextwidth="122"/>
+			<spine pages="94" maxfontheight="28" width="122" spinetextwidth="122"/>
+			<spine pages="98" maxfontheight="28" width="122" spinetextwidth="122"/>
+			<spine pages="102" maxfontheight="28" width="122" spinetextwidth="122"/>
+			<spine pages="106" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="110" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="114" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="118" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="122" maxfontheight="32" width="148" spinetextwidth="148"/>
+			<spine pages="126" maxfontheight="32" width="148" spinetextwidth="148"/>
+			<spine pages="130" maxfontheight="32" width="148" spinetextwidth="148"/>
+			<spine pages="134" maxfontheight="32" width="148" spinetextwidth="148"/>
+			<spine pages="138" maxfontheight="32" width="161" spinetextwidth="161"/>
+			<spine pages="142" maxfontheight="32" width="161" spinetextwidth="161"/>
+			<spine pages="146" maxfontheight="32" width="161" spinetextwidth="161"/>
+			<spine pages="150" maxfontheight="32" width="161" spinetextwidth="161"/>
+			<spine pages="154" maxfontheight="36" width="174" spinetextwidth="174"/>
+			<spine pages="158" maxfontheight="36" width="174" spinetextwidth="174"/>
+			<spine pages="162" maxfontheight="36" width="174" spinetextwidth="174"/>
+			<spine pages="166" maxfontheight="36" width="174" spinetextwidth="174"/>
+			<spine pages="170" maxfontheight="36" width="187" spinetextwidth="187"/>
+			<spine pages="174" maxfontheight="36" width="187" spinetextwidth="187"/>
+			<spine pages="178" maxfontheight="36" width="187" spinetextwidth="187"/>	
+			<spine pages="182" maxfontheight="36" width="187" spinetextwidth="187"/>
+			<spine pages="186" maxfontheight="40" width="200" spinetextwidth="200"/>
+			<spine pages="190" maxfontheight="40" width="200" spinetextwidth="200"/>
+			<spine pages="194" maxfontheight="40" width="200" spinetextwidth="200"/>
+			<spine pages="198" maxfontheight="40" width="200" spinetextwidth="200"/>
+			<spine pages="202" maxfontheight="40" width="187" spinetextwidth="213"/>
+		</spines>
+		<defaults>
+			<default pageType="FullCover" alignment="left" background="Weiß" layout="emptypage"/>
+			<default pageType="Spine" background="Weiß" layout="emptypage-xl"/>
+			<default pageType="FullCover" alignment="right" background="Weiß" layout="4 Bilder vertikal rechts landscape"/>
+			<default pageType="Normal" alignment="left" background="Weiß" layout="XXL-2 Bilder quer 1"/>
+			<default pageType="Normal" alignment="right" background="Weiß" layout="XXL-2 Bilder quer 1"/>
+			<default pageType="Empty" background="empty-ffffff" layout="emptypage"/>
+		</defaults>
+		<surroundings>
+			<surrounding type="book" hasbindingshade="true" pageType="FullCover, Spine, Empty, NormalPage"/>
+		</surroundings>
+		<pageNumberConfig>
+			<margin verticalMargin = "50" horizontalMargin = "111" />
+			<font fontSize = "12"/>
+		</pageNumberConfig>
+	</album>
+
+	<!-- Luxusfotobuch A4 quer mit gestaltbarem HardCover auf Hochgalnzpapier = ALB63 -->
+	<!-- rechecked by DF according to Image and Text Positioning V1.18 -->
+	<album name="ALB63"
+			safetymargin="50"
+			bleedmargin="30" bleedmargincover="100"
+			coverextravertical="50" coverextrahorizontal="50"
+			productionPageNumbering="cover_is_0" orientation="landscape" defaultSellingPages="26"
+			hasAssistant="true" hasLogoOnSpine="true"
+			space="600cm2" binding="hardcover" pageNamingStyle="book" sortSequence="102"
+			paper="glossy" >
+		<barcodes>
+			<barcode left="1305" bottom="2160" width="330" height="121" pageNr="0" reverseOrder="false"/>
+		</barcodes>
+		<usablesize width="2700" height="2050"/>
+		<productionnumbering>0,1,2,3,4</productionnumbering>
+		<pages>FullCover, Spine, FullCover, Empty, NormalPages, Empty</pages>
+		<spines>
+			<spine pages="26" maxfontheight="10" width="70" spinetextwidth="70"/>
+			<spine pages="30" maxfontheight="10" width="70" spinetextwidth="70"/>
+			<spine pages="34" maxfontheight="10" width="70" spinetextwidth="70"/>
+			<spine pages="38" maxfontheight="10" width="70" spinetextwidth="70"/>
+			<spine pages="42" maxfontheight="10" width="83" spinetextwidth="83"/>
+			<spine pages="46" maxfontheight="10" width="83" spinetextwidth="83"/>
+			<spine pages="50" maxfontheight="10" width="83" spinetextwidth="83"/>
+			<spine pages="54" maxfontheight="20" width="83" spinetextwidth="83"/>
+			<spine pages="58" maxfontheight="20" width="96" spinetextwidth="96"/>
+			<spine pages="62" maxfontheight="20" width="96" spinetextwidth="96"/>
+			<spine pages="66" maxfontheight="20" width="96" spinetextwidth="96"/>
+			<spine pages="70" maxfontheight="20" width="96" spinetextwidth="96"/>
+			<spine pages="74" maxfontheight="20" width="109" spinetextwidth="109"/>
+			<spine pages="78" maxfontheight="20" width="109" spinetextwidth="109"/>
+			<spine pages="82" maxfontheight="20" width="109" spinetextwidth="109"/>
+			<spine pages="86" maxfontheight="20" width="109" spinetextwidth="109"/>
+			<spine pages="90" maxfontheight="28" width="122" spinetextwidth="122"/>
+			<spine pages="94" maxfontheight="28" width="122" spinetextwidth="122"/>
+			<spine pages="98" maxfontheight="28" width="122" spinetextwidth="122"/>
+			<spine pages="102" maxfontheight="28" width="122" spinetextwidth="122"/>
+			<spine pages="106" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="110" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="114" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="118" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="122" maxfontheight="32" width="148" spinetextwidth="148"/>
+			<spine pages="126" maxfontheight="32" width="148" spinetextwidth="148"/>
+			<spine pages="130" maxfontheight="32" width="148" spinetextwidth="148"/>
+			<spine pages="134" maxfontheight="32" width="148" spinetextwidth="148"/>
+			<spine pages="138" maxfontheight="32" width="161" spinetextwidth="161"/>
+			<spine pages="142" maxfontheight="32" width="161" spinetextwidth="161"/>
+			<spine pages="146" maxfontheight="32" width="161" spinetextwidth="161"/>
+			<spine pages="150" maxfontheight="32" width="161" spinetextwidth="161"/>
+			<spine pages="154" maxfontheight="36" width="174" spinetextwidth="174"/>
+		</spines>
+		<defaults>
+			<default pageType="FullCover" alignment="left" background="Weiß" layout="emptypage"/>
+			<default pageType="Spine" background="Weiß" layout="emptypage-xl"/>
+			<default pageType="FullCover" alignment="right" background="Weiß" layout="4 Bilder vertikal rechts landscape"/>
+			<default pageType="Normal" alignment="left" background="Weiß" layout="XXL-2 Bilder quer 1"/>
+			<default pageType="Normal" alignment="right" background="Weiß" layout="XXL-2 Bilder quer 1"/>
+			<default pageType="Empty" background="empty-ffffff" layout="emptypage"/>
+		</defaults>
+		<surroundings>
+			<surrounding type="book" hasbindingshade="true" pageType="FullCover, Spine, Empty, NormalPage"/>
+		</surroundings>
+		<pageNumberConfig>
+			<margin verticalMargin = "50" horizontalMargin = "111" />
+			<font fontSize = "12"/>
+		</pageNumberConfig>
+	</album>
+
+	<!-- CEWE Fotobuch A4 quer auf Fotopapier mit gestaltbarem HardCover = ALB41 -->
+	<!-- rechecked by DF according to Image and Text Positioning V1.18 -->
+	<album name="ALB41"
+			safetymargin="50"
+			bleedmargin="30" bleedmargincover="100"
+			coverextravertical="50" coverextrahorizontal="50"
+			productionPageNumbering="cover_is_0" orientation="landscape" defaultSellingPages="26"
+			hasAssistant="true" hasLogoOnSpine="true"
+			space="600cm2" binding="hardcover" pageNamingStyle="book" sortSequence="102"
+			paper="fotopaper">
+		<barcodes>
+			<barcode left="1305" bottom="2160" width="330" height="121" pageNr="0" reverseOrder="false"/>
+		</barcodes>
+		<usablesize width="2700" height="2050"/>
+		<productionnumbering>0,1,2,3,4</productionnumbering>
+		<pages>FullCover, Spine, FullCover, Empty, NormalPages, Empty</pages>
+		<spines>
+			<spine pages="26" maxfontheight="20" width="90" spinetextwidth="90"/>
+			<spine pages="30" maxfontheight="20" width="90" spinetextwidth="90"/>
+			<spine pages="34" maxfontheight="22" width="105" spinetextwidth="105"/>
+			<spine pages="38" maxfontheight="22" width="105" spinetextwidth="105"/>
+			<spine pages="42" maxfontheight="26" width="120" spinetextwidth="120"/>
+			<spine pages="46" maxfontheight="28" width="120" spinetextwidth="120"/>
+			<spine pages="50" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="54" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="58" maxfontheight="32" width="150" spinetextwidth="150"/>
+			<spine pages="62" maxfontheight="36" width="150" spinetextwidth="150"/>
+			<spine pages="66" maxfontheight="32" width="165" spinetextwidth="165"/>
+			<spine pages="70" maxfontheight="36" width="165" spinetextwidth="165"/>
+			<spine pages="74" maxfontheight="36" width="180" spinetextwidth="180"/>
+			<spine pages="78" maxfontheight="36" width="180" spinetextwidth="180"/>
+			<spine pages="82" maxfontheight="36" width="195" spinetextwidth="195"/>
+			<spine pages="86" maxfontheight="36" width="195" spinetextwidth="195"/>
+			<spine pages="90" maxfontheight="48" width="210" spinetextwidth="210"/>
+			<spine pages="94" maxfontheight="48" width="210" spinetextwidth="210"/>
+			<spine pages="98" maxfontheight="48" width="225" spinetextwidth="225"/>
+			<spine pages="102" maxfontheight="48" width="225" spinetextwidth="225"/>
+			<spine pages="106" maxfontheight="60" width="240" spinetextwidth="240"/>
+			<spine pages="110" maxfontheight="60" width="240" spinetextwidth="240"/>
+			<spine pages="114" maxfontheight="60" width="255" spinetextwidth="255"/>
+			<spine pages="118" maxfontheight="60" width="255" spinetextwidth="255"/>
+			<spine pages="122" maxfontheight="72" width="270" spinetextwidth="270"/>
+			<spine pages="126" maxfontheight="72" width="270" spinetextwidth="270"/>
+			<spine pages="130" maxfontheight="72" width="285" spinetextwidth="285"/>
+					
+		</spines>
+		<defaults>
+			<default pageType="FullCover" alignment="left" background="Weiß" layout="emptypage"/>
+			<default pageType="Spine" background="Weiß" layout="emptypage"/>
+			<default pageType="FullCover" alignment="right" background="Weiß" layout="4 Bilder vertikal rechts portrait"/>
+			<default pageType="Normal" alignment="left" background="Weiß" layout="XXL-2 Bilder quer 1"/>
+			<default pageType="Normal" alignment="right" background="Weiß" layout="XXL-2 Bilder quer 1"/>
+			<default pageType="Empty" background="empty-ffffff" layout="emptypage"/>
+		</defaults>
+		<surroundings>
+			<surrounding type="photopaperbook" pageType="FullCover, Spine, Empty, NormalPage"/>
+		</surroundings>
+		<pageNumberConfig>
+			<margin verticalMargin = "50" horizontalMargin = "111" />
+			<font fontSize = "12"/>
+		</pageNumberConfig>
+	</album>
+
+	<!-- A4 Panorama HardCover auf Hochglanzfotopapier = ALB74 -->
+	<!-- rechecked by DF according to Image and Text Positioning V1.18 -->
+	<album name="ALB74"
+			safetymargin="50"
+			bleedmargin="30" bleedmargincover="100"
+			coverextravertical="50" coverextrahorizontal="50"
+			productionPageNumbering="cover_is_0" orientation="landscape" defaultSellingPages="26"
+			hasAssistant="true" hasLogoOnSpine="true"
+			space="600cm2" binding="hardcover" pageNamingStyle="book" sortSequence="102"
+			paper="fotopaper-glossy" >
+		<barcodes>
+			<barcode left="1305" bottom="2160" width="330" height="121" pageNr="0" reverseOrder="false"/>
+		</barcodes>
+		<usablesize width="2700" height="2050"/>
+		<productionnumbering>0,1,2,3,4</productionnumbering>
+		<pages>FullCover, Spine, FullCover, Empty, NormalPages, Empty</pages>
+		<spines>
+			<spine pages="26" maxfontheight="20" width="90" spinetextwidth="90"/>
+			<spine pages="30" maxfontheight="20" width="90" spinetextwidth="90"/>
+			<spine pages="34" maxfontheight="22" width="105" spinetextwidth="105"/>
+			<spine pages="38" maxfontheight="22" width="105" spinetextwidth="105"/>
+			<spine pages="42" maxfontheight="26" width="120" spinetextwidth="120"/>
+			<spine pages="46" maxfontheight="28" width="120" spinetextwidth="120"/>
+			<spine pages="50" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="54" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="58" maxfontheight="32" width="150" spinetextwidth="150"/>
+			<spine pages="62" maxfontheight="36" width="150" spinetextwidth="150"/>
+			<spine pages="66" maxfontheight="32" width="165" spinetextwidth="165"/>
+			<spine pages="70" maxfontheight="36" width="165" spinetextwidth="165"/>
+			<spine pages="74" maxfontheight="36" width="180" spinetextwidth="180"/>
+			<spine pages="78" maxfontheight="36" width="180" spinetextwidth="180"/>
+			<spine pages="82" maxfontheight="36" width="195" spinetextwidth="195"/>
+			<spine pages="86" maxfontheight="36" width="195" spinetextwidth="195"/>
+			<spine pages="90" maxfontheight="48" width="210" spinetextwidth="210"/>
+			<spine pages="94" maxfontheight="48" width="210" spinetextwidth="210"/>
+			<spine pages="98" maxfontheight="48" width="225" spinetextwidth="225"/>
+			<spine pages="102" maxfontheight="48" width="225" spinetextwidth="225"/>
+			<spine pages="106" maxfontheight="60" width="240" spinetextwidth="240"/>
+			<spine pages="110" maxfontheight="60" width="240" spinetextwidth="240"/>
+			<spine pages="114" maxfontheight="60" width="255" spinetextwidth="255"/>
+			<spine pages="118" maxfontheight="60" width="255" spinetextwidth="255"/>
+			<spine pages="122" maxfontheight="72" width="270" spinetextwidth="270"/>
+			<spine pages="126" maxfontheight="72" width="270" spinetextwidth="270"/>
+			<spine pages="130" maxfontheight="72" width="285" spinetextwidth="285"/>
+		</spines>
+		<defaults>
+			<default pageType="FullCover" alignment="left" background="Weiß" layout="emptypage"/>
+			<default pageType="Spine" background="Weiß" layout="emptypage-xl"/>
+			<default pageType="FullCover" alignment="right" background="Weiß" layout="4 Bilder vertikal rechts landscape"/>
+			<default pageType="Normal" alignment="left" background="Weiß" layout="XXL-2 Bilder quer 1"/>
+			<default pageType="Normal" alignment="right" background="Weiß" layout="XXL-2 Bilder quer 1"/>
+			<default pageType="Empty" background="empty-ffffff" layout="emptypage"/>
+		</defaults>
+		<surroundings>
+			<surrounding type="photopaperbook" pageType="FullCover, Spine, Empty, NormalPage"/>
+		</surroundings>
+		<pageNumberConfig>
+			<margin verticalMargin = "50" horizontalMargin = "50" />
+			<font fontSize = "24"/>
+		</pageNumberConfig>
+	</album>
+
+	<!-- A4 Fotobuch Hardcover mit gestaltbarem Cover auf Hochglanzpapier = ALB62 -->
+	<!-- rechecked by DF according to Image and Text Positioning V1.18 -->
+	<album name="ALB62"
+			safetymargin="50"
+			bleedmargin="30" bleedmargincover="100"
+			coverextravertical="50" coverextrahorizontal="50"
+			productionPageNumbering="cover_is_0" defaultSellingPages="26"
+			hasAssistant="true" hasLogoOnSpine="true"
+			space="600cm2" binding="hardcover" pageNamingStyle="book" sortSequence="100"
+			paper="glossy" >
+		<barcodes>
+			<barcode left="980" bottom="2810" width="330" height="121" pageNr="0" reverseOrder="false"/>
+		</barcodes>
+		<usablesize width="2050" height="2700"/>
+		<productionnumbering>0,1,2,3,4</productionnumbering>
+		<pages>FullCover, Spine, FullCover, Empty, NormalPages, Empty</pages>
+		<spines>		
+			<spine pages="26" maxfontheight="10" width="70" spinetextwidth="70"/>
+			<spine pages="30" maxfontheight="10" width="70" spinetextwidth="70"/>
+			<spine pages="34" maxfontheight="10" width="70" spinetextwidth="70"/>
+			<spine pages="38" maxfontheight="10" width="70" spinetextwidth="70"/>
+			<spine pages="42" maxfontheight="10" width="83" spinetextwidth="83"/>
+			<spine pages="46" maxfontheight="10" width="83" spinetextwidth="83"/>
+			<spine pages="50" maxfontheight="10" width="83" spinetextwidth="83"/>
+			<spine pages="54" maxfontheight="20" width="83" spinetextwidth="83"/>
+			<spine pages="58" maxfontheight="20" width="96" spinetextwidth="96"/>
+			<spine pages="62" maxfontheight="20" width="96" spinetextwidth="96"/>
+			<spine pages="66" maxfontheight="20" width="96" spinetextwidth="96"/>
+			<spine pages="70" maxfontheight="20" width="96" spinetextwidth="96"/>
+			<spine pages="74" maxfontheight="20" width="109" spinetextwidth="109"/>
+			<spine pages="78" maxfontheight="20" width="109" spinetextwidth="109"/>
+			<spine pages="82" maxfontheight="20" width="109" spinetextwidth="109"/>
+			<spine pages="86" maxfontheight="20" width="109" spinetextwidth="109"/>
+			<spine pages="90" maxfontheight="28" width="122" spinetextwidth="122"/>
+			<spine pages="94" maxfontheight="28" width="122" spinetextwidth="122"/>
+			<spine pages="98" maxfontheight="28" width="122" spinetextwidth="122"/>
+			<spine pages="102" maxfontheight="28" width="122" spinetextwidth="122"/>
+			<spine pages="106" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="110" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="114" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="118" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="122" maxfontheight="32" width="148" spinetextwidth="148"/>
+			<spine pages="126" maxfontheight="32" width="148" spinetextwidth="148"/>
+			<spine pages="130" maxfontheight="32" width="148" spinetextwidth="148"/>
+			<spine pages="134" maxfontheight="32" width="148" spinetextwidth="148"/>
+			<spine pages="138" maxfontheight="32" width="161" spinetextwidth="161"/>
+			<spine pages="142" maxfontheight="32" width="161" spinetextwidth="161"/>
+			<spine pages="146" maxfontheight="32" width="161" spinetextwidth="161"/>
+			<spine pages="150" maxfontheight="32" width="161" spinetextwidth="161"/>
+			<spine pages="154" maxfontheight="36" width="174" spinetextwidth="174"/>	
+		</spines>
+		<defaults>
+			<default pageType="FullCover" alignment="left" background="Weiß" layout="emptypage"/>
+			<default pageType="Spine" background="Weiß" layout="emptypage"/>
+			<default pageType="FullCover" alignment="right" background="Weiß" layout="4 Bilder vertikal rechts portrait"/>
+			<default pageType="Normal" alignment="left" background="Weiß" layout="schema_portrait_002"/>
+			<default pageType="Normal" alignment="right" background="Weiß" layout="schema_portrait_002"/>
+			<default pageType="Empty" background="empty-ffffff" layout="emptypage"/>
+			<default theme="albfreetheme" pageType="Normal" alignment="left" background="Weiß" layout="albfreetheme_a4_links_4_portrait"/>
+			<default theme="albfreetheme" pageType="Normal" alignment="right" background="Weiß" layout="albfreetheme_a4_links_4_portrait"/>
+		</defaults>
+		<surroundings>
+			<surrounding type="book" hasbindingshade="true" pageType="FullCover, Spine, Empty, NormalPage"/>
+		</surroundings>
+		<pageNumberConfig>
+			<margin verticalMargin = "50" horizontalMargin = "110" />
+			<font fontSize = "12"/>
+		</pageNumberConfig>
+	</album>
+
+	<!-- A4 Fotobuch Hardcover auf Fotopapier = ALB72 -->
+	<!-- rechecked by DF according to Image and Text Positioning V1.18 -->
+	<album name="ALB72"
+			safetymargin="50"
+			bleedmargin="30" bleedmargincover="100"
+			coverextravertical="50" coverextrahorizontal="50"
+			productionPageNumbering="cover_is_0" defaultSellingPages="26"
+			hasAssistant="true" hasLogoOnSpine="true"
+			space="600cm2" binding="hardcover" pageNamingStyle="book" sortSequence="100"
+			paper="fotopaper" >
+		<barcodes>
+			<barcode left="980" bottom="2810" width="330" height="121" pageNr="0" reverseOrder="false"/>
+		</barcodes>
+		<usablesize width="2050" height="2700"/>
+		<productionnumbering>0,1,2,3,4</productionnumbering>
+		<pages>FullCover, Spine, FullCover, Empty, NormalPages, Empty</pages>
+		<spines>
+			<spine pages="26" maxfontheight="20" width="90" spinetextwidth="90"/>
+			<spine pages="30" maxfontheight="20" width="90" spinetextwidth="90"/>
+			<spine pages="34" maxfontheight="24" width="105" spinetextwidth="105"/>
+			<spine pages="38" maxfontheight="24" width="105" spinetextwidth="105"/>
+			<spine pages="42" maxfontheight="26" width="120" spinetextwidth="120"/>
+			<spine pages="46" maxfontheight="26" width="120" spinetextwidth="120"/>
+			<spine pages="50" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="54" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="58" maxfontheight="32" width="150" spinetextwidth="150"/>
+			<spine pages="62" maxfontheight="32" width="150" spinetextwidth="150"/>
+			<spine pages="66" maxfontheight="36" width="165" spinetextwidth="165"/>
+			<spine pages="70" maxfontheight="36" width="165" spinetextwidth="165"/>
+			<spine pages="74" maxfontheight="36" width="180" spinetextwidth="180"/>
+			<spine pages="78" maxfontheight="36" width="180" spinetextwidth="180"/>
+			<spine pages="82" maxfontheight="36" width="195" spinetextwidth="195"/>
+			<spine pages="86" maxfontheight="36" width="195" spinetextwidth="195"/>
+			<spine pages="90" maxfontheight="48" width="210" spinetextwidth="210"/>
+			<spine pages="94" maxfontheight="48" width="210" spinetextwidth="210"/>
+			<spine pages="98" maxfontheight="48" width="225" spinetextwidth="225"/>
+			<spine pages="102" maxfontheight="48" width="225" spinetextwidth="225"/>
+			<spine pages="106" maxfontheight="60" width="240" spinetextwidth="240"/>
+			<spine pages="110" maxfontheight="60" width="240" spinetextwidth="240"/>
+			<spine pages="114" maxfontheight="60" width="255" spinetextwidth="255"/>		
+			<spine pages="118" maxfontheight="60" width="255" spinetextwidth="255"/>
+			<spine pages="122" maxfontheight="72" width="270" spinetextwidth="270"/>
+			<spine pages="126" maxfontheight="72" width="270" spinetextwidth="270"/>
+			<spine pages="130" maxfontheight="72" width="285" spinetextwidth="285"/>
+		</spines>
+		<defaults>
+			<default pageType="FullCover" alignment="left" background="Weiß" layout="emptypage"/>
+			<default pageType="Spine" background="Weiß" layout="emptypage"/>
+			<default pageType="FullCover" alignment="right" background="Weiß" layout="4 Bilder vertikal rechts portrait"/>
+			<default pageType="Normal" alignment="left" background="Weiß" layout="schema_portrait_002"/>
+			<default pageType="Normal" alignment="right" background="Weiß" layout="schema_portrait_002"/>
+			<default pageType="Empty" background="empty-ffffff" layout="emptypage"/>
+			<default theme="albfreetheme" pageType="Normal" alignment="left" background="Weiß" layout="albfreetheme_a4_links_4_portrait"/>
+			<default theme="albfreetheme" pageType="Normal" alignment="right" background="Weiß" layout="albfreetheme_a4_links_4_portrait"/>
+		</defaults>
+		<surroundings>
+			<surrounding type="photopaperbook" pageType="FullCover, Spine, Empty, NormalPage"/>
+		</surroundings>
+		<pageNumberConfig>
+			<margin verticalMargin = "50" horizontalMargin = "50" />
+			<font fontSize = "24"/>
+		</pageNumberConfig>
+	</album>
+
+	<!-- A4 Fotobuch Hardcover auf Hochglanzfotopapier = ALB73 -->
+	<!-- rechecked by DF according to Image and Text Positioning V1.18 -->
+	<album name="ALB73"
+			safetymargin="50"
+			bleedmargin="30" bleedmargincover="100"
+			coverextravertical="50" coverextrahorizontal="50"
+			productionPageNumbering="cover_is_0" defaultSellingPages="26"
+			hasAssistant="true" hasLogoOnSpine="true"
+			space="600cm2" binding="hardcover" pageNamingStyle="book" sortSequence="100"
+			paper="fotopaper-glossy" >
+		<barcodes>
+			<barcode left="980" bottom="2810" width="330" height="121" pageNr="0" reverseOrder="false"/>
+		</barcodes>
+		<usablesize width="2050" height="2700"/>
+		<productionnumbering>0,1,2,3,4</productionnumbering>
+		<pages>FullCover, Spine, FullCover, Empty, NormalPages, Empty</pages>
+		<spines>	
+			<spine pages="26" maxfontheight="20" width="90" spinetextwidth="90"/>
+			<spine pages="30" maxfontheight="20" width="90" spinetextwidth="90"/>
+			<spine pages="34" maxfontheight="24" width="105" spinetextwidth="105"/>
+			<spine pages="38" maxfontheight="24" width="105" spinetextwidth="105"/>
+			<spine pages="42" maxfontheight="26" width="120" spinetextwidth="120"/>
+			<spine pages="46" maxfontheight="26" width="120" spinetextwidth="120"/>
+			<spine pages="50" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="54" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="58" maxfontheight="32" width="150" spinetextwidth="150"/>
+			<spine pages="62" maxfontheight="32" width="150" spinetextwidth="150"/>
+			<spine pages="66" maxfontheight="36" width="165" spinetextwidth="165"/>
+			<spine pages="70" maxfontheight="36" width="165" spinetextwidth="165"/>
+			<spine pages="74" maxfontheight="36" width="180" spinetextwidth="180"/>
+			<spine pages="78" maxfontheight="36" width="180" spinetextwidth="180"/>
+			<spine pages="82" maxfontheight="36" width="195" spinetextwidth="195"/>
+			<spine pages="86" maxfontheight="36" width="195" spinetextwidth="195"/>
+			<spine pages="90" maxfontheight="48" width="210" spinetextwidth="210"/>
+			<spine pages="94" maxfontheight="48" width="210" spinetextwidth="210"/>
+			<spine pages="98" maxfontheight="48" width="225" spinetextwidth="225"/>
+			<spine pages="102" maxfontheight="48" width="225" spinetextwidth="225"/>
+			<spine pages="106" maxfontheight="60" width="240" spinetextwidth="240"/>
+			<spine pages="110" maxfontheight="60" width="240" spinetextwidth="240"/>
+			<spine pages="114" maxfontheight="60" width="255" spinetextwidth="255"/>
+			<spine pages="118" maxfontheight="60" width="255" spinetextwidth="255"/>
+			<spine pages="122" maxfontheight="72" width="270" spinetextwidth="270"/>
+			<spine pages="126" maxfontheight="72" width="270" spinetextwidth="270"/>
+			<spine pages="130" maxfontheight="72" width="285" spinetextwidth="285"/>			
+		</spines>
+		<defaults>
+			<default pageType="FullCover" alignment="left" background="Weiß" layout="emptypage"/>
+			<default pageType="Spine" background="Weiß" layout="emptypage"/>
+			<default pageType="FullCover" alignment="right" background="Weiß" layout="4 Bilder vertikal rechts portrait"/>
+			<default pageType="Normal" alignment="left" background="Weiß" layout="schema_portrait_002"/>
+			<default pageType="Normal" alignment="right" background="Weiß" layout="schema_portrait_002"/>
+			<default pageType="Empty" background="empty-ffffff" layout="emptypage"/>
+			<default theme="albfreetheme" pageType="Normal" alignment="left" background="Weiß" layout="albfreetheme_a4_links_4_portrait"/>
+			<default theme="albfreetheme" pageType="Normal" alignment="right" background="Weiß" layout="albfreetheme_a4_links_4_portrait"/>
+		</defaults>
+		<surroundings>
+			<surrounding type="photopaperbook" pageType="FullCover, Spine, Empty, NormalPage"/>
+		</surroundings>
+		<pageNumberConfig>
+			<margin verticalMargin = "50" horizontalMargin = "50" />
+			<font fontSize = "24"/>
+		</pageNumberConfig>
+	</album>
+
+	<!-- A4 Fotobuch Softcover mit gestaltbarem Cover = ALB14 -->
+	<!-- rechecked by DF according to Image and Text Positioning V1.18 -->
+	<album name="ALB14"
+			safetymargin="50"
+			bleedmargin="30" bleedmargincover="100"
+			coverextravertical="0" coverextrahorizontal="0"
+			productionPageNumbering="cover_is_0" defaultSellingPages="26"
+			hasAssistant="true"
+			space="600cm2" binding="softcover" pageNamingStyle="book" sortSequence="200">
+		<barcodes>
+			<barcode left="960" bottom="2760" width="330" height="121" pageNr="0" reverseOrder="false"/>
+		</barcodes>
+		<usablesize width="2050" height="2700"/>
+		<productionnumbering>0,1,2,3,4</productionnumbering>
+		<pages>FullCover, Spine, FullCover, Empty, NormalPages, Empty</pages>
+		<spines>
+			<spine pages="26" maxfontheight="6" width="32" spinetextwidth="32"/>
+			<spine pages="30" maxfontheight="6" width="32" spinetextwidth="32"/>
+			<spine pages="34" maxfontheight="6" width="32" spinetextwidth="32"/>
+			<spine pages="38" maxfontheight="6" width="32" spinetextwidth="32"/>
+			<spine pages="42" maxfontheight="8" width="46" spinetextwidth="46"/>
+			<spine pages="46" maxfontheight="8" width="46" spinetextwidth="46"/>
+			<spine pages="50" maxfontheight="8" width="46" spinetextwidth="46"/>
+			<spine pages="54" maxfontheight="8" width="46" spinetextwidth="46"/>
+			<spine pages="58" maxfontheight="10" width="59" spinetextwidth="59"/>
+			<spine pages="62" maxfontheight="10" width="59" spinetextwidth="59"/>
+			<spine pages="66" maxfontheight="10" width="59" spinetextwidth="59"/>
+			<spine pages="70" maxfontheight="10" width="59" spinetextwidth="59"/>
+			<spine pages="74" maxfontheight="12" width="73" spinetextwidth="73"/>
+			<spine pages="78" maxfontheight="12" width="73" spinetextwidth="73"/>
+			<spine pages="82" maxfontheight="12" width="73" spinetextwidth="73"/>
+			<spine pages="86" maxfontheight="12" width="73" spinetextwidth="73"/>
+			<spine pages="90" maxfontheight="14" width="87" spinetextwidth="87"/>
+			<spine pages="94" maxfontheight="14" width="87" spinetextwidth="87"/>
+			<spine pages="98" maxfontheight="14" width="87" spinetextwidth="87"/>
+			<spine pages="102" maxfontheight="14" width="87" spinetextwidth="87"/>
+			<spine pages="106" maxfontheight="18" width="101" spinetextwidth="101"/>
+			<spine pages="110" maxfontheight="18" width="101" spinetextwidth="101"/>
+			<spine pages="114" maxfontheight="18" width="101" spinetextwidth="101"/>			
+			<spine pages="118" maxfontheight="18" width="101" spinetextwidth="101"/>
+			<spine pages="122" maxfontheight="22" width="115" spinetextwidth="115"/>
+			<spine pages="126" maxfontheight="22" width="115" spinetextwidth="115"/>
+			<spine pages="130" maxfontheight="22" width="115" spinetextwidth="115"/>
+		</spines>
+		<defaults>
+			<default pageType="FullCover" alignment="left" background="Weiß" layout="emptypage"/>
+			<default pageType="Spine" background="Weiß" layout="emptypage"/>
+			<default pageType="FullCover" alignment="right" background="Weiß" layout="4 Bilder vertikal rechts portrait"/>
+			<default pageType="Normal" alignment="left" background="Weiß" layout="schema_portrait_002"/>
+			<default pageType="Normal" alignment="right" background="Weiß" layout="schema_portrait_002"/>
+			<default pageType="Empty" background="empty-ffffff" layout="emptypage"/>
+			<default theme="albfreetheme" pageType="Normal" alignment="left" background="Weiß" layout="albfreetheme_a4_links_4_portrait"/>
+			<default theme="albfreetheme" pageType="Normal" alignment="right" background="Weiß" layout="albfreetheme_a4_links_4_portrait"/>
+		</defaults>
+		<surroundings>
+			<surrounding type="book" hasbindingshade="true" pageType="FullCover, Spine, Empty, NormalPage"/>
+		</surroundings>
+		<pageNumberConfig>
+			<margin verticalMargin = "50" horizontalMargin = "110" />
+			<font fontSize = "12"/>
+		</pageNumberConfig>
+	</album>
+
+	<!-- A4 Panorama mit gestaltbarem Softcover = ALB76 -->
+	<!-- rechecked by DF according to Image and Text Positioning V1.18 -->
+	<album name="ALB76"
+			safetymargin="50"
+			bleedmargin="30" bleedmargincover="100"
+			coverextravertical="0" coverextrahorizontal="0"
+			productionPageNumbering="cover_is_0" orientation="landscape" defaultSellingPages="26"
+			hasAssistant="true" hasLogoOnSpine="true"
+			space="600cm2" binding="softcover" pageNamingStyle="book" sortSequence="102">
+		<barcodes>
+			<barcode left="1285" bottom="2110" width="330" height="121" pageNr="0" reverseOrder="false"/>
+		</barcodes>
+		<usablesize width="2700" height="2050"/>
+		<productionnumbering>0,1,2,3,4</productionnumbering>
+		<pages>FullCover, Spine, FullCover, Empty, NormalPages, Empty</pages>
+		<spines>			
+			<spine pages="26" maxfontheight="6" width="32" spinetextwidth="32"/>
+			<spine pages="30" maxfontheight="6" width="32" spinetextwidth="32"/>
+			<spine pages="34" maxfontheight="6" width="32" spinetextwidth="32"/>
+			<spine pages="38" maxfontheight="6" width="32" spinetextwidth="32"/>
+			<spine pages="42" maxfontheight="8" width="46" spinetextwidth="46"/>
+			<spine pages="46" maxfontheight="8" width="46" spinetextwidth="46"/>
+			<spine pages="50" maxfontheight="8" width="46" spinetextwidth="46"/>
+			<spine pages="54" maxfontheight="8" width="46" spinetextwidth="46"/>
+			<spine pages="58" maxfontheight="10" width="59" spinetextwidth="59"/>
+			<spine pages="62" maxfontheight="10" width="59" spinetextwidth="59"/>
+			<spine pages="66" maxfontheight="10" width="59" spinetextwidth="59"/>
+			<spine pages="70" maxfontheight="10" width="59" spinetextwidth="59"/>
+			<spine pages="74" maxfontheight="12" width="73" spinetextwidth="73"/>
+			<spine pages="78" maxfontheight="12" width="73" spinetextwidth="73"/>
+			<spine pages="82" maxfontheight="12" width="73" spinetextwidth="73"/>
+			<spine pages="86" maxfontheight="12" width="73" spinetextwidth="73"/>
+			<spine pages="90" maxfontheight="14" width="87" spinetextwidth="87"/>
+			<spine pages="94" maxfontheight="14" width="87" spinetextwidth="87"/>
+			<spine pages="98" maxfontheight="14" width="87" spinetextwidth="87"/>
+			<spine pages="102" maxfontheight="14" width="87" spinetextwidth="87"/>
+			<spine pages="106" maxfontheight="18" width="101" spinetextwidth="101"/>
+			<spine pages="110" maxfontheight="18" width="101" spinetextwidth="101"/>
+			<spine pages="114" maxfontheight="18" width="101" spinetextwidth="101"/>			
+			<spine pages="118" maxfontheight="18" width="101" spinetextwidth="101"/>
+			<spine pages="122" maxfontheight="22" width="115" spinetextwidth="115"/>
+			<spine pages="126" maxfontheight="22" width="115" spinetextwidth="115"/>
+			<spine pages="130" maxfontheight="22" width="115" spinetextwidth="115"/>		
+		</spines>
+		<defaults>
+			<default pageType="FullCover" alignment="left" background="Weiß" layout="emptypage"/>
+			<default pageType="Spine" background="Weiß" layout="emptypage-xl"/>
+			<default pageType="FullCover" alignment="right" background="Weiß" layout="4 Bilder vertikal rechts landscape"/>
+			<default pageType="Normal" alignment="left" background="Weiß" layout="XXL-2 Bilder quer 1"/>
+			<default pageType="Normal" alignment="right" background="Weiß" layout="XXL-2 Bilder quer 1"/>
+			<default pageType="Empty" background="empty-ffffff" layout="emptypage"/>
+		</defaults>
+		<surroundings>
+			<surrounding type="book" hasbindingshade="true" pageType="FullCover, Spine, Empty, NormalPage"/>
+		</surroundings>
+		<pageNumberConfig>
+			<margin verticalMargin = "50" horizontalMargin = "111" />
+			<font fontSize = "12"/>
+		</pageNumberConfig>
+	</album>
+
+	<!-- CEWE FOTOBUCH Compact Panorama Hardcover bis 74 Seiten = ALB45 -->
+	<!-- rechecked by DF according to Image and Text Positioning V1.18 -->
+	<album name="ALB45"
+			safetymargin="50"
+			bleedmargin="30" bleedmargincoverhorizontal="150" bleedmargincoververtical="100"
+			coverextravertical="50" coverextrahorizontal="50"
+			productionPageNumbering="cover_is_0" orientation="landscape" defaultSellingPages="26"
+			hasAssistant="true" hasLogoOnSpine="true"
+			space="280cm2" binding="hardcover" pageNamingStyle="book" sortSequence="102">
+		<barcodes>
+			<barcode left="855" bottom="1590" width="330" height="121" pageNr="0" reverseOrder="false"/>
+		</barcodes>
+		<usablesize width="1900" height="1480"/>
+		<productionnumbering>0,1,2,3,4</productionnumbering>
+		<pages>FullCover, Spine, FullCover, Empty, NormalPages, Empty</pages>
+		<spines>
+			<spine pages="26" maxfontheight="12" width="70" spinetextwidth="70"/>
+			<spine pages="30" maxfontheight="12" width="70" spinetextwidth="70"/>
+			<spine pages="34" maxfontheight="12" width="70" spinetextwidth="70"/>
+			<spine pages="38" maxfontheight="12" width="70" spinetextwidth="70"/>
+			<spine pages="42" maxfontheight="12" width="83" spinetextwidth="83"/>
+			<spine pages="46" maxfontheight="12" width="83" spinetextwidth="83"/>
+			<spine pages="50" maxfontheight="12" width="83" spinetextwidth="83"/>
+			<spine pages="54" maxfontheight="12" width="83" spinetextwidth="83"/>
+			<spine pages="58" maxfontheight="20" width="96" spinetextwidth="96"/>
+			<spine pages="62" maxfontheight="20" width="96" spinetextwidth="96"/>
+			<spine pages="66" maxfontheight="20" width="96" spinetextwidth="96"/>
+			<spine pages="70" maxfontheight="20" width="96" spinetextwidth="96"/>
+			<spine pages="74" maxfontheight="20" width="109" spinetextwidth="109"/>		
+			<spine pages="78" maxfontheight="20" width="109" spinetextwidth="109"/>
+			<spine pages="82" maxfontheight="20" width="109" spinetextwidth="109"/>
+			<spine pages="86" maxfontheight="20" width="109" spinetextwidth="109"/>
+			<spine pages="90" maxfontheight="28" width="122" spinetextwidth="122"/>
+			<spine pages="94" maxfontheight="28" width="122" spinetextwidth="122"/>
+			<spine pages="98" maxfontheight="28" width="122" spinetextwidth="122"/>
+			<spine pages="102" maxfontheight="28" width="122" spinetextwidth="122"/>
+			<spine pages="106" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="110" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="114" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="118" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="122" maxfontheight="36" width="148" spinetextwidth="148"/>
+			<spine pages="126" maxfontheight="36" width="148" spinetextwidth="148"/>
+			<spine pages="130" maxfontheight="36" width="148" spinetextwidth="148"/>
+			<spine pages="134" maxfontheight="36" width="148" spinetextwidth="148"/>
+			<spine pages="138" maxfontheight="36" width="161" spinetextwidth="161"/>
+			<spine pages="142" maxfontheight="36" width="161" spinetextwidth="161"/>
+			<spine pages="146" maxfontheight="36" width="161" spinetextwidth="161"/>
+			<spine pages="150" maxfontheight="36" width="161" spinetextwidth="161"/>
+			<spine pages="154" maxfontheight="44" width="174" spinetextwidth="174"/>
+			<spine pages="158" maxfontheight="44" width="174" spinetextwidth="174"/>
+			<spine pages="162" maxfontheight="44" width="174" spinetextwidth="174"/>
+			<spine pages="166" maxfontheight="44" width="174" spinetextwidth="174"/>
+			<spine pages="170" maxfontheight="44" width="187" spinetextwidth="187"/>
+			<spine pages="178" maxfontheight="44" width="187" spinetextwidth="187"/>
+			<spine pages="182" maxfontheight="44" width="187" spinetextwidth="187"/>			
+			<spine pages="186" maxfontheight="44" width="187" spinetextwidth="200"/>
+			<spine pages="190" maxfontheight="52" width="200" spinetextwidth="200"/>
+			<spine pages="194" maxfontheight="52" width="200" spinetextwidth="200"/>
+			<spine pages="198" maxfontheight="52" width="200" spinetextwidth="200"/>
+			<spine pages="202" maxfontheight="52" width="200" spinetextwidth="213"/>
+			
+			
+		</spines>
+		<defaults>
+			<default pageType="FullCover" alignment="left" background="Weiß" layout="emptypage"/>
+			<default pageType="Spine" background="Weiß" layout="emptypage-xl"/>
+			<default pageType="FullCover" alignment="right" background="Weiß" layout="cover_schema_landscape_072"/>
+			<default pageType="Normal" alignment="left" background="Weiß" layout="XXL-2 Bilder quer 1"/>
+			<default pageType="Normal" alignment="right" background="Weiß" layout="XXL-2 Bilder quer 1"/>
+			<default pageType="Empty" background="empty-ffffff" layout="emptypage"/>
+		</defaults>
+		<surroundings>
+			<surrounding type="book" hasbindingshade="true" pageType="FullCover, Spine, Empty, NormalPage"/>
+		</surroundings>
+		<pageNumberConfig>
+			<margin verticalMargin = "35" horizontalMargin = "80" />
+			<font fontSize = "10"/>
+		</pageNumberConfig>
+	</album>
+
+	<!-- Compact Panorama Hardcover auf Fotopapier = ALB71 -->
+	<!-- rechecked by DF according to Image and Text Positioning V1.18 -->
+	<album name="ALB71"
+			safetymargin="50"
+			bleedmargin="30" bleedmargincoverhorizontal="150" bleedmargincoververtical="100"
+			coverextravertical="50" coverextrahorizontal="50"
+			productionPageNumbering="cover_is_0" orientation="landscape" defaultSellingPages="26"
+			hasAssistant="true" hasLogoOnSpine="true"
+			space="280cm2" binding="hardcover" pageNamingStyle="book" sortSequence="102"
+			paper="fotopaper">
+		<barcodes>
+			<barcode left="855" bottom="1590" width="330" height="121" pageNr="0" reverseOrder="false"/>
+		</barcodes>
+		<usablesize width="1900" height="1480"/>
+		<productionnumbering>0,1,2,3,4</productionnumbering>
+		<pages>FullCover, Spine, FullCover, Empty, NormalPages, Empty</pages>
+		<spines>
+			<spine pages="26" maxfontheight="20" width="90" spinetextwidth="90"/>
+			<spine pages="30" maxfontheight="20" width="90" spinetextwidth="90"/>
+			<spine pages="34" maxfontheight="24" width="105" spinetextwidth="105"/>
+			<spine pages="38" maxfontheight="24" width="105" spinetextwidth="105"/>
+			<spine pages="42" maxfontheight="26" width="120" spinetextwidth="120"/>
+			<spine pages="46" maxfontheight="26" width="120" spinetextwidth="120"/>
+			<spine pages="50" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="54" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="58" maxfontheight="32" width="150" spinetextwidth="150"/>
+			<spine pages="62" maxfontheight="32" width="150" spinetextwidth="150"/>
+			<spine pages="66" maxfontheight="36" width="165" spinetextwidth="165"/>
+			<spine pages="70" maxfontheight="36" width="165" spinetextwidth="165"/>
+			<spine pages="74" maxfontheight="40" width="180" spinetextwidth="180"/>	
+			<spine pages="78" maxfontheight="40" width="180" spinetextwidth="180"/>
+			<spine pages="82" maxfontheight="44" width="195" spinetextwidth="195"/>
+			<spine pages="86" maxfontheight="44" width="195" spinetextwidth="195"/>
+			<spine pages="90" maxfontheight="48" width="210" spinetextwidth="210"/>
+			<spine pages="94" maxfontheight="48" width="210" spinetextwidth="210"/>
+			<spine pages="98" maxfontheight="52" width="225" spinetextwidth="225"/>
+			<spine pages="102" maxfontheight="52" width="225" spinetextwidth="225"/>
+			<spine pages="106" maxfontheight="56" width="240" spinetextwidth="240"/>
+			<spine pages="110" maxfontheight="56" width="240" spinetextwidth="240"/>
+			<spine pages="114" maxfontheight="60" width="255" spinetextwidth="255"/>
+			<spine pages="118" maxfontheight="60" width="255" spinetextwidth="255"/>
+			<spine pages="122" maxfontheight="64" width="270" spinetextwidth="270"/>
+			<spine pages="126" maxfontheight="64" width="270" spinetextwidth="270"/>
+			<spine pages="130" maxfontheight="68" width="285" spinetextwidth="285"/>
+			
+		</spines>
+		<defaults>
+			<default pageType="FullCover" alignment="left" background="Weiß" layout="emptypage"/>
+			<default pageType="Spine" background="Weiß" layout="emptypage-xl"/>
+			<default pageType="FullCover" alignment="right" background="Weiß" layout="cover_schema_landscape_072"/>
+			<default pageType="Normal" alignment="left" background="Weiß" layout="XXL-2 Bilder quer 1"/>
+			<default pageType="Normal" alignment="right" background="Weiß" layout="XXL-2 Bilder quer 1"/>
+			<default pageType="Empty" background="empty-ffffff" layout="emptypage"/>
+		</defaults>
+		<surroundings>
+			<surrounding type="photopaperbook" pageType="FullCover, Spine, Empty, NormalPage"/>
+		</surroundings>
+		<pageNumberConfig>
+			<margin verticalMargin = "50" horizontalMargin = "50" />
+			<font fontSize = "24"/>
+		</pageNumberConfig>
+	</album>
+
+	<!-- CEWE FOTOBUCH Compact Panorama Softcover bis 74 Seiten = ALB44 -->
+	<!-- rechecked by DF according to Image and Text Positioning V1.18 -->
+	<album name="ALB44"
+			safetymargin="50"
+			bleedmargin="30" bleedmargincover="100"
+			coverextravertical="0" coverextrahorizontal="0"
+			productionPageNumbering="cover_is_0" orientation="landscape" defaultSellingPages="26"
+			hasAssistant="true" hasLogoOnSpine="true"
+			space="280cm2" binding="softcover" pageNamingStyle="book" sortSequence="202">
+		<barcodes>
+			<barcode left="785" bottom="1540" width="330" height="121" pageNr="0" reverseOrder="false"/>
+		</barcodes>
+		<usablesize width="1900" height="1480"/>
+		<productionnumbering>0,1,2,3,4</productionnumbering>
+		<pages>FullCover, Spine, FullCover, Empty, NormalPages, Empty</pages>
+		<spines>
+			<spine pages="26" maxfontheight="6" width="32" spinetextwidth="32"/>
+			<spine pages="30" maxfontheight="6" width="32" spinetextwidth="32"/>
+			<spine pages="34" maxfontheight="6" width="32" spinetextwidth="32"/>
+			<spine pages="38" maxfontheight="6" width="32" spinetextwidth="32"/>
+			<spine pages="42" maxfontheight="6" width="46" spinetextwidth="46"/>
+			<spine pages="46" maxfontheight="6" width="46" spinetextwidth="46"/>
+			<spine pages="50" maxfontheight="6" width="46" spinetextwidth="46"/>
+			<spine pages="54" maxfontheight="6" width="46" spinetextwidth="46"/>
+			<spine pages="58" maxfontheight="8" width="59" spinetextwidth="59"/>
+			<spine pages="62" maxfontheight="8" width="59" spinetextwidth="59"/>
+			<spine pages="66" maxfontheight="8" width="59" spinetextwidth="59"/>
+			<spine pages="70" maxfontheight="8" width="59" spinetextwidth="59"/>
+			<spine pages="74" maxfontheight="12" width="73" spinetextwidth="73"/>			
+		</spines>
+		<defaults>
+			<default pageType="FullCover" alignment="left" background="Weiß" layout="emptypage"/>
+			<default pageType="Spine" background="Weiß" layout="emptypage-xl"/>
+			<default pageType="FullCover" alignment="right" background="Weiß" layout="cover_schema_landscape_072"/>
+			<default pageType="Normal" alignment="left" background="Weiß" layout="XXL-2 Bilder quer 1"/>
+			<default pageType="Normal" alignment="right" background="Weiß" layout="XXL-2 Bilder quer 1"/>
+			<default pageType="Empty" background="empty-ffffff" layout="emptypage"/>
+		</defaults>
+		<surroundings>
+			<surrounding type="book" hasbindingshade="true" pageType="FullCover, Spine, Empty, NormalPage"/>
+		</surroundings>
+		<pageNumberConfig>
+			<margin verticalMargin = "35" horizontalMargin = "80" />
+			<font fontSize = "10"/>
+		</pageNumberConfig>
+	</album>
+
+	<!-- Quad Fotobuch Hardcover mit gestaltbarem Cover = ALB17-->
+	<!-- rechecked by DF according to Image and Text Positioning V1.18 -->
+	<album name="ALB17"
+			safetymargin="50"
+			bleedmargin="30" bleedmargincover="100"
+			coverextravertical="50" coverextrahorizontal="50"
+			productionPageNumbering="cover_is_0" orientation="quadratic" defaultSellingPages="26"
+			hasAssistant="true" hasLogoOnSpine="true"
+			space="400cm2" binding="hardcover" pageNamingStyle="book" sortSequence="101">
+		<barcodes>
+			<barcode left="980" bottom="2160" width="330" height="121" pageNr="0" reverseOrder="false"/>
+		</barcodes>
+		<usablesize width="2050" height="2050"/>
+		<productionnumbering>0,1,2,3,4</productionnumbering>
+		<pages>FullCover, Spine, FullCover, Empty, NormalPages, Empty</pages>
+		<spines>
+			<spine pages="26" maxfontheight="10" width="70" spinetextwidth="70"/>
+			<spine pages="30" maxfontheight="10" width="70" spinetextwidth="70"/>
+			<spine pages="34" maxfontheight="10" width="70" spinetextwidth="70"/>
+			<spine pages="38" maxfontheight="10" width="70" spinetextwidth="70"/>
+			<spine pages="42" maxfontheight="10" width="83" spinetextwidth="83"/>
+			<spine pages="46" maxfontheight="10" width="83" spinetextwidth="83"/>
+			<spine pages="50" maxfontheight="10" width="83" spinetextwidth="83"/>
+			<spine pages="54" maxfontheight="10" width="83" spinetextwidth="83"/>
+			<spine pages="58" maxfontheight="20" width="96" spinetextwidth="96"/>
+			<spine pages="62" maxfontheight="20" width="96" spinetextwidth="96"/>
+			<spine pages="66" maxfontheight="20" width="96" spinetextwidth="96"/>
+			<spine pages="70" maxfontheight="20" width="96" spinetextwidth="96"/>
+			<spine pages="74" maxfontheight="20" width="109" spinetextwidth="109"/>		
+			<spine pages="78" maxfontheight="20" width="109" spinetextwidth="109"/>
+			<spine pages="82" maxfontheight="20" width="109" spinetextwidth="109"/>
+			<spine pages="86" maxfontheight="20" width="109" spinetextwidth="109"/>
+			<spine pages="90" maxfontheight="20" width="122" spinetextwidth="122"/>
+			<spine pages="94" maxfontheight="20" width="122" spinetextwidth="122"/>
+			<spine pages="98" maxfontheight="20" width="122" spinetextwidth="122"/>
+			<spine pages="102" maxfontheight="20" width="122" spinetextwidth="122"/>
+			<spine pages="106" maxfontheight="20" width="135" spinetextwidth="135"/>
+			<spine pages="110" maxfontheight="20" width="135" spinetextwidth="135"/>
+			<spine pages="114" maxfontheight="20" width="135" spinetextwidth="135"/>
+			<spine pages="118" maxfontheight="20" width="135" spinetextwidth="135"/>
+			<spine pages="122" maxfontheight="20" width="148" spinetextwidth="148"/>
+			<spine pages="126" maxfontheight="20" width="148" spinetextwidth="148"/>
+			<spine pages="130" maxfontheight="20" width="148" spinetextwidth="148"/>
+			<spine pages="134" maxfontheight="20" width="148" spinetextwidth="148"/>
+			<spine pages="138" maxfontheight="20" width="161" spinetextwidth="161"/>
+			<spine pages="142" maxfontheight="20" width="161" spinetextwidth="161"/>
+			<spine pages="146" maxfontheight="20" width="161" spinetextwidth="161"/>
+			<spine pages="150" maxfontheight="20" width="161" spinetextwidth="161"/>
+			<spine pages="154" maxfontheight="20" width="174" spinetextwidth="174"/>
+			<spine pages="158" maxfontheight="20" width="174" spinetextwidth="174"/>
+			<spine pages="162" maxfontheight="20" width="174" spinetextwidth="174"/>
+			<spine pages="166" maxfontheight="20" width="174" spinetextwidth="174"/>
+			<spine pages="170" maxfontheight="20" width="187" spinetextwidth="187"/>
+			<spine pages="174" maxfontheight="20" width="187" spinetextwidth="187"/>
+			<spine pages="178" maxfontheight="20" width="187" spinetextwidth="187"/>
+			<spine pages="182" maxfontheight="20" width="187" spinetextwidth="187"/>
+			<spine pages="186" maxfontheight="20" width="200" spinetextwidth="200"/>
+			<spine pages="190" maxfontheight="20" width="200" spinetextwidth="200"/>
+			<spine pages="194" maxfontheight="20" width="200" spinetextwidth="200"/>
+			<spine pages="198" maxfontheight="20" width="200" spinetextwidth="200"/>
+			<spine pages="202" maxfontheight="20" width="213" spinetextwidth="213"/>
+						
+		</spines>
+		<defaults>
+			<default pageType="FullCover" alignment="left" background="Weiß" layout="emptypage"/>
+			<default pageType="Spine" background="Weiß" layout="emptypage"/>
+			<default pageType="FullCover" alignment="right" background="Weiß" layout="4 Bilder vertikal rechts quadratic"/>
+			<default pageType="Normal" alignment="left" background="Weiß" layout="schema_quad_007"/>
+			<default pageType="Normal" alignment="right" background="Weiß" layout="schema_quad_007_X-AXIS"/>
+			<default pageType="Empty" background="empty-ffffff" layout="emptypage"/>
+			<default theme="albfreetheme" pageType="Normal" alignment="left" background="Weiß" layout="schema_quad_007"/>
+			<default theme="albfreetheme" pageType="Normal" alignment="right" background="Weiß" layout="schema_quad_007_X-AXIS"/>
+		</defaults>
+		<surroundings>
+			<surrounding type="book" hasbindingshade="true" pageType="FullCover, Spine, Empty, NormalPage"/>
+		</surroundings>
+		<pageNumberConfig>
+			<margin verticalMargin = "40" horizontalMargin = "93" />
+			<font fontSize = "12"/>
+		</pageNumberConfig>
+	</album>
+
+	<!-- CEWE Fotobuch quadratisch auf Fotopapier mit gestaltbarem HardCover = ALB40 -->
+	<!-- rechecked by DF according to Image and Text Positioning V1.18 -->
+	<album name="ALB40"
+			safetymargin="50"
+			bleedmargin="30" bleedmargincover="100"
+			coverextravertical="50" coverextrahorizontal="50"
+			productionPageNumbering="cover_is_0" orientation="quadratic" defaultSellingPages="26"
+			hasAssistant="true" hasLogoOnSpine="true"
+			space="400cm2" binding="hardcover" pageNamingStyle="book" sortSequence="102"
+			paper="fotopaper">
+		<barcodes>
+			<barcode left="980" bottom="2160" width="330" height="121" pageNr="0" reverseOrder="false"/>
+		</barcodes>
+		<usablesize width="2050" height="2050"/>
+		<productionnumbering>0,1,2,3,4</productionnumbering>
+		<pages>FullCover, Spine, FullCover, Empty, NormalPages, Empty</pages>
+		<spines>
+			<spine pages="26" maxfontheight="20" width="90" spinetextwidth="90"/>
+			<spine pages="30" maxfontheight="20" width="90" spinetextwidth="90"/>
+			<spine pages="34" maxfontheight="22" width="105" spinetextwidth="105"/>
+			<spine pages="38" maxfontheight="22" width="105" spinetextwidth="105"/>
+			<spine pages="42" maxfontheight="26" width="120" spinetextwidth="120"/>
+			<spine pages="46" maxfontheight="26" width="120" spinetextwidth="120"/>
+			<spine pages="50" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="54" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="58" maxfontheight="32" width="150" spinetextwidth="150"/>
+			<spine pages="62" maxfontheight="32" width="150" spinetextwidth="150"/>
+			<spine pages="66" maxfontheight="36" width="165" spinetextwidth="165"/>
+			<spine pages="70" maxfontheight="36" width="165" spinetextwidth="165"/>
+			<spine pages="74" maxfontheight="36" width="180" spinetextwidth="180"/>		
+			<spine pages="78" maxfontheight="36" width="180" spinetextwidth="180"/>
+			<spine pages="82" maxfontheight="36" width="195" spinetextwidth="195"/>
+			<spine pages="86" maxfontheight="36" width="195" spinetextwidth="195"/>
+			<spine pages="90" maxfontheight="48" width="210" spinetextwidth="210"/>
+			<spine pages="94" maxfontheight="48" width="210" spinetextwidth="210"/>
+			<spine pages="98" maxfontheight="48" width="225" spinetextwidth="225"/>
+			<spine pages="102" maxfontheight="48" width="225" spinetextwidth="225"/>
+			<spine pages="106" maxfontheight="48" width="240" spinetextwidth="240"/>
+			<spine pages="110" maxfontheight="48" width="240" spinetextwidth="240"/>
+			<spine pages="114" maxfontheight="60" width="255" spinetextwidth="255"/>
+			<spine pages="118" maxfontheight="60" width="255" spinetextwidth="255"/>
+			<spine pages="122" maxfontheight="60" width="270" spinetextwidth="270"/>
+			<spine pages="126" maxfontheight="60" width="270" spinetextwidth="270"/>
+			<spine pages="130" maxfontheight="60" width="285" spinetextwidth="285"/>
+		</spines>
+		<defaults>
+			<default pageType="FullCover" alignment="left" background="Weiß" layout="emptypage"/>
+			<default pageType="Spine" background="Weiß" layout="emptypage"/>
+			<default pageType="FullCover" alignment="right" background="Weiß" layout="4 Bilder vertikal rechts quadratic"/>
+			<default pageType="Normal" alignment="left" background="Weiß" layout="schema_quad_007"/>
+			<default pageType="Normal" alignment="right" background="Weiß" layout="schema_quad_007_X-AXIS"/>
+			<default pageType="Empty" background="empty-ffffff" layout="emptypage"/>
+			<default theme="albfreetheme" pageType="Normal" alignment="left" background="Weiß" layout="schema_quad_007"/>
+			<default theme="albfreetheme" pageType="Normal" alignment="right" background="Weiß" layout="albfreetheme_quad_rechts_2_landscape"/>
+		</defaults>
+		<surroundings>
+			<surrounding type="photopaperbook" pageType="FullCover, Spine, Empty, NormalPage"/>
+		</surroundings>
+		<pageNumberConfig>
+			<margin verticalMargin = "40" horizontalMargin = "93" />
+			<font fontSize = "12"/>
+		</pageNumberConfig>
+	</album>
+
+	<!-- Quad Fotobuch Softcover mit gestaltbarem Cover = ALB16 -->
+	<!-- rechecked by DF according to Image and Text Positioning V1.18 -->
+	<album name="ALB16"
+			safetymargin="50"
+			bleedmargin="30" bleedmargincover="100"
+			coverextravertical="0" coverextrahorizontal="0"
+			productionPageNumbering="cover_is_0" defaultSellingPages="26" orientation="quadratic"
+			hasAssistant="true"
+			space="400cm2" binding="softcover" pageNamingStyle="book" sortSequence="201">
+		<barcodes>
+			<barcode left="960" bottom="2110" width="330" height="121" pageNr="0" reverseOrder="false"/>
+		</barcodes>
+		<usablesize width="2050" height="2050"/>
+		<productionnumbering>0,1,2,3,4</productionnumbering>
+		<pages>FullCover, Spine, FullCover, Empty, NormalPages, Empty</pages>
+		<spines>		
+			<spine pages="26" maxfontheight="6" width="32" spinetextwidth="32"/>
+			<spine pages="30" maxfontheight="6" width="32" spinetextwidth="32"/>
+			<spine pages="34" maxfontheight="6" width="32" spinetextwidth="32"/>
+			<spine pages="38" maxfontheight="6" width="32" spinetextwidth="32"/>
+			<spine pages="42" maxfontheight="6" width="46" spinetextwidth="46"/>
+			<spine pages="46" maxfontheight="6" width="46" spinetextwidth="46"/>
+			<spine pages="50" maxfontheight="6" width="46" spinetextwidth="46"/>
+			<spine pages="54" maxfontheight="6" width="46" spinetextwidth="46"/>
+			<spine pages="58" maxfontheight="8" width="59" spinetextwidth="59"/>
+			<spine pages="62" maxfontheight="8" width="59" spinetextwidth="59"/>
+			<spine pages="66" maxfontheight="8" width="59" spinetextwidth="59"/>
+			<spine pages="70" maxfontheight="8" width="59" spinetextwidth="59"/>
+			<spine pages="74" maxfontheight="12" width="73" spinetextwidth="73"/>		
+			<spine pages="78" maxfontheight="12" width="73" spinetextwidth="73"/>
+			<spine pages="82" maxfontheight="12" width="73" spinetextwidth="73"/>
+			<spine pages="86" maxfontheight="12" width="73" spinetextwidth="73"/>
+			<spine pages="90" maxfontheight="16" width="87" spinetextwidth="87"/>
+			<spine pages="94" maxfontheight="16" width="87" spinetextwidth="87"/>
+			<spine pages="98" maxfontheight="16" width="87" spinetextwidth="87"/>
+		</spines>
+		<defaults>
+			<default pageType="FullCover" alignment="left" background="Weiß" layout="emptypage"/>
+			<default pageType="Spine" background="Weiß" layout="emptypage"/>
+			<default pageType="FullCover" alignment="right" background="Weiß" layout="4 Bilder vertikal rechts quadratic"/>
+			<default pageType="Normal" alignment="left" background="Weiß" layout="schema_quad_007"/>
+			<default pageType="Normal" alignment="right" background="Weiß" layout="schema_quad_007_X-AXIS"/>
+			<default pageType="Empty" background="empty-ffffff" layout="emptypage"/>
+			<default theme="albfreetheme" pageType="Normal" alignment="left" background="Weiß" layout="schema_quad_007"/>
+			<default theme="albfreetheme" pageType="Normal" alignment="right" background="Weiß" layout="schema_quad_007_X-AXIS"/>
+		</defaults>
+		<surroundings>
+			<surrounding type="book" hasbindingshade="true" pageType="FullCover, Spine, Empty, NormalPage"/>
+		</surroundings>
+		<pageNumberConfig>
+			<margin verticalMargin = "40" horizontalMargin = "93" />
+			<font fontSize = "12"/>
+		</pageNumberConfig>
+	</album>
+
+	<!-- XL Fotobuch Book mit gestaltbarem HardCover = ALB32 -->
+	<!-- rechecked by DF according to Image and Text Positioning V1.18 -->
+	<album name="ALB32"
+			safetymargin="50"
+			bleedmargin="30" bleedmargincover="100"
+			coverextravertical="60" coverextrahorizontal="60"
+			productionPageNumbering="cover_is_0" orientation="quadratic" defaultSellingPages="26"
+			hasAssistant="true" hasLogoOnSpine="true"
+			space="900cm2" binding="hardcover" pageNamingStyle="book" sortSequence="102">
+		<barcodes>
+			<barcode left="1410" bottom="3020" width="330" height="121" pageNr="0" reverseOrder="false"/>
+		</barcodes>
+		<usablesize width="2900" height="2900"/>
+		<productionnumbering>0,1,2,3,4</productionnumbering>
+		<pages>FullCover, Spine, FullCover, Empty, NormalPages, Empty</pages>
+		<spines>			
+			<spine pages="26" maxfontheight="10" width="70" spinetextwidth="70"/>
+			<spine pages="30" maxfontheight="10" width="70" spinetextwidth="70"/>
+			<spine pages="34" maxfontheight="10" width="70" spinetextwidth="70"/>
+			<spine pages="38" maxfontheight="10" width="70" spinetextwidth="70"/>
+			<spine pages="42" maxfontheight="10" width="83" spinetextwidth="83"/>
+			<spine pages="46" maxfontheight="10" width="83" spinetextwidth="83"/>
+			<spine pages="50" maxfontheight="10" width="83" spinetextwidth="83"/>
+			<spine pages="54" maxfontheight="20" width="83" spinetextwidth="83"/>
+			<spine pages="58" maxfontheight="20" width="96" spinetextwidth="96"/>
+			<spine pages="62" maxfontheight="20" width="96" spinetextwidth="96"/>
+			<spine pages="66" maxfontheight="20" width="96" spinetextwidth="96"/>
+			<spine pages="70" maxfontheight="20" width="96" spinetextwidth="96"/>
+			<spine pages="74" maxfontheight="20" width="109" spinetextwidth="109"/>
+			<spine pages="78" maxfontheight="20" width="109" spinetextwidth="109"/>
+			<spine pages="82" maxfontheight="20" width="109" spinetextwidth="109"/>
+			<spine pages="86" maxfontheight="20" width="109" spinetextwidth="109"/>
+			<spine pages="90" maxfontheight="28" width="122" spinetextwidth="122"/>
+			<spine pages="94" maxfontheight="28" width="122" spinetextwidth="122"/>
+			<spine pages="98" maxfontheight="28" width="122" spinetextwidth="122"/>
+			<spine pages="102" maxfontheight="28" width="122" spinetextwidth="122"/>
+			<spine pages="106" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="110" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="114" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="118" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="122" maxfontheight="32" width="148" spinetextwidth="148"/>
+			<spine pages="126" maxfontheight="32" width="148" spinetextwidth="148"/>
+			<spine pages="130" maxfontheight="32" width="148" spinetextwidth="148"/>
+			<spine pages="134" maxfontheight="32" width="148" spinetextwidth="148"/>
+			<spine pages="138" maxfontheight="32" width="161" spinetextwidth="161"/>
+			<spine pages="142" maxfontheight="32" width="161" spinetextwidth="161"/>
+			<spine pages="146" maxfontheight="32" width="161" spinetextwidth="161"/>
+			<spine pages="150" maxfontheight="32" width="161" spinetextwidth="161"/>
+			<spine pages="154" maxfontheight="36" width="174" spinetextwidth="174"/>
+			<spine pages="158" maxfontheight="36" width="174" spinetextwidth="174"/>
+			<spine pages="162" maxfontheight="36" width="174" spinetextwidth="174"/>
+			<spine pages="166" maxfontheight="36" width="174" spinetextwidth="174"/>
+			<spine pages="170" maxfontheight="36" width="187" spinetextwidth="187"/>
+			<spine pages="174" maxfontheight="36" width="187" spinetextwidth="187"/>
+			<spine pages="178" maxfontheight="36" width="187" spinetextwidth="187"/>	
+			<spine pages="182" maxfontheight="36" width="187" spinetextwidth="187"/>
+			<spine pages="186" maxfontheight="40" width="200" spinetextwidth="200"/>
+			<spine pages="190" maxfontheight="40" width="200" spinetextwidth="200"/>
+			<spine pages="194" maxfontheight="40" width="200" spinetextwidth="200"/>
+			<spine pages="198" maxfontheight="40" width="200" spinetextwidth="200"/>
+			<spine pages="202" maxfontheight="40" width="213" spinetextwidth="213"/>
+			
+		</spines>
+		<defaults>
+			<default pageType="FullCover" alignment="left" background="Weiß" layout="emptypage-xl"/>
+			<default pageType="Spine" background="Weiß" layout="emptypage-xl"/>
+			<default pageType="FullCover" alignment="right" background="Weiß" layout="4 Bilder vertikal rechts quadratic"/>
+			<default pageType="Normal" alignment="left" background="Weiß" layout="schema_quad_027"/>
+			<default pageType="Normal" alignment="right" background="Weiß" layout="schema_quad_027"/>
+			<default pageType="Empty" background="empty-ffffff" layout="emptypage"/>
+		</defaults>
+		<surroundings>
+			<surrounding type="book" hasbindingshade="true" pageType="FullCover, Spine, Empty, NormalPage"/>
+		</surroundings>
+
+		<pageNumberConfig>
+			<margin verticalMargin = "50" horizontalMargin = "131" />
+			<font fontSize = "12"/>
+		</pageNumberConfig>
+	</album>
+
+	<!-- XL Fotobuch Book mit gestaltbarem HardCover auf Hochglanzpapier = ALB64 -->
+	<!-- rechecked by DF according to Image and Text Positioning V1.18 -->
+	<album name="ALB64"
+			safetymargin="50"
+			bleedmargin="30" bleedmargincover="100"
+			coverextravertical="60" coverextrahorizontal="60"
+			productionPageNumbering="cover_is_0" orientation="quadratic" defaultSellingPages="26"
+			hasAssistant="true" hasLogoOnSpine="true"
+			space="900cm2" binding="hardcover" pageNamingStyle="book" sortSequence="102"
+			paper="glossy" >
+		<barcodes>
+			<barcode left="1410" bottom="3020" width="330" height="121" pageNr="0" reverseOrder="false"/>
+		</barcodes>
+		<usablesize width="2900" height="2900"/>
+		<productionnumbering>0,1,2,3,4</productionnumbering>
+		<pages>FullCover, Spine, FullCover, Empty, NormalPages, Empty</pages>
+		<spines>			
+			<spine pages="26" maxfontheight="10" width="70" spinetextwidth="70"/>
+			<spine pages="30" maxfontheight="10" width="70" spinetextwidth="70"/>
+			<spine pages="34" maxfontheight="10" width="70" spinetextwidth="70"/>
+			<spine pages="38" maxfontheight="10" width="70" spinetextwidth="70"/>
+			<spine pages="42" maxfontheight="10" width="83" spinetextwidth="83"/>
+			<spine pages="46" maxfontheight="10" width="83" spinetextwidth="83"/>
+			<spine pages="50" maxfontheight="10" width="83" spinetextwidth="83"/>
+			<spine pages="54" maxfontheight="20" width="83" spinetextwidth="83"/>
+			<spine pages="58" maxfontheight="20" width="96" spinetextwidth="96"/>
+			<spine pages="62" maxfontheight="20" width="96" spinetextwidth="96"/>
+			<spine pages="66" maxfontheight="20" width="96" spinetextwidth="96"/>
+			<spine pages="70" maxfontheight="20" width="96" spinetextwidth="96"/>
+			<spine pages="74" maxfontheight="20" width="109" spinetextwidth="109"/>
+			<spine pages="78" maxfontheight="20" width="109" spinetextwidth="109"/>
+			<spine pages="82" maxfontheight="20" width="109" spinetextwidth="109"/>
+			<spine pages="86" maxfontheight="20" width="109" spinetextwidth="109"/>
+			<spine pages="90" maxfontheight="28" width="122" spinetextwidth="122"/>
+			<spine pages="94" maxfontheight="28" width="122" spinetextwidth="122"/>
+			<spine pages="98" maxfontheight="28" width="122" spinetextwidth="122"/>
+			<spine pages="102" maxfontheight="28" width="122" spinetextwidth="122"/>
+			<spine pages="106" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="110" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="114" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="118" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="122" maxfontheight="32" width="148" spinetextwidth="148"/>
+			<spine pages="126" maxfontheight="32" width="148" spinetextwidth="148"/>
+			<spine pages="130" maxfontheight="32" width="148" spinetextwidth="148"/>
+			<spine pages="134" maxfontheight="32" width="148" spinetextwidth="148"/>
+			<spine pages="138" maxfontheight="32" width="161" spinetextwidth="161"/>
+			<spine pages="142" maxfontheight="32" width="161" spinetextwidth="161"/>
+			<spine pages="146" maxfontheight="32" width="161" spinetextwidth="161"/>
+			<spine pages="150" maxfontheight="32" width="161" spinetextwidth="161"/>
+			<spine pages="154" maxfontheight="36" width="174" spinetextwidth="174"/>		
+		</spines>
+		<defaults>
+			<default pageType="FullCover" alignment="left" background="Weiß" layout="emptypage-xl"/>
+			<default pageType="Spine" background="Weiß" layout="emptypage-xl"/>
+			<default pageType="FullCover" alignment="right" background="Weiß" layout="4 Bilder vertikal rechts quadratic"/>
+			<default pageType="Normal" alignment="left" background="Weiß" layout="schema_quad_007"/>
+			<default pageType="Normal" alignment="right" background="Weiß" layout="schema_quad_007_X-AXIS"/>
+
+			<default pageType="Empty" background="empty-ffffff" layout="emptypage"/>
+		</defaults>
+		<surroundings>
+			<surrounding type="book" hasbindingshade="true" pageType="FullCover, Spine, Empty, NormalPage"/>
+		</surroundings>
+		<pageNumberConfig>
+			<margin verticalMargin = "50" horizontalMargin = "131" />
+			<font fontSize = "12"/>
+		</pageNumberConfig>
+	</album>
+
+	<!-- CEWE Fotobuch XL auf Fotopapier mit gestaltbarem HardCover = ALB39 -->
+	<!-- rechecked by DF according to Image and Text Positioning V1.18 -->
+	<album name="ALB39"
+			safetymargin="50"
+			bleedmargin="30" bleedmargincover="100"
+			coverextravertical="60" coverextrahorizontal="60"
+			productionPageNumbering="cover_is_0" orientation="quadratic" defaultSellingPages="26"
+			hasAssistant="true"  hasLogoOnSpine="true"
+			space="900cm2" binding="hardcover" pageNamingStyle="book" sortSequence="102"
+			paper="fotopaper">
+		<barcodes>
+			<barcode left="1410" bottom="3020" width="330" height="121" pageNr="0" reverseOrder="false"/>
+		</barcodes>
+		<usablesize width="2900" height="2900"/>
+		<productionnumbering>0,1,2,3,4</productionnumbering>
+		<pages>FullCover, Spine, FullCover, Empty, NormalPages, Empty</pages>
+		<spines>
+			<spine pages="26" maxfontheight="20" width="90" spinetextwidth="90"/>
+			<spine pages="30" maxfontheight="20" width="90" spinetextwidth="90"/>
+			<spine pages="34" maxfontheight="24" width="105" spinetextwidth="105"/>
+			<spine pages="38" maxfontheight="24" width="105" spinetextwidth="105"/>
+			<spine pages="42" maxfontheight="26" width="120" spinetextwidth="120"/>
+			<spine pages="46" maxfontheight="26" width="120" spinetextwidth="120"/>
+			<spine pages="50" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="54" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="58" maxfontheight="32" width="150" spinetextwidth="150"/>
+			<spine pages="62" maxfontheight="32" width="150" spinetextwidth="150"/>
+			<spine pages="66" maxfontheight="36" width="165" spinetextwidth="165"/>
+			<spine pages="70" maxfontheight="36" width="165" spinetextwidth="165"/>
+			<spine pages="74" maxfontheight="36" width="180" spinetextwidth="180"/>
+			<spine pages="78" maxfontheight="36" width="180" spinetextwidth="180"/>
+			<spine pages="82" maxfontheight="36" width="195" spinetextwidth="195"/>
+			<spine pages="86" maxfontheight="36" width="195" spinetextwidth="195"/>
+			<spine pages="90" maxfontheight="48" width="210" spinetextwidth="210"/>
+			<spine pages="94" maxfontheight="48" width="210" spinetextwidth="210"/>
+			<spine pages="98" maxfontheight="48" width="225" spinetextwidth="225"/>
+			<spine pages="102" maxfontheight="48" width="225" spinetextwidth="225"/>
+			<spine pages="106" maxfontheight="60" width="240" spinetextwidth="240"/>
+			<spine pages="110" maxfontheight="60" width="240" spinetextwidth="240"/>
+			<spine pages="114" maxfontheight="60" width="255" spinetextwidth="255"/>
+			<spine pages="118" maxfontheight="60" width="255" spinetextwidth="255"/>
+			<spine pages="122" maxfontheight="72" width="270" spinetextwidth="270"/>
+			<spine pages="126" maxfontheight="72" width="270" spinetextwidth="270"/>
+			<spine pages="130" maxfontheight="72" width="285" spinetextwidth="285"/>					
+		</spines>
+		<defaults>
+			<default pageType="FullCover" alignment="left" background="Weiß" layout="emptypage-xl"/>
+			<default pageType="Spine" background="Weiß" layout="emptypage-xl"/>
+			<default pageType="FullCover" alignment="right" background="Weiß" layout="4 Bilder vertikal rechts quadratic"/>
+			<default pageType="Normal" alignment="left" background="Weiß" layout="schema_quad_007"/>
+			<default pageType="Normal" alignment="right" background="Weiß" layout="schema_quad_007_X-AXIS"/>
+			<default pageType="Empty" background="empty-ffffff" layout="emptypage"/>
+		</defaults>
+		<surroundings>
+			<surrounding type="photopaperbook" pageType="FullCover, Spine, Empty, NormalPage"/>
+		</surroundings>
+
+		<pageNumberConfig>
+			<margin verticalMargin = "50" horizontalMargin = "131" />
+			<font fontSize = "12"/>
+		</pageNumberConfig>
+	</album>
+
+	<!-- XL Hardcover auf Hochglanzfotopapier = ALB75 -->
+	<!-- rechecked by DF according to Image and Text Positioning V1.18 -->
+	<album name="ALB75"
+			safetymargin="50"
+			bleedmargin="30" bleedmargincover="100"
+			coverextravertical="60" coverextrahorizontal="60"
+			productionPageNumbering="cover_is_0" orientation="quadratic" defaultSellingPages="26"
+			hasAssistant="true" hasLogoOnSpine="true"
+			space="900cm2" binding="hardcover" pageNamingStyle="book" sortSequence="102"
+			paper="fotopaper-glossy">
+		<barcodes>
+			<barcode left="1410" bottom="3020" width="330" height="121" pageNr="0" reverseOrder="false"/>
+		</barcodes>
+		<usablesize width="2900" height="2900"/>
+		<productionnumbering>0,1,2,3,4</productionnumbering>
+		<pages>FullCover, Spine, FullCover, Empty, NormalPages, Empty</pages>
+		<spines>			
+			<spine pages="26" maxfontheight="20" width="90" spinetextwidth="90"/>
+			<spine pages="30" maxfontheight="20" width="90" spinetextwidth="90"/>
+			<spine pages="34" maxfontheight="24" width="105" spinetextwidth="105"/>
+			<spine pages="38" maxfontheight="24" width="105" spinetextwidth="105"/>
+			<spine pages="42" maxfontheight="26" width="120" spinetextwidth="120"/>
+			<spine pages="46" maxfontheight="26" width="120" spinetextwidth="120"/>
+			<spine pages="50" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="54" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="58" maxfontheight="32" width="150" spinetextwidth="150"/>
+			<spine pages="62" maxfontheight="32" width="150" spinetextwidth="150"/>
+			<spine pages="66" maxfontheight="36" width="165" spinetextwidth="165"/>
+			<spine pages="70" maxfontheight="36" width="165" spinetextwidth="165"/>
+			<spine pages="74" maxfontheight="36" width="180" spinetextwidth="180"/>
+			<spine pages="78" maxfontheight="36" width="180" spinetextwidth="180"/>
+			<spine pages="82" maxfontheight="36" width="195" spinetextwidth="195"/>
+			<spine pages="86" maxfontheight="36" width="195" spinetextwidth="195"/>
+			<spine pages="90" maxfontheight="48" width="210" spinetextwidth="210"/>
+			<spine pages="94" maxfontheight="48" width="210" spinetextwidth="210"/>
+			<spine pages="98" maxfontheight="48" width="225" spinetextwidth="225"/>
+			<spine pages="102" maxfontheight="48" width="225" spinetextwidth="225"/>
+			<spine pages="106" maxfontheight="60" width="240" spinetextwidth="240"/>
+			<spine pages="110" maxfontheight="60" width="240" spinetextwidth="240"/>
+			<spine pages="114" maxfontheight="60" width="255" spinetextwidth="255"/>
+			<spine pages="118" maxfontheight="60" width="255" spinetextwidth="255"/>
+			<spine pages="122" maxfontheight="72" width="270" spinetextwidth="270"/>
+			<spine pages="126" maxfontheight="72" width="270" spinetextwidth="270"/>
+			<spine pages="130" maxfontheight="72" width="285" spinetextwidth="285"/>			
+		</spines>
+		<defaults>
+			<default pageType="FullCover" alignment="left" background="Weiß" layout="emptypage-xl"/>
+			<default pageType="Spine" background="Weiß" layout="emptypage-xl"/>
+			<default pageType="FullCover" alignment="right" background="Weiß" layout="4 Bilder vertikal rechts quadratic"/>
+			<default pageType="Normal" alignment="left" background="Weiß" layout="schema_quad_007"/>
+			<default pageType="Normal" alignment="right" background="Weiß" layout="schema_quad_007_X-AXIS"/>
+			<default pageType="Empty" background="empty-ffffff" layout="emptypage"/>
+		</defaults>
+		<surroundings>
+			<surrounding type="photopaperbook" pageType="FullCover, Spine, Empty, NormalPage"/>
+		</surroundings>
+		<pageNumberConfig>
+			<margin verticalMargin = "50" horizontalMargin = "50" />
+			<font fontSize = "24"/>
+		</pageNumberConfig>
+	</album>
+
+	<!-- XXL mit gestaltbarem HardCover = ALB38 -->
+	<!-- rechecked by DF according to Image and Text Positioning V1.18 -->
+	<album name="ALB38"
+			safetymargin="50"
+			bleedmargin="30" bleedmargincover="100"
+			coverextravertical="60" coverextrahorizontal="60"
+			productionPageNumbering="cover_is_0" orientation="portrait" defaultSellingPages="26"
+			hasAssistant="true" hasLogoOnSpine="true"
+			space="1200cm2" binding="hardcover" pageNamingStyle="book" sortSequence="102">
+		<barcodes>
+			<barcode left="1310" bottom="3680" width="330" height="121" pageNr="0" reverseOrder="false"/>
+		</barcodes>
+		<usablesize width="2700" height="3560"/>
+		<productionnumbering>0,1,2,3,4</productionnumbering>
+		<pages>FullCover, Spine, FullCover, Empty, NormalPages, Empty</pages>
+		<spines>
+			<spine pages="26" maxfontheight="10" width="70" spinetextwidth="70"/>
+			<spine pages="30" maxfontheight="10" width="70" spinetextwidth="70"/>
+			<spine pages="34" maxfontheight="10" width="70" spinetextwidth="70"/>
+			<spine pages="38" maxfontheight="10" width="70" spinetextwidth="70"/>
+			<spine pages="42" maxfontheight="10" width="83" spinetextwidth="83"/>
+			<spine pages="46" maxfontheight="10" width="83" spinetextwidth="83"/>
+			<spine pages="50" maxfontheight="10" width="83" spinetextwidth="83"/>
+			<spine pages="54" maxfontheight="20" width="83" spinetextwidth="83"/>
+			<spine pages="58" maxfontheight="20" width="96" spinetextwidth="96"/>
+			<spine pages="62" maxfontheight="20" width="96" spinetextwidth="96"/>
+			<spine pages="66" maxfontheight="20" width="96" spinetextwidth="96"/>
+			<spine pages="70" maxfontheight="20" width="96" spinetextwidth="96"/>
+			<spine pages="74" maxfontheight="20" width="109" spinetextwidth="109"/>
+			<spine pages="78" maxfontheight="20" width="109" spinetextwidth="109"/>
+			<spine pages="82" maxfontheight="20" width="109" spinetextwidth="109"/>
+			<spine pages="86" maxfontheight="20" width="109" spinetextwidth="109"/>
+			<spine pages="90" maxfontheight="28" width="122" spinetextwidth="122"/>
+			<spine pages="94" maxfontheight="28" width="122" spinetextwidth="122"/>
+			<spine pages="98" maxfontheight="28" width="122" spinetextwidth="122"/>
+			<spine pages="102" maxfontheight="28" width="122" spinetextwidth="122"/>
+			<spine pages="106" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="110" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="114" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="118" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="122" maxfontheight="32" width="148" spinetextwidth="148"/>
+			<spine pages="126" maxfontheight="32" width="148" spinetextwidth="148"/>
+			<spine pages="130" maxfontheight="32" width="148" spinetextwidth="148"/>
+			<spine pages="134" maxfontheight="32" width="148" spinetextwidth="148"/>
+			<spine pages="138" maxfontheight="32" width="161" spinetextwidth="161"/>
+			<spine pages="142" maxfontheight="32" width="161" spinetextwidth="161"/>
+			<spine pages="146" maxfontheight="32" width="161" spinetextwidth="161"/>
+			<spine pages="150" maxfontheight="32" width="161" spinetextwidth="161"/>
+			<spine pages="154" maxfontheight="36" width="174" spinetextwidth="174"/>
+			<spine pages="158" maxfontheight="36" width="174" spinetextwidth="174"/>
+			<spine pages="162" maxfontheight="36" width="174" spinetextwidth="174"/>
+			<spine pages="166" maxfontheight="36" width="174" spinetextwidth="174"/>
+			<spine pages="170" maxfontheight="36" width="187" spinetextwidth="187"/>
+			<spine pages="174" maxfontheight="36" width="187" spinetextwidth="187"/>
+			<spine pages="178" maxfontheight="36" width="187" spinetextwidth="187"/>
+			<spine pages="182" maxfontheight="36" width="187" spinetextwidth="187"/>
+			<spine pages="186" maxfontheight="40" width="200" spinetextwidth="200"/>
+			<spine pages="190" maxfontheight="40" width="200" spinetextwidth="200"/>
+			<spine pages="194" maxfontheight="40" width="200" spinetextwidth="200"/>
+			<spine pages="198" maxfontheight="40" width="200" spinetextwidth="200"/>
+			<spine pages="202" maxfontheight="40" width="213" spinetextwidth="213"/>
+		
+		</spines>
+		<defaults>
+			<default pageType="FullCover" alignment="left" background="Weiß" layout="emptypage"/>
+			<default pageType="Spine" background="Weiß" layout="emptypage"/>
+			<default pageType="FullCover" alignment="right" background="Weiß" layout="4 Bilder vertikal rechts portrait"/>
+			<default pageType="Normal" alignment="left" background="Weiß" layout="schema_portrait_002"/>
+			<default pageType="Normal" alignment="right" background="Weiß" layout="schema_portrait_002"/>
+			<default pageType="Empty" background="empty-ffffff" layout="emptypage"/>
+			<default theme="albfreetheme" pageType="Normal" alignment="left" background="Weiß" layout="albfreetheme_a4_links_4_portrait"/>
+			<default theme="albfreetheme" pageType="Normal" alignment="right" background="Weiß" layout="albfreetheme_a4_links_4_portrait"/>
+		</defaults>
+		<surroundings>
+			<surrounding type="book" hasbindingshade="true" pageType="FullCover, Spine, Empty, NormalPage"/>
+		</surroundings>
+		<pageNumberConfig>
+			<margin verticalMargin = "50" horizontalMargin = "150" />
+			<font fontSize = "18"/>
+		</pageNumberConfig>
+	</album>
+
+	<!-- XXL "Panorama" mit gestaltbarem HardCover = ALB42 -->
+	<!-- rechecked by DF according to Image and Text Positioning V1.18 -->
+	<album name="ALB42"
+			safetymargin="50"
+			bleedmargin="30" bleedmargincoverhorizontal="150" bleedmargincoververtical="100"
+			coverextravertical="60" coverextrahorizontal="70"
+			productionPageNumbering="cover_is_0" orientation="landscape" defaultSellingPages="26"
+			hasAssistant="true"  hasLogoOnSpine="true"
+			space="1200cm2" binding="hardcover" pageNamingStyle="book" sortSequence="102"
+			fullBackgroundOnEachPage="true" coverBackgroundCategories="Einfarbig" >
+		<barcodes>
+			<barcode left="1930" bottom="3020" width="330" height="121" pageNr="0" reverseOrder="false"/>
+		</barcodes>
+		<usablesize width="3820" height="2900"/>
+		<productionnumbering>0,1,2,3,4</productionnumbering>
+		<pages>FullCover, Spine, FullCover, Empty, NormalPages, Empty</pages>
+		<spines>
+			<spine pages="26" maxfontheight="8" width="90" spinetextwidth="90"/>
+			<spine pages="30" maxfontheight="8" width="90" spinetextwidth="90"/>
+			<spine pages="34" maxfontheight="8" width="90" spinetextwidth="90"/>
+			<spine pages="38" maxfontheight="8" width="90" spinetextwidth="90"/>
+			<spine pages="42" maxfontheight="12" width="103" spinetextwidth="103"/>
+			<spine pages="46" maxfontheight="12" width="103" spinetextwidth="103"/>
+			<spine pages="50" maxfontheight="12" width="103" spinetextwidth="103"/>
+			<spine pages="54" maxfontheight="22" width="103" spinetextwidth="103"/>
+			<spine pages="58" maxfontheight="16" width="116" spinetextwidth="116"/>
+			<spine pages="62" maxfontheight="16" width="116" spinetextwidth="116"/>
+			<spine pages="66" maxfontheight="16" width="116" spinetextwidth="116"/>
+			<spine pages="70" maxfontheight="16" width="116" spinetextwidth="116"/>
+			<spine pages="74" maxfontheight="20" width="129" spinetextwidth="129"/>
+			<spine pages="78" maxfontheight="20" width="129" spinetextwidth="129"/>
+			<spine pages="82" maxfontheight="20" width="129" spinetextwidth="129"/>
+			<spine pages="86" maxfontheight="20" width="129" spinetextwidth="129"/>
+			<spine pages="90" maxfontheight="24" width="142" spinetextwidth="142"/>
+			<spine pages="94" maxfontheight="24" width="142" spinetextwidth="142"/>
+			<spine pages="98" maxfontheight="24" width="142" spinetextwidth="142"/>
+			<spine pages="102" maxfontheight="24" width="142" spinetextwidth="142"/>
+			<spine pages="106" maxfontheight="28" width="155" spinetextwidth="155"/>
+			<spine pages="110" maxfontheight="28" width="155" spinetextwidth="155"/>
+			<spine pages="114" maxfontheight="28" width="155" spinetextwidth="155"/>
+			<spine pages="118" maxfontheight="28" width="155" spinetextwidth="155"/>
+			<spine pages="122" maxfontheight="30" width="168" spinetextwidth="168"/>
+			<spine pages="126" maxfontheight="30" width="168" spinetextwidth="168"/>
+			<spine pages="130" maxfontheight="30" width="168" spinetextwidth="168"/>
+			<spine pages="134" maxfontheight="30" width="168" spinetextwidth="168"/>
+			<spine pages="138" maxfontheight="32" width="181" spinetextwidth="181"/>
+			<spine pages="142" maxfontheight="32" width="181" spinetextwidth="181"/>
+			<spine pages="146" maxfontheight="32" width="181" spinetextwidth="181"/>
+			<spine pages="150" maxfontheight="32" width="181" spinetextwidth="181"/>
+			<spine pages="154" maxfontheight="36" width="194" spinetextwidth="194"/>
+			<spine pages="158" maxfontheight="36" width="194" spinetextwidth="194"/>
+			<spine pages="162" maxfontheight="36" width="194" spinetextwidth="194"/>
+			<spine pages="166" maxfontheight="36" width="194" spinetextwidth="194"/>
+			<spine pages="170" maxfontheight="36" width="207" spinetextwidth="207"/>
+			<spine pages="174" maxfontheight="36" width="207" spinetextwidth="207"/>
+			<spine pages="178" maxfontheight="36" width="207" spinetextwidth="207"/>		
+			<spine pages="182" maxfontheight="36" width="207" spinetextwidth="207"/>
+			<spine pages="186" maxfontheight="40" width="220" spinetextwidth="220"/>
+			<spine pages="190" maxfontheight="40" width="220" spinetextwidth="220"/>
+			<spine pages="194" maxfontheight="40" width="220" spinetextwidth="220"/>
+			<spine pages="198" maxfontheight="40" width="220" spinetextwidth="220"/>
+			<spine pages="202" maxfontheight="40" width="223" spinetextwidth="223"/>
+			
+		</spines>
+		<defaults>
+			<default pageType="FullCover" alignment="left" background="Weiß" layout="emptypage"/>
+			<default pageType="Spine" background="Weiß" layout="emptypage"/>
+			<default pageType="FullCover" alignment="right" background="Weiß" layout="4 Bilder vertikal rechts landscape"/>
+			<default pageType="Normal" alignment="left" background="Weiß" layout="XXL-2 Bilder quer 1"/>
+			<default pageType="Normal" alignment="right" background="Weiß" layout="XXL-2 Bilder quer 1"/>
+			<default pageType="Empty" background="empty-ffffff" layout="emptypage"/>
+		</defaults>
+		<surroundings>
+			<surrounding type="book" hasbindingshade="true" pageType="FullCover, Spine, Empty, NormalPage"/>
+		</surroundings>
+		<pageNumberConfig>
+			<margin verticalMargin = "50" horizontalMargin = "156" />
+			<font fontSize = "18"/>
+		</pageNumberConfig>
+	</album>
+
+	<!-- XXL "Panorama" mit gestaltbarem HardCover mit Hochglanzveredelung = ALB70 -->
+	<!-- rechecked by DF according to Image and Text Positioning V1.18 -->
+	<album name="ALB70"
+			safetymargin="50"
+			bleedmargin="30" bleedmargincoverhorizontal="150" bleedmargincoververtical="100"
+			coverextravertical="60" coverextrahorizontal="70"
+			productionPageNumbering="cover_is_0" orientation="landscape" defaultSellingPages="26"
+			hasAssistant="true" hasLogoOnSpine="true"
+			space="1200cm2" binding="hardcover" pageNamingStyle="book" sortSequence="102"
+			paper="glossy"
+			fullBackgroundOnEachPage="true" coverBackgroundCategories="Einfarbig" >
+		<barcodes>
+			<barcode left="1930" bottom="3020" width="330" height="121" pageNr="0" reverseOrder="false"/>
+		</barcodes>
+		<usablesize width="3820" height="2900"/>
+
+		<productionnumbering>0,1,2,3,4</productionnumbering>
+		<pages>FullCover, Spine, FullCover, Empty, NormalPages, Empty</pages>
+		<spines>
+			<spine pages="26" maxfontheight="8" width="90" spinetextwidth="90"/>
+			<spine pages="30" maxfontheight="8" width="90" spinetextwidth="90"/>
+			<spine pages="34" maxfontheight="8" width="90" spinetextwidth="90"/>
+			<spine pages="38" maxfontheight="8" width="90" spinetextwidth="90"/>
+			<spine pages="42" maxfontheight="12" width="103" spinetextwidth="103"/>
+			<spine pages="46" maxfontheight="12" width="103" spinetextwidth="103"/>
+			<spine pages="50" maxfontheight="12" width="103" spinetextwidth="103"/>
+			<spine pages="54" maxfontheight="12" width="103" spinetextwidth="103"/>
+			<spine pages="58" maxfontheight="16" width="116" spinetextwidth="116"/>
+			<spine pages="62" maxfontheight="16" width="116" spinetextwidth="116"/>
+			<spine pages="66" maxfontheight="16" width="116" spinetextwidth="116"/>
+			<spine pages="70" maxfontheight="16" width="116" spinetextwidth="116"/>
+			<spine pages="74" maxfontheight="20" width="129" spinetextwidth="129"/>
+			<spine pages="78" maxfontheight="20" width="129" spinetextwidth="129"/>
+			<spine pages="82" maxfontheight="20" width="129" spinetextwidth="129"/>
+			<spine pages="86" maxfontheight="20" width="129" spinetextwidth="129"/>
+			<spine pages="90" maxfontheight="24" width="142" spinetextwidth="142"/>
+			<spine pages="94" maxfontheight="24" width="142" spinetextwidth="142"/>
+			<spine pages="98" maxfontheight="24" width="142" spinetextwidth="142"/>	
+			<spine pages="102" maxfontheight="24" width="142" spinetextwidth="142"/>
+			<spine pages="106" maxfontheight="28" width="155" spinetextwidth="155"/>
+			<spine pages="110" maxfontheight="28" width="155" spinetextwidth="155"/>
+			<spine pages="114" maxfontheight="28" width="155" spinetextwidth="155"/>
+			<spine pages="118" maxfontheight="28" width="155" spinetextwidth="155"/>
+			<spine pages="122" maxfontheight="30" width="168" spinetextwidth="168"/>
+			<spine pages="126" maxfontheight="30" width="168" spinetextwidth="168"/>
+			<spine pages="130" maxfontheight="30" width="168" spinetextwidth="168"/>
+			<spine pages="134" maxfontheight="30" width="168" spinetextwidth="168"/>
+			<spine pages="138" maxfontheight="32" width="181" spinetextwidth="181"/>
+			<spine pages="142" maxfontheight="32" width="181" spinetextwidth="181"/>
+			<spine pages="146" maxfontheight="32" width="181" spinetextwidth="181"/>
+			<spine pages="150" maxfontheight="32" width="181" spinetextwidth="181"/>
+			<spine pages="154" maxfontheight="36" width="194" spinetextwidth="194"/>
+			
+		</spines>
+		<defaults>
+			<default pageType="FullCover" alignment="left" background="Weiß" layout="emptypage"/>
+			<default pageType="Spine" background="Weiß" layout="emptypage"/>
+			<default pageType="FullCover" alignment="right" background="Weiß" layout="4 Bilder vertikal rechts landscape"/>
+			<default pageType="Normal" alignment="left" background="Weiß" layout="XXL-2 Bilder quer 1"/>
+			<default pageType="Normal" alignment="right" background="Weiß" layout="XXL-2 Bilder quer 1"/>
+			<default pageType="Empty" background="empty-ffffff" layout="emptypage"/>
+		</defaults>
+		<surroundings>
+			<surrounding type="book" hasbindingshade="true" pageType="FullCover, Spine, Empty, NormalPage"/>
+		</surroundings>
+		<pageNumberConfig>
+			<margin verticalMargin = "50" horizontalMargin = "156" />
+			<font fontSize = "18"/>
+		</pageNumberConfig>
+	</album>
+
+	<!-- CEWE FOTOBUCH Compact Panorama Hardcover  bis 74 Seiten (Matt Finishing) = ALB85 -->
+	<!-- rechecked by DF according to Image and Text Positioning V1.18 -->
+	<album name="ALB85"
+			safetymargin="50"
+			bleedmargin="30" bleedmargincoverhorizontal="150" bleedmargincoververtical="100"
+			coverextravertical="50" coverextrahorizontal="50"
+			productionPageNumbering="cover_is_0" orientation="landscape" defaultSellingPages="26"
+			hasAssistant="true" hasLogoOnSpine="true"
+			space="280cm2" binding="hardcover" pageNamingStyle="book" sortSequence="102"
+			paper="matte_paper">
+		<barcodes>
+			<barcode left="855" bottom="1590" width="330" height="121" pageNr="0" reverseOrder="false"/>
+		</barcodes>
+		<usablesize width="1900" height="1480"/>
+		<productionnumbering>0,1,2,3,4</productionnumbering>
+		<pages>FullCover, Spine, FullCover, Empty, NormalPages, Empty</pages>
+		<spines>		
+			<spine pages="26" maxfontheight="12" width="75" spinetextwidth="75"/>
+			<spine pages="30" maxfontheight="12" width="75" spinetextwidth="75"/>
+			<spine pages="34" maxfontheight="12" width="75" spinetextwidth="75"/>
+			<spine pages="38" maxfontheight="12" width="75" spinetextwidth="75"/>
+			<spine pages="42" maxfontheight="12" width="90" spinetextwidth="90"/>
+			<spine pages="46" maxfontheight="12" width="90" spinetextwidth="90"/>
+			<spine pages="50" maxfontheight="12" width="90" spinetextwidth="90"/>
+			<spine pages="54" maxfontheight="12" width="90" spinetextwidth="90"/>
+			<spine pages="58" maxfontheight="20" width="105" spinetextwidth="105"/>
+			<spine pages="62" maxfontheight="20" width="105" spinetextwidth="105"/>
+			<spine pages="66" maxfontheight="20" width="105" spinetextwidth="105"/>
+			<spine pages="70" maxfontheight="20" width="105" spinetextwidth="105"/>
+			<spine pages="74" maxfontheight="20" width="120" spinetextwidth="120"/>	
+			<spine pages="78" maxfontheight="20" width="120" spinetextwidth="120"/>
+			<spine pages="82" maxfontheight="20" width="120" spinetextwidth="120"/>
+			<spine pages="86" maxfontheight="20" width="120" spinetextwidth="120"/>
+			<spine pages="90" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="94" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="98" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="102" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="106" maxfontheight="28" width="150" spinetextwidth="150"/>
+			<spine pages="110" maxfontheight="28" width="150" spinetextwidth="150"/>
+			<spine pages="114" maxfontheight="28" width="150" spinetextwidth="150"/>
+			<spine pages="118" maxfontheight="28" width="150" spinetextwidth="150"/>
+			<spine pages="122" maxfontheight="32" width="165" spinetextwidth="165"/>
+			<spine pages="126" maxfontheight="32" width="165" spinetextwidth="165"/>
+			<spine pages="130" maxfontheight="32" width="165" spinetextwidth="165"/>
+			<spine pages="134" maxfontheight="32" width="165" spinetextwidth="165"/>
+			<spine pages="138" maxfontheight="32" width="180" spinetextwidth="180"/>
+			<spine pages="142" maxfontheight="32" width="180" spinetextwidth="180"/>
+			<spine pages="146" maxfontheight="32" width="180" spinetextwidth="180"/>
+			<spine pages="150" maxfontheight="32" width="180" spinetextwidth="180"/>
+			<spine pages="154" maxfontheight="36" width="195" spinetextwidth="195"/>
+			<spine pages="158" maxfontheight="36" width="195" spinetextwidth="195"/>
+			<spine pages="162" maxfontheight="36" width="195" spinetextwidth="195"/>
+			<spine pages="166" maxfontheight="36" width="195" spinetextwidth="195"/>
+			<spine pages="170" maxfontheight="36" width="210" spinetextwidth="210"/>
+			<spine pages="174" maxfontheight="36" width="210" spinetextwidth="210"/>			
+			<spine pages="178" maxfontheight="36" width="210" spinetextwidth="210"/>
+			<spine pages="182" maxfontheight="36" width="210" spinetextwidth="210"/>
+			<spine pages="186" maxfontheight="40" width="225" spinetextwidth="225"/>
+			<spine pages="190" maxfontheight="40" width="225" spinetextwidth="225"/>
+			<spine pages="194" maxfontheight="40" width="225" spinetextwidth="225"/>			
+			<spine pages="198" maxfontheight="40" width="225" spinetextwidth="225"/>
+			<spine pages="202" maxfontheight="40" width="240" spinetextwidth="240"/>
+			
+		</spines>
+		<defaults>
+			<default pageType="FullCover" alignment="left" background="Weiß" layout="emptypage"/>
+			<default pageType="Spine" background="Weiß" layout="emptypage-xl"/>
+			<default pageType="FullCover" alignment="right" background="Weiß" layout="cover_schema_landscape_072"/>
+			<default pageType="Normal" alignment="left" background="Weiß" layout="XXL-2 Bilder quer 1"/>
+			<default pageType="Normal" alignment="right" background="Weiß" layout="XXL-2 Bilder quer 1"/>
+			<default pageType="Empty" background="empty-ffffff" layout="emptypage"/>
+		</defaults>
+		<surroundings>
+			<surrounding type="book" hasbindingshade="true" pageType="FullCover, Spine, Empty, NormalPage"/>
+		</surroundings>
+		<pageNumberConfig>
+			<margin verticalMargin = "35" horizontalMargin = "80" />
+			<font fontSize = "10"/>
+		</pageNumberConfig>
+	</album>
+
+	<!-- XL Fotobuch Book mit gestaltbarem HardCover (Matt Finishing) = ALB84 -->
+	<!-- rechecked by DF according to Image and Text Positioning V1.18 -->
+	<album name="ALB84"
+			safetymargin="50"
+			bleedmargin="30" bleedmargincover="100"
+			coverextravertical="60" coverextrahorizontal="60"
+			productionPageNumbering="cover_is_0" orientation="quadratic" defaultSellingPages="26"
+			hasAssistant="true" hasLogoOnSpine="true"
+			space="900cm2" binding="hardcover" pageNamingStyle="book" sortSequence="102"
+			paper="matte_paper">
+		<barcodes>
+			<barcode left="1410" bottom="3020" width="330" height="121" pageNr="0" reverseOrder="false"/>
+		</barcodes>
+		<usablesize width="2900" height="2900"/>
+		<productionnumbering>0,1,2,3,4</productionnumbering>
+		<pages>FullCover, Spine, FullCover, Empty, NormalPages, Empty</pages>
+		<spines>		
+			<spine pages="26" maxfontheight="10" width="75" spinetextwidth="75"/>
+			<spine pages="30" maxfontheight="10" width="75" spinetextwidth="75"/>
+			<spine pages="34" maxfontheight="10" width="75" spinetextwidth="75"/>
+			<spine pages="38" maxfontheight="10" width="75" spinetextwidth="75"/>
+			<spine pages="42" maxfontheight="10" width="90" spinetextwidth="90"/>
+			<spine pages="46" maxfontheight="10" width="90" spinetextwidth="90"/>
+			<spine pages="50" maxfontheight="10" width="90" spinetextwidth="90"/>
+			<spine pages="54" maxfontheight="20" width="90" spinetextwidth="90"/>
+			<spine pages="58" maxfontheight="20" width="105" spinetextwidth="105"/>
+			<spine pages="62" maxfontheight="20" width="105" spinetextwidth="105"/>
+			<spine pages="66" maxfontheight="20" width="105" spinetextwidth="105"/>
+			<spine pages="70" maxfontheight="20" width="105" spinetextwidth="105"/>
+			<spine pages="74" maxfontheight="20" width="120" spinetextwidth="120"/>
+			<spine pages="78" maxfontheight="20" width="120" spinetextwidth="120"/>
+			<spine pages="82" maxfontheight="20" width="120" spinetextwidth="120"/>
+			<spine pages="86" maxfontheight="20" width="120" spinetextwidth="120"/>
+			<spine pages="90" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="94" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="98" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="102" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="106" maxfontheight="28" width="150" spinetextwidth="150"/>
+			<spine pages="110" maxfontheight="28" width="150" spinetextwidth="150"/>
+			<spine pages="114" maxfontheight="28" width="150" spinetextwidth="150"/>
+			<spine pages="118" maxfontheight="28" width="150" spinetextwidth="150"/>
+			<spine pages="122" maxfontheight="32" width="165" spinetextwidth="165"/>
+			<spine pages="126" maxfontheight="32" width="165" spinetextwidth="165"/>
+			<spine pages="130" maxfontheight="32" width="165" spinetextwidth="165"/>
+			<spine pages="134" maxfontheight="32" width="165" spinetextwidth="165"/>
+			<spine pages="138" maxfontheight="32" width="180" spinetextwidth="180"/>
+			<spine pages="142" maxfontheight="32" width="180" spinetextwidth="180"/>
+			<spine pages="146" maxfontheight="32" width="180" spinetextwidth="180"/>
+			<spine pages="150" maxfontheight="32" width="180" spinetextwidth="180"/>
+			<spine pages="154" maxfontheight="36" width="195" spinetextwidth="195"/>
+			<spine pages="158" maxfontheight="36" width="195" spinetextwidth="195"/>
+			<spine pages="162" maxfontheight="36" width="195" spinetextwidth="195"/>
+			<spine pages="166" maxfontheight="36" width="195" spinetextwidth="195"/>
+			<spine pages="170" maxfontheight="36" width="210" spinetextwidth="210"/>
+			<spine pages="174" maxfontheight="36" width="210" spinetextwidth="210"/>			
+			<spine pages="178" maxfontheight="36" width="210" spinetextwidth="210"/>
+			<spine pages="182" maxfontheight="36" width="210" spinetextwidth="210"/>
+			<spine pages="186" maxfontheight="40" width="225" spinetextwidth="225"/>
+			<spine pages="190" maxfontheight="40" width="225" spinetextwidth="225"/>
+			<spine pages="194" maxfontheight="40" width="225" spinetextwidth="225"/>			
+			<spine pages="198" maxfontheight="40" width="225" spinetextwidth="225"/>
+			<spine pages="202" maxfontheight="40" width="240" spinetextwidth="240"/>
+			
+		</spines>
+		<defaults>
+			<default pageType="FullCover" alignment="left" background="Weiß" layout="emptypage-xl"/>
+			<default pageType="Spine" background="Weiß" layout="emptypage-xl"/>
+			<default pageType="FullCover" alignment="right" background="Weiß" layout="4 Bilder vertikal rechts quadratic"/>
+			<default pageType="Normal" alignment="left" background="Weiß" layout="schema_quad_027"/>
+			<default pageType="Normal" alignment="right" background="Weiß" layout="schema_quad_027"/>
+			<default pageType="Empty" background="empty-ffffff" layout="emptypage"/>
+		</defaults>
+		<surroundings>
+			<surrounding type="book" hasbindingshade="true" pageType="FullCover, Spine, Empty, NormalPage"/>
+		</surroundings>
+
+		<pageNumberConfig>
+			<margin verticalMargin = "50" horizontalMargin = "131" />
+			<font fontSize = "12"/>
+		</pageNumberConfig>
+	</album>
+
+	<!-- A4 Fotobuch Hardcover mit gestaltbarem Cover (Matt Finishing) = ALB82 -->
+	<!-- rechecked by DF according to Image and Text Positioning V1.18 -->
+	<album name="ALB82"
+			safetymargin="50"
+			bleedmargin="30" bleedmargincover="100"
+			coverextravertical="50" coverextrahorizontal="50"
+			productionPageNumbering="cover_is_0" defaultSellingPages="26"
+			hasAssistant="true" hasLogoOnSpine="true"
+			space="600cm2" binding="hardcover" pageNamingStyle="book" sortSequence="100"
+			paper="matte_paper">
+		<barcodes>
+			<barcode left="980" bottom="2810" width="330" height="121" pageNr="0" reverseOrder="false"/>
+		</barcodes>
+		<usablesize width="2050" height="2700"/>
+		<productionnumbering>0,1,2,3,4</productionnumbering>
+		<pages>FullCover, Spine, FullCover, Empty, NormalPages, Empty</pages>
+		<spines>	
+			<spine pages="26" maxfontheight="10" width="75" spinetextwidth="75"/>
+			<spine pages="30" maxfontheight="10" width="75" spinetextwidth="75"/>
+			<spine pages="34" maxfontheight="10" width="75" spinetextwidth="75"/>
+			<spine pages="38" maxfontheight="10" width="75" spinetextwidth="75"/>
+			<spine pages="42" maxfontheight="10" width="90" spinetextwidth="90"/>
+			<spine pages="46" maxfontheight="10" width="90" spinetextwidth="90"/>
+			<spine pages="50" maxfontheight="10" width="90" spinetextwidth="90"/>
+			<spine pages="54" maxfontheight="20" width="90" spinetextwidth="90"/>
+			<spine pages="58" maxfontheight="20" width="105" spinetextwidth="105"/>
+			<spine pages="62" maxfontheight="20" width="105" spinetextwidth="105"/>
+			<spine pages="66" maxfontheight="20" width="105" spinetextwidth="105"/>
+			<spine pages="70" maxfontheight="20" width="105" spinetextwidth="105"/>
+			<spine pages="74" maxfontheight="20" width="120" spinetextwidth="120"/>
+			<spine pages="78" maxfontheight="20" width="120" spinetextwidth="120"/>
+			<spine pages="82" maxfontheight="20" width="120" spinetextwidth="120"/>
+			<spine pages="86" maxfontheight="20" width="120" spinetextwidth="120"/>
+			<spine pages="90" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="94" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="98" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="102" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="106" maxfontheight="28" width="150" spinetextwidth="150"/>
+			<spine pages="110" maxfontheight="28" width="150" spinetextwidth="150"/>
+			<spine pages="114" maxfontheight="28" width="150" spinetextwidth="150"/>
+			<spine pages="118" maxfontheight="28" width="150" spinetextwidth="150"/>
+			<spine pages="122" maxfontheight="32" width="165" spinetextwidth="165"/>
+			<spine pages="126" maxfontheight="32" width="165" spinetextwidth="165"/>
+			<spine pages="130" maxfontheight="32" width="165" spinetextwidth="165"/>
+			<spine pages="134" maxfontheight="32" width="165" spinetextwidth="165"/>
+			<spine pages="138" maxfontheight="32" width="180" spinetextwidth="180"/>
+			<spine pages="142" maxfontheight="32" width="180" spinetextwidth="180"/>
+			<spine pages="146" maxfontheight="32" width="180" spinetextwidth="180"/>
+			<spine pages="150" maxfontheight="32" width="180" spinetextwidth="180"/>
+			<spine pages="154" maxfontheight="36" width="195" spinetextwidth="195"/>			
+			<spine pages="158" maxfontheight="36" width="195" spinetextwidth="195"/>
+			<spine pages="162" maxfontheight="36" width="195" spinetextwidth="195"/>
+			<spine pages="166" maxfontheight="36" width="195" spinetextwidth="195"/>
+			<spine pages="170" maxfontheight="36" width="210" spinetextwidth="210"/>
+			<spine pages="174" maxfontheight="36" width="210" spinetextwidth="210"/>			
+			<spine pages="178" maxfontheight="36" width="210" spinetextwidth="210"/>
+			<spine pages="182" maxfontheight="36" width="210" spinetextwidth="210"/>
+			<spine pages="186" maxfontheight="40" width="225" spinetextwidth="225"/>
+			<spine pages="190" maxfontheight="40" width="225" spinetextwidth="225"/>
+			<spine pages="194" maxfontheight="40" width="225" spinetextwidth="225"/>			
+			<spine pages="198" maxfontheight="40" width="225" spinetextwidth="225"/>
+			<spine pages="202" maxfontheight="40" width="240" spinetextwidth="240"/>
+			
+			
+		</spines>
+		<defaults>
+			<default pageType="FullCover" alignment="left" background="Weiß" layout="emptypage"/>
+			<default pageType="Spine" background="Weiß" layout="emptypage"/>
+			<default pageType="FullCover" alignment="right" background="Weiß" layout="4 Bilder vertikal rechts portrait"/>
+			<default pageType="Normal" alignment="left" background="Weiß" layout="schema_portrait_002"/>
+			<default pageType="Normal" alignment="right" background="Weiß" layout="schema_portrait_002"/>
+			<default pageType="Empty" background="empty-ffffff" layout="emptypage"/>
+			<default theme="albfreetheme" pageType="Normal" alignment="left" background="Weiß" layout="albfreetheme_a4_links_4_portrait"/>
+			<default theme="albfreetheme" pageType="Normal" alignment="right" background="Weiß" layout="albfreetheme_a4_links_4_portrait"/>
+		</defaults>
+		<surroundings>
+			<surrounding type="book" hasbindingshade="true" pageType="FullCover, Spine, Empty, NormalPage"/>
+		</surroundings>
+		<pageNumberConfig>
+			<margin verticalMargin = "50" horizontalMargin = "110" />
+			<font fontSize = "12"/>
+		</pageNumberConfig>
+	</album>
+
+	<!-- Luxusfotobuch A4 quer mit gestaltbarem HardCover (Matt Finishing) = ALB83 -->
+	<!-- rechecked by DF according to Image and Text Positioning V1.18 -->
+	<album name="ALB83"
+			safetymargin="50"
+			bleedmargin="30" bleedmargincover="100"
+			coverextravertical="50" coverextrahorizontal="50"
+			productionPageNumbering="cover_is_0" orientation="landscape" defaultSellingPages="26"
+			hasAssistant="true" hasLogoOnSpine="true"
+			space="600cm2" binding="hardcover" pageNamingStyle="book" sortSequence="102"
+			paper="matte_paper">
+		<barcodes>
+			<barcode left="1305" bottom="2160" width="330" height="121" pageNr="0" reverseOrder="false"/>
+		</barcodes>
+		<usablesize width="2700" height="2050"/>
+		<productionnumbering>0,1,2,3,4</productionnumbering>
+		<pages>FullCover, Spine, FullCover, Empty, NormalPages, Empty</pages>
+		<spines>		
+			<spine pages="26" maxfontheight="10" width="75" spinetextwidth="75"/>
+			<spine pages="30" maxfontheight="10" width="75" spinetextwidth="75"/>
+			<spine pages="34" maxfontheight="10" width="75" spinetextwidth="75"/>
+			<spine pages="38" maxfontheight="10" width="75" spinetextwidth="75"/>
+			<spine pages="42" maxfontheight="10" width="90" spinetextwidth="90"/>
+			<spine pages="46" maxfontheight="10" width="90" spinetextwidth="90"/>
+			<spine pages="50" maxfontheight="10" width="90" spinetextwidth="90"/>
+			<spine pages="54" maxfontheight="20" width="90" spinetextwidth="90"/>
+			<spine pages="58" maxfontheight="20" width="105" spinetextwidth="105"/>
+			<spine pages="62" maxfontheight="20" width="105" spinetextwidth="105"/>
+			<spine pages="66" maxfontheight="20" width="105" spinetextwidth="105"/>
+			<spine pages="70" maxfontheight="20" width="105" spinetextwidth="105"/>
+			<spine pages="74" maxfontheight="20" width="120" spinetextwidth="120"/>
+			<spine pages="78" maxfontheight="20" width="120" spinetextwidth="120"/>
+			<spine pages="82" maxfontheight="20" width="120" spinetextwidth="120"/>
+			<spine pages="86" maxfontheight="20" width="120" spinetextwidth="120"/>
+			<spine pages="90" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="94" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="98" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="102" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="106" maxfontheight="28" width="150" spinetextwidth="150"/>
+			<spine pages="110" maxfontheight="28" width="150" spinetextwidth="150"/>
+			<spine pages="114" maxfontheight="28" width="150" spinetextwidth="150"/>
+			<spine pages="118" maxfontheight="28" width="150" spinetextwidth="150"/>
+			<spine pages="122" maxfontheight="32" width="165" spinetextwidth="165"/>
+			<spine pages="126" maxfontheight="32" width="165" spinetextwidth="165"/>
+			<spine pages="130" maxfontheight="32" width="165" spinetextwidth="165"/>
+			<spine pages="134" maxfontheight="32" width="165" spinetextwidth="165"/>
+			<spine pages="138" maxfontheight="32" width="180" spinetextwidth="180"/>
+			<spine pages="142" maxfontheight="32" width="180" spinetextwidth="180"/>
+			<spine pages="146" maxfontheight="32" width="180" spinetextwidth="180"/>
+			<spine pages="150" maxfontheight="32" width="180" spinetextwidth="180"/>
+			<spine pages="154" maxfontheight="36" width="195" spinetextwidth="195"/>			
+			<spine pages="158" maxfontheight="36" width="195" spinetextwidth="195"/>
+			<spine pages="162" maxfontheight="36" width="195" spinetextwidth="195"/>
+			<spine pages="166" maxfontheight="36" width="195" spinetextwidth="195"/>
+			<spine pages="170" maxfontheight="36" width="210" spinetextwidth="210"/>
+			<spine pages="174" maxfontheight="36" width="210" spinetextwidth="210"/>			
+			<spine pages="178" maxfontheight="36" width="210" spinetextwidth="210"/>
+			<spine pages="182" maxfontheight="36" width="210" spinetextwidth="210"/>
+			<spine pages="186" maxfontheight="40" width="225" spinetextwidth="225"/>
+			<spine pages="190" maxfontheight="40" width="225" spinetextwidth="225"/>
+			<spine pages="194" maxfontheight="40" width="225" spinetextwidth="225"/>			
+			<spine pages="198" maxfontheight="40" width="225" spinetextwidth="225"/>
+			<spine pages="202" maxfontheight="40" width="240" spinetextwidth="240"/>
+			
+		</spines>
+		<defaults>
+			<default pageType="FullCover" alignment="left" background="Weiß" layout="emptypage"/>
+			<default pageType="Spine" background="Weiß" layout="emptypage-xl"/>
+			<default pageType="FullCover" alignment="right" background="Weiß" layout="4 Bilder vertikal rechts landscape"/>
+			<default pageType="Normal" alignment="left" background="Weiß" layout="XXL-2 Bilder quer 1"/>
+			<default pageType="Normal" alignment="right" background="Weiß" layout="XXL-2 Bilder quer 1"/>
+			<default pageType="Empty" background="empty-ffffff" layout="emptypage"/>
+		</defaults>
+		<surroundings>
+			<surrounding type="book" hasbindingshade="true" pageType="FullCover, Spine, Empty, NormalPage"/>
+		</surroundings>
+		<pageNumberConfig>
+			<margin verticalMargin = "50" horizontalMargin = "111" />
+			<font fontSize = "12"/>
+		</pageNumberConfig>
+	</album>
+
+	<!-- CEWE FOTOBUCH Compact Panorama Hardcover bis 74 Seiten mit Hochglanzveredelung = ALB67 -->
+	<album name="ALB67"
+			safetymargin="50"
+			bleedmargin="30" bleedmargincoverhorizontal="150" bleedmargincoververtical="100"
+			coverextravertical="50" coverextrahorizontal="40"
+			productionPageNumbering="cover_is_0" orientation="landscape" defaultSellingPages="26"
+			hasAssistant="true" hasLogoOnSpine="true"
+			space="280cm2" binding="hardcover" pageNamingStyle="book" sortSequence="102"
+			paper="glossy" >
+		<barcodes>
+			<barcode left="855" bottom="1590" width="330" height="121" pageNr="0" reverseOrder="false"/>
+		</barcodes>
+		<usablesize width="1900" height="1480"/>
+		<productionnumbering>0,1,2,3,4</productionnumbering>
+		<pages>FullCover, Spine, FullCover, Empty, NormalPages, Empty</pages>
+		<spines>		
+			<spine pages="26" maxfontheight="8" width="70" spinetextwidth="70"/>
+			<spine pages="30" maxfontheight="8" width="70" spinetextwidth="70"/>
+			<spine pages="34" maxfontheight="8" width="70" spinetextwidth="70"/>
+			<spine pages="38" maxfontheight="8" width="70" spinetextwidth="70"/>
+			<spine pages="42" maxfontheight="12" width="83" spinetextwidth="83"/>
+			<spine pages="46" maxfontheight="12" width="83" spinetextwidth="83"/>
+			<spine pages="50" maxfontheight="12" width="83" spinetextwidth="83"/>
+			<spine pages="54" maxfontheight="12" width="83" spinetextwidth="83"/>
+			<spine pages="58" maxfontheight="16" width="96" spinetextwidth="96"/>
+			<spine pages="62" maxfontheight="16" width="96" spinetextwidth="96"/>
+			<spine pages="66" maxfontheight="16" width="96" spinetextwidth="96"/>
+			<spine pages="70" maxfontheight="16" width="96" spinetextwidth="96"/>
+			<spine pages="74" maxfontheight="20" width="109" spinetextwidth="109"/>
+			<spine pages="78" maxfontheight="20" width="109" spinetextwidth="109"/>
+			<spine pages="82" maxfontheight="20" width="109" spinetextwidth="109"/>
+			<spine pages="86" maxfontheight="20" width="109" spinetextwidth="109"/>
+			<spine pages="90" maxfontheight="24" width="122" spinetextwidth="122"/>
+			<spine pages="94" maxfontheight="24" width="122" spinetextwidth="122"/>
+			<spine pages="98" maxfontheight="24" width="122" spinetextwidth="122"/>
+			<spine pages="102" maxfontheight="24" width="122" spinetextwidth="122"/>
+			<spine pages="106" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="110" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="114" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="118" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="122" maxfontheight="32" width="148" spinetextwidth="148"/>
+			<spine pages="126" maxfontheight="32" width="148" spinetextwidth="148"/>
+			<spine pages="130" maxfontheight="32" width="148" spinetextwidth="148"/>
+			<spine pages="134" maxfontheight="32" width="148" spinetextwidth="148"/>
+			<spine pages="138" maxfontheight="36" width="161" spinetextwidth="161"/>
+			<spine pages="142" maxfontheight="36" width="161" spinetextwidth="161"/>
+			<spine pages="146" maxfontheight="36" width="161" spinetextwidth="161"/>
+			<spine pages="150" maxfontheight="36" width="161" spinetextwidth="161"/>
+			<spine pages="154" maxfontheight="40" width="174" spinetextwidth="174"/>		
+			
+		</spines>
+		<defaults>
+			<default pageType="FullCover" alignment="left" background="Weiß" layout="emptypage"/>
+			<default pageType="Spine" background="Weiß" layout="emptypage-xl"/>
+			<default pageType="FullCover" alignment="right" background="Weiß" layout="cover_schema_landscape_072"/>
+			<default pageType="Normal" alignment="left" background="Weiß" layout="XXL-2 Bilder quer 1"/>
+			<default pageType="Normal" alignment="right" background="Weiß" layout="XXL-2 Bilder quer 1"/>
+			<default pageType="Empty" background="empty-ffffff" layout="emptypage"/>
+		</defaults>
+		<surroundings>
+			<surrounding type="book" hasbindingshade="true" pageType="FullCover, Spine, Empty, NormalPage"/>
+		</surroundings>
+		<pageNumberConfig>
+			<margin verticalMargin = "35" horizontalMargin = "80" />
+			<font fontSize = "10"/>
+		</pageNumberConfig>
+	</album>
+
+	<!-- XXL "Panorama" mit gestaltbarem HardCover auf mattem Fotopapier = ALB80 -->
+	<!-- rechecked by DF according to Image and Text Positioning V1.18 -->
+	<album name="ALB80"
+			safetymargin="50"
+			bleedmargin="30" bleedmargincoverhorizontal="150" bleedmargincoververtical="100"
+			coverextravertical="60" coverextrahorizontal="70"
+			productionPageNumbering="cover_is_0" orientation="landscape" defaultSellingPages="26"
+			hasAssistant="true" hasLogoOnSpine="true"
+			space="1200cm2" binding="hardcover" pageNamingStyle="book" sortSequence="102"
+			paper="fotopaper"
+			fullBackgroundOnEachPage="true" coverBackgroundCategories="Einfarbig" >
+		<barcodes>
+			<barcode left="1930" bottom="3020" width="330" height="121" pageNr="0" reverseOrder="false"/>
+		</barcodes>
+		<usablesize width="3820" height="2900"/>
+		<productionnumbering>0,1,2,3,4</productionnumbering>
+		<pages>FullCover, Spine, FullCover, Empty, NormalPages, Empty</pages>
+		<spines>	
+			<spine pages="26" maxfontheight="18" width="110" spinetextwidth="110"/>
+			<spine pages="30" maxfontheight="18" width="110" spinetextwidth="110"/>
+			<spine pages="34" maxfontheight="22" width="126" spinetextwidth="126"/>
+			<spine pages="38" maxfontheight="22" width="126" spinetextwidth="126"/>
+			<spine pages="42" maxfontheight="26" width="142" spinetextwidth="142"/>
+			<spine pages="46" maxfontheight="26" width="142" spinetextwidth="142"/>
+			<spine pages="50" maxfontheight="30" width="158" spinetextwidth="158"/>
+			<spine pages="54" maxfontheight="30" width="158" spinetextwidth="158"/>
+			<spine pages="58" maxfontheight="34" width="174" spinetextwidth="174"/>
+			<spine pages="62" maxfontheight="34" width="174" spinetextwidth="174"/>
+			<spine pages="66" maxfontheight="38" width="190" spinetextwidth="190"/>
+			<spine pages="70" maxfontheight="38" width="190" spinetextwidth="190"/>
+			<spine pages="74" maxfontheight="42" width="206" spinetextwidth="206"/>
+			<spine pages="78" maxfontheight="42" width="206" spinetextwidth="206"/>
+			<spine pages="82" maxfontheight="46" width="222" spinetextwidth="222"/>
+			<spine pages="86" maxfontheight="46" width="222" spinetextwidth="222"/>
+			<spine pages="90" maxfontheight="54" width="238" spinetextwidth="238"/>
+			<spine pages="94" maxfontheight="54" width="238" spinetextwidth="238"/>
+			<spine pages="98" maxfontheight="58" width="254" spinetextwidth="254"/>
+			<spine pages="102" maxfontheight="58" width="254" spinetextwidth="254"/>
+			<spine pages="106" maxfontheight="62" width="270" spinetextwidth="270"/>
+		</spines>
+		<defaults>
+			<default pageType="FullCover" alignment="left" background="Weiß" layout="emptypage"/>
+			<default pageType="Spine" background="Weiß" layout="emptypage"/>
+			<default pageType="FullCover" alignment="right" background="Weiß" layout="4 Bilder vertikal rechts landscape"/>
+			<default pageType="Normal" alignment="left" background="Weiß" layout="XXL-2 Bilder quer 1"/>
+			<default pageType="Normal" alignment="right" background="Weiß" layout="XXL-2 Bilder quer 1"/>
+			<default pageType="Empty" background="empty-ffffff" layout="emptypage"/>
+		</defaults>
+		<surroundings>
+			<surrounding type="book" hasbindingshade="true" pageType="FullCover, Spine, Empty, NormalPage"/>
+		</surroundings>
+		<pageNumberConfig>
+			<margin verticalMargin = "50" horizontalMargin = "156" />
+			<font fontSize = "18"/>
+		</pageNumberConfig>
+	</album>
+
+	<!-- XXL "Panorama" mit gestaltbarem HardCover auf glänzendem Fotopapier = ALB81 -->
+	<!-- rechecked by DF according to Image and Text Positioning V1.18 -->
+	<album name="ALB81"
+			safetymargin="50"
+			bleedmargin="30" bleedmargincoverhorizontal="150" bleedmargincoververtical="100"
+			coverextravertical="60" coverextrahorizontal="70"
+			productionPageNumbering="cover_is_0" orientation="landscape" defaultSellingPages="26"
+			hasAssistant="true" hasLogoOnSpine="true"
+			space="1200cm2" binding="hardcover" pageNamingStyle="book" sortSequence="102"
+			paper="fotopaper-glossy"
+			fullBackgroundOnEachPage="true" coverBackgroundCategories="Einfarbig" >
+		<barcodes>
+			<barcode left="1930" bottom="3020" width="330" height="121" pageNr="0" reverseOrder="false"/>
+		</barcodes>
+		<usablesize width="3820" height="2900"/>
+		<productionnumbering>0,1,2,3,4</productionnumbering>
+		<pages>FullCover, Spine, FullCover, Empty, NormalPages, Empty</pages>
+		<spines>	
+			<spine pages="26" maxfontheight="18" width="110" spinetextwidth="110"/>
+			<spine pages="30" maxfontheight="18" width="110" spinetextwidth="110"/>
+			<spine pages="34" maxfontheight="22" width="126" spinetextwidth="126"/>
+			<spine pages="38" maxfontheight="22" width="126" spinetextwidth="126"/>
+			<spine pages="42" maxfontheight="26" width="142" spinetextwidth="142"/>
+			<spine pages="46" maxfontheight="26" width="142" spinetextwidth="142"/>
+			<spine pages="50" maxfontheight="30" width="158" spinetextwidth="158"/>
+			<spine pages="54" maxfontheight="30" width="158" spinetextwidth="158"/>
+			<spine pages="58" maxfontheight="34" width="174" spinetextwidth="174"/>
+			<spine pages="62" maxfontheight="34" width="174" spinetextwidth="174"/>
+			<spine pages="66" maxfontheight="38" width="190" spinetextwidth="190"/>
+			<spine pages="70" maxfontheight="38" width="190" spinetextwidth="190"/>
+			<spine pages="74" maxfontheight="42" width="206" spinetextwidth="206"/>
+			<spine pages="78" maxfontheight="42" width="206" spinetextwidth="206"/>
+			<spine pages="82" maxfontheight="46" width="222" spinetextwidth="222"/>
+			<spine pages="86" maxfontheight="46" width="222" spinetextwidth="222"/>
+			<spine pages="90" maxfontheight="54" width="238" spinetextwidth="238"/>
+			<spine pages="94" maxfontheight="54" width="238" spinetextwidth="238"/>
+			<spine pages="98" maxfontheight="58" width="254" spinetextwidth="254"/>
+			<spine pages="102" maxfontheight="58" width="254" spinetextwidth="254"/>
+			<spine pages="106" maxfontheight="62" width="270" spinetextwidth="270"/>			
+		</spines>
+		<defaults>
+			<default pageType="FullCover" alignment="left" background="Weiß" layout="emptypage"/>
+			<default pageType="Spine" background="Weiß" layout="emptypage"/>
+			<default pageType="FullCover" alignment="right" background="Weiß" layout="4 Bilder vertikal rechts landscape"/>
+			<default pageType="Normal" alignment="left" background="Weiß" layout="XXL-2 Bilder quer 1"/>
+			<default pageType="Normal" alignment="right" background="Weiß" layout="XXL-2 Bilder quer 1"/>
+			<default pageType="Empty" background="empty-ffffff" layout="emptypage"/>
+		</defaults>
+		<surroundings>
+			<surrounding type="book" hasbindingshade="true" pageType="FullCover, Spine, Empty, NormalPage"/>
+		</surroundings>
+		<pageNumberConfig>
+			<margin verticalMargin = "50" horizontalMargin = "156" />
+			<font fontSize = "18"/>
+		</pageNumberConfig>
+	</album>
+
+<!-- XXL mit gestaltbarem HardCover auf mattiertem Digitaldruck = ALB92 -->
+ <!-- rechecked by DF according to Image and Text Positioning V1.46 -->
+	<album name="ALB92"
+			safetymargin="50"
+			bleedmargin="30" bleedmargincover="100"
+			coverextravertical="60" coverextrahorizontal="60"
+			productionPageNumbering="cover_is_0" orientation="portrait" defaultSellingPages="26"
+			hasAssistant="true" hasLogoOnSpine="true"
+			space="1200cm2" binding="hardcover" pageNamingStyle="book" sortSequence="102"
+			paper="matte_paper">
+		<barcodes>
+			<barcode left="1310" bottom="3680" width="330" height="121" pageNr="0" reverseOrder="false"/>
+		</barcodes>
+		<usablesize width="2700" height="3560"/>
+		<productionnumbering>0,1,2,3,4</productionnumbering>
+		<pages>FullCover, Spine, FullCover, Empty, NormalPages, Empty</pages>
+		<spines>		
+			<spine pages="26" maxfontheight="10" width="75" spinetextwidth="75"/>
+			<spine pages="30" maxfontheight="10" width="75" spinetextwidth="75"/>
+			<spine pages="34" maxfontheight="10" width="75" spinetextwidth="75"/>
+			<spine pages="38" maxfontheight="10" width="75" spinetextwidth="75"/>
+			<spine pages="42" maxfontheight="10" width="90" spinetextwidth="90"/>
+			<spine pages="46" maxfontheight="10" width="90" spinetextwidth="90"/>
+			<spine pages="50" maxfontheight="20" width="90" spinetextwidth="90"/>
+			<spine pages="54" maxfontheight="20" width="90" spinetextwidth="90"/>
+			<spine pages="58" maxfontheight="20" width="105" spinetextwidth="105"/>
+			<spine pages="62" maxfontheight="20" width="105" spinetextwidth="105"/>
+			<spine pages="66" maxfontheight="20" width="105" spinetextwidth="105"/>
+			<spine pages="70" maxfontheight="20" width="105" spinetextwidth="105"/>
+			<spine pages="74" maxfontheight="20" width="120" spinetextwidth="120"/>
+			<spine pages="78" maxfontheight="20" width="120" spinetextwidth="120"/>
+			<spine pages="82" maxfontheight="20" width="120" spinetextwidth="120"/>
+			<spine pages="86" maxfontheight="28" width="120" spinetextwidth="120"/>
+			<spine pages="90" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="94" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="98" maxfontheight="28" width="135" spinetextwidth="135"/>	
+			<spine pages="102" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="106" maxfontheight="28" width="150" spinetextwidth="150"/>
+			<spine pages="110" maxfontheight="28" width="150" spinetextwidth="150"/>
+			<spine pages="114" maxfontheight="28" width="150" spinetextwidth="150"/>
+			<spine pages="118" maxfontheight="28" width="150" spinetextwidth="150"/>
+			<spine pages="122" maxfontheight="32" width="165" spinetextwidth="165"/>
+			<spine pages="126" maxfontheight="32" width="165" spinetextwidth="165"/>
+			<spine pages="130" maxfontheight="32" width="165" spinetextwidth="165"/>
+			<spine pages="134" maxfontheight="32" width="165" spinetextwidth="165"/>
+			<spine pages="138" maxfontheight="32" width="180" spinetextwidth="180"/>
+			<spine pages="142" maxfontheight="32" width="180" spinetextwidth="180"/>
+			<spine pages="146" maxfontheight="32" width="180" spinetextwidth="180"/>
+			<spine pages="150" maxfontheight="32" width="180" spinetextwidth="180"/>
+			<spine pages="154" maxfontheight="36" width="195" spinetextwidth="195"/>
+			<spine pages="158" maxfontheight="36" width="195" spinetextwidth="195"/>
+			<spine pages="162" maxfontheight="36" width="195" spinetextwidth="195"/>
+			<spine pages="166" maxfontheight="36" width="195" spinetextwidth="195"/>
+			<spine pages="170" maxfontheight="36" width="210" spinetextwidth="210"/>
+			<spine pages="174" maxfontheight="36" width="210" spinetextwidth="210"/>			
+			<spine pages="178" maxfontheight="36" width="210" spinetextwidth="210"/>
+			<spine pages="182" maxfontheight="36" width="210" spinetextwidth="210"/>
+			<spine pages="186" maxfontheight="40" width="225" spinetextwidth="225"/>
+			<spine pages="190" maxfontheight="40" width="225" spinetextwidth="225"/>
+			<spine pages="194" maxfontheight="40" width="225" spinetextwidth="225"/>			
+			<spine pages="198" maxfontheight="40" width="225" spinetextwidth="225"/>
+			<spine pages="202" maxfontheight="40" width="240" spinetextwidth="240"/>
+
+
+			
+		</spines>
+		<defaults>
+			<default pageType="FullCover" alignment="left" background="Weiß" layout="emptypage"/>
+			<default pageType="Spine" background="Weiß" layout="emptypage"/>
+			<default pageType="FullCover" alignment="right" background="Weiß" layout="4 Bilder vertikal rechts portrait"/>
+			<default pageType="Normal" alignment="left" background="Weiß" layout="schema_portrait_002"/>
+			<default pageType="Normal" alignment="right" background="Weiß" layout="schema_portrait_002"/>
+			<default pageType="Empty" background="empty-ffffff" layout="emptypage"/>
+			<default theme="albfreetheme" pageType="Normal" alignment="left" background="Weiß" layout="albfreetheme_a4_links_4_portrait"/>
+			<default theme="albfreetheme" pageType="Normal" alignment="right" background="Weiß" layout="albfreetheme_a4_links_4_portrait"/>
+		</defaults>
+		<surroundings>
+			<surrounding type="book" hasbindingshade="true" pageType="FullCover, Spine, Empty, NormalPage"/>
+		</surroundings>
+		<pageNumberConfig>
+			<margin verticalMargin = "50" horizontalMargin = "150" />
+			<font fontSize = "18"/>
+		</pageNumberConfig>
+	</album>
+
+ <!-- XXL "Panorama" mit gestaltbarem HardCover auf mattiertem Digitaldruck = ALB93 -->
+ <!-- rechecked by DF according to Image and Text Positioning V1.46 -->
+	<album name="ALB93"
+			safetymargin="50"
+			bleedmargin="30" bleedmargincoverhorizontal="150" bleedmargincoververtical="100"
+			coverextravertical="60" coverextrahorizontal="70"
+			productionPageNumbering="cover_is_0" orientation="landscape" defaultSellingPages="26"
+			hasAssistant="true"  hasLogoOnSpine="true"
+			space="1200cm2" binding="hardcover" pageNamingStyle="book" sortSequence="102"
+			paper="matte_paper"
+			fullBackgroundOnEachPage="true" coverBackgroundCategories="Einfarbig" >
+		<barcodes>
+			<barcode left="1930" bottom="3020" width="330" height="121" pageNr="0" reverseOrder="false"/>
+		</barcodes>
+		<usablesize width="3820" height="2900"/>
+		<productionnumbering>0,1,2,3,4</productionnumbering>
+		<pages>FullCover, Spine, FullCover, Empty, NormalPages, Empty</pages>
+		<spines>		
+			<spine pages="26" maxfontheight="8" width="86" spinetextwidth="86"/>
+			<spine pages="30" maxfontheight="8" width="86" spinetextwidth="86"/>
+			<spine pages="34" maxfontheight="8" width="86" spinetextwidth="86"/>
+			<spine pages="38" maxfontheight="12" width="86" spinetextwidth="86"/>
+			<spine pages="42" maxfontheight="12" width="100" spinetextwidth="100"/>
+			<spine pages="46" maxfontheight="12" width="100" spinetextwidth="100"/>
+			<spine pages="50" maxfontheight="12" width="100" spinetextwidth="100"/>
+			<spine pages="54" maxfontheight="12" width="100" spinetextwidth="100"/>
+			<spine pages="58" maxfontheight="16" width="113" spinetextwidth="113"/>
+			<spine pages="62" maxfontheight="16" width="113" spinetextwidth="113"/>
+			<spine pages="66" maxfontheight="16" width="113" spinetextwidth="113"/>
+			<spine pages="70" maxfontheight="16" width="113" spinetextwidth="113"/>
+			<spine pages="74" maxfontheight="20" width="127" spinetextwidth="127"/>
+			<spine pages="78" maxfontheight="20" width="127" spinetextwidth="127"/>
+			<spine pages="82" maxfontheight="20" width="127" spinetextwidth="127"/>
+			<spine pages="86" maxfontheight="20" width="127" spinetextwidth="127"/>
+			<spine pages="90" maxfontheight="24" width="140" spinetextwidth="140"/>
+			<spine pages="94" maxfontheight="24" width="140" spinetextwidth="140"/>
+			<spine pages="98" maxfontheight="24" width="140" spinetextwidth="140"/>
+			<spine pages="102" maxfontheight="24" width="135" spinetextwidth="135"/>
+			<spine pages="106" maxfontheight="28" width="150" spinetextwidth="150"/>
+			<spine pages="110" maxfontheight="28" width="150" spinetextwidth="150"/>
+			<spine pages="114" maxfontheight="28" width="150" spinetextwidth="150"/>
+			<spine pages="118" maxfontheight="28" width="150" spinetextwidth="150"/>
+			<spine pages="122" maxfontheight="32" width="165" spinetextwidth="165"/>
+			<spine pages="126" maxfontheight="32" width="165" spinetextwidth="165"/>
+			<spine pages="130" maxfontheight="32" width="165" spinetextwidth="165"/>
+			<spine pages="134" maxfontheight="32" width="165" spinetextwidth="165"/>
+			<spine pages="138" maxfontheight="36" width="180" spinetextwidth="180"/>
+			<spine pages="142" maxfontheight="36" width="180" spinetextwidth="180"/>
+			<spine pages="146" maxfontheight="36" width="180" spinetextwidth="180"/>
+			<spine pages="150" maxfontheight="36" width="180" spinetextwidth="180"/>
+			<spine pages="154" maxfontheight="40" width="195" spinetextwidth="195"/>
+			<spine pages="158" maxfontheight="40" width="195" spinetextwidth="195"/>
+			<spine pages="162" maxfontheight="40" width="195" spinetextwidth="195"/>
+			<spine pages="166" maxfontheight="40" width="195" spinetextwidth="195"/>
+			<spine pages="170" maxfontheight="44" width="210" spinetextwidth="210"/>
+			<spine pages="174" maxfontheight="44" width="210" spinetextwidth="210"/>			
+			<spine pages="178" maxfontheight="44" width="210" spinetextwidth="210"/>
+			<spine pages="182" maxfontheight="44" width="210" spinetextwidth="210"/>
+			<spine pages="186" maxfontheight="48" width="225" spinetextwidth="225"/>
+			<spine pages="190" maxfontheight="48" width="225" spinetextwidth="225"/>
+			<spine pages="194" maxfontheight="48" width="225" spinetextwidth="225"/>			
+			<spine pages="198" maxfontheight="48" width="225" spinetextwidth="225"/>
+			<spine pages="202" maxfontheight="52" width="240" spinetextwidth="240"/>			
+		</spines>
+		<defaults>
+			<default pageType="FullCover" alignment="left" background="Weiß" layout="emptypage"/>
+			<default pageType="Spine" background="Weiß" layout="emptypage"/>
+			<default pageType="FullCover" alignment="right" background="Weiß" layout="4 Bilder vertikal rechts landscape"/>
+			<default pageType="Normal" alignment="left" background="Weiß" layout="XXL-2 Bilder quer 1"/>
+			<default pageType="Normal" alignment="right" background="Weiß" layout="XXL-2 Bilder quer 1"/>
+			<default pageType="Empty" background="empty-ffffff" layout="emptypage"/>
+		</defaults>
+		<surroundings>
+			<surrounding type="book" hasbindingshade="true" pageType="FullCover, Spine, Empty, NormalPage"/>
+		</surroundings>
+		<pageNumberConfig>
+			<margin verticalMargin = "50" horizontalMargin = "156" />
+			<font fontSize = "18"/>
+		</pageNumberConfig>
+	</album>
+
+	<!-- Quad Fotobuch Hardcover mit gestaltbarem Cover auf Hochglanzpapier = ALB66-->
+	<!-- rechecked by DF according to Image and Text Positioning V1.18 -->
+	<album name="ALB66"
+			safetymargin="50"
+			bleedmargin="30" bleedmargincover="100"
+			coverextravertical="50" coverextrahorizontal="50"
+			productionPageNumbering="cover_is_0" orientation="quadratic" defaultSellingPages="26"
+			hasAssistant="true" hasLogoOnSpine="true"
+			space="400cm2" binding="hardcover" pageNamingStyle="book" sortSequence="101"
+			paper="glossy" >
+		<barcodes>
+			<barcode left="980" bottom="2160" width="330" height="121" pageNr="0" reverseOrder="false"/>
+		</barcodes>
+		<usablesize width="2050" height="2050"/>
+		<productionnumbering>0,1,2,3,4</productionnumbering>
+		<pages>FullCover, Spine, FullCover, Empty, NormalPages, Empty</pages>
+		<spines>
+			<spine pages="26" maxfontheight="10" width="70" spinetextwidth="70"/>
+			<spine pages="30" maxfontheight="10" width="70" spinetextwidth="70"/>
+			<spine pages="34" maxfontheight="10" width="70" spinetextwidth="70"/>
+			<spine pages="38" maxfontheight="10" width="70" spinetextwidth="70"/>
+			<spine pages="42" maxfontheight="10" width="83" spinetextwidth="83"/>
+			<spine pages="46" maxfontheight="10" width="83" spinetextwidth="83"/>
+			<spine pages="50" maxfontheight="20" width="83" spinetextwidth="83"/>
+			<spine pages="54" maxfontheight="20" width="83" spinetextwidth="83"/>
+			<spine pages="58" maxfontheight="20" width="96" spinetextwidth="96"/>
+			<spine pages="62" maxfontheight="20" width="96" spinetextwidth="96"/>
+			<spine pages="66" maxfontheight="20" width="96" spinetextwidth="96"/>
+			<spine pages="70" maxfontheight="20" width="96" spinetextwidth="96"/>
+			<spine pages="74" maxfontheight="20" width="109" spinetextwidth="109"/>
+			<spine pages="78" maxfontheight="20" width="109" spinetextwidth="109"/>
+			<spine pages="82" maxfontheight="20" width="109" spinetextwidth="109"/>
+			<spine pages="86" maxfontheight="20" width="109" spinetextwidth="109"/>
+			<spine pages="90" maxfontheight="28" width="122" spinetextwidth="122"/>
+			<spine pages="94" maxfontheight="28" width="122" spinetextwidth="122"/>
+			<spine pages="98" maxfontheight="28" width="122" spinetextwidth="122"/>
+			<spine pages="102" maxfontheight="28" width="122" spinetextwidth="122"/>
+			<spine pages="106" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="110" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="114" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="118" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="122" maxfontheight="32" width="148" spinetextwidth="148"/>
+			<spine pages="126" maxfontheight="32" width="148" spinetextwidth="148"/>
+			<spine pages="130" maxfontheight="32" width="148" spinetextwidth="148"/>
+			<spine pages="134" maxfontheight="32" width="148" spinetextwidth="148"/>
+			<spine pages="138" maxfontheight="32" width="161" spinetextwidth="161"/>
+			<spine pages="142" maxfontheight="32" width="161" spinetextwidth="161"/>
+			<spine pages="146" maxfontheight="32" width="161" spinetextwidth="161"/>
+			<spine pages="150" maxfontheight="32" width="161" spinetextwidth="161"/>
+			<spine pages="154" maxfontheight="36" width="174" spinetextwidth="174"/>							
+		</spines>
+		<defaults>
+			<default pageType="FullCover" alignment="left" background="Weiß" layout="emptypage"/>
+			<default pageType="Spine" background="Weiß" layout="emptypage"/>
+			<default pageType="FullCover" alignment="right" background="Weiß" layout="4 Bilder vertikal rechts quadratic"/>
+			<default pageType="Normal" alignment="left" background="Weiß" layout="schema_quad_007"/>
+			<default pageType="Normal" alignment="right" background="Weiß" layout="schema_quad_007_X-AXIS"/>
+			<default pageType="Empty" background="empty-ffffff" layout="emptypage"/>
+			<default theme="albfreetheme" pageType="Normal" alignment="left" background="Weiß" layout="schema_quad_007"/>
+			<default theme="albfreetheme" pageType="Normal" alignment="right" background="Weiß" layout="schema_quad_007_X-AXIS"/>
+		</defaults>
+		<surroundings>
+			<surrounding type="book" hasbindingshade="true" pageType="FullCover, Spine, Empty, NormalPage"/>
+		</surroundings>
+		<pageNumberConfig>
+			<margin verticalMargin = "40" horizontalMargin = "93" />
+			<font fontSize = "12"/>
+		</pageNumberConfig>
+	</album>
+
+	<!-- XXL mit gestaltbarem HardCover auf Hochglanzpapier = ALB69 -->
+	<!-- rechecked by DF according to Image and Text Positioning V1.18 -->
+	<album name="ALB69"
+			safetymargin="50"
+			bleedmargin="30" bleedmargincover="100"
+			coverextravertical="60" coverextrahorizontal="60"
+			productionPageNumbering="cover_is_0" orientation="portrait" defaultSellingPages="26"
+			hasAssistant="true" hasLogoOnSpine="true"
+			space="1200cm2" binding="hardcover" pageNamingStyle="book" sortSequence="102"
+			paper="glossy" >
+		<barcodes>
+			<barcode left="1310" bottom="3680" width="330" height="121" pageNr="0" reverseOrder="false"/>
+		</barcodes>
+		<usablesize width="2700" height="3560"/>
+		<productionnumbering>0,1,2,3,4</productionnumbering>
+		<pages>FullCover, Spine, FullCover, Empty, NormalPages, Empty</pages>
+		<spines>
+			<spine pages="26" maxfontheight="10" width="70" spinetextwidth="70"/>
+			<spine pages="30" maxfontheight="10" width="70" spinetextwidth="70"/>
+			<spine pages="34" maxfontheight="10" width="70" spinetextwidth="70"/>
+			<spine pages="38" maxfontheight="10" width="70" spinetextwidth="70"/>
+			<spine pages="42" maxfontheight="10" width="83" spinetextwidth="83"/>
+			<spine pages="46" maxfontheight="10" width="83" spinetextwidth="83"/>
+			<spine pages="50" maxfontheight="20" width="83" spinetextwidth="83"/>
+			<spine pages="54" maxfontheight="20" width="83" spinetextwidth="83"/>
+			<spine pages="58" maxfontheight="20" width="96" spinetextwidth="96"/>
+			<spine pages="62" maxfontheight="20" width="96" spinetextwidth="96"/>
+			<spine pages="66" maxfontheight="20" width="96" spinetextwidth="96"/>
+			<spine pages="70" maxfontheight="20" width="96" spinetextwidth="96"/>
+			<spine pages="74" maxfontheight="20" width="109" spinetextwidth="109"/>
+			<spine pages="78" maxfontheight="20" width="109" spinetextwidth="109"/>
+			<spine pages="82" maxfontheight="20" width="109" spinetextwidth="109"/>
+			<spine pages="86" maxfontheight="28" width="109" spinetextwidth="109"/>
+			<spine pages="90" maxfontheight="28" width="122" spinetextwidth="122"/>
+			<spine pages="94" maxfontheight="28" width="122" spinetextwidth="122"/>
+			<spine pages="98" maxfontheight="28" width="122" spinetextwidth="122"/>			
+			<spine pages="102" maxfontheight="28" width="122" spinetextwidth="122"/>
+			<spine pages="106" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="110" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="114" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="118" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="122" maxfontheight="32" width="148" spinetextwidth="148"/>
+			<spine pages="126" maxfontheight="32" width="148" spinetextwidth="148"/>
+			<spine pages="130" maxfontheight="32" width="148" spinetextwidth="148"/>
+			<spine pages="134" maxfontheight="32" width="148" spinetextwidth="148"/>
+			<spine pages="138" maxfontheight="32" width="161" spinetextwidth="161"/>
+			<spine pages="142" maxfontheight="32" width="161" spinetextwidth="161"/>
+			<spine pages="146" maxfontheight="32" width="161" spinetextwidth="161"/>
+			<spine pages="150" maxfontheight="32" width="161" spinetextwidth="161"/>
+			<spine pages="154" maxfontheight="36" width="174" spinetextwidth="174"/>
+			
+		</spines>
+		<defaults>
+			<default pageType="FullCover" alignment="left" background="Weiß" layout="emptypage"/>
+			<default pageType="Spine" background="Weiß" layout="emptypage"/>
+			<default pageType="FullCover" alignment="right" background="Weiß" layout="4 Bilder vertikal rechts portrait"/>
+			<default pageType="Normal" alignment="left" background="Weiß" layout="schema_portrait_002"/>
+			<default pageType="Normal" alignment="right" background="Weiß" layout="schema_portrait_002"/>
+			<default pageType="Empty" background="empty-ffffff" layout="emptypage"/>
+			<default theme="albfreetheme" pageType="Normal" alignment="left" background="Weiß" layout="albfreetheme_a4_links_4_portrait"/>
+			<default theme="albfreetheme" pageType="Normal" alignment="right" background="Weiß" layout="albfreetheme_a4_links_4_portrait"/>
+		</defaults>
+		<surroundings>
+			<surrounding type="book" hasbindingshade="true" pageType="FullCover, Spine, Empty, NormalPage"/>
+		</surroundings>
+		<pageNumberConfig>
+			<margin verticalMargin = "50" horizontalMargin = "150" />
+			<font fontSize = "18"/>
+		</pageNumberConfig>
+	</album>
+
+	<!-- Quad Fotobuch Softcover mit gestaltbarem Cover auf Hochglanzpapier = ALB86 -->
+	<!-- rechecked by DF according to Image and Text Positioning V1.18 -->
+	<album name="ALB86"
+			safetymargin="50"
+			bleedmargin="30" bleedmargincover="100"
+			coverextravertical="0" coverextrahorizontal="0"
+			productionPageNumbering="cover_is_0" defaultSellingPages="26" orientation="quadratic"
+			hasAssistant="true"
+			space="400cm2" binding="softcover" pageNamingStyle="book" sortSequence="201"
+			paper="glossy" >
+		<barcodes>
+			<barcode left="960" bottom="2110" width="330" height="121" pageNr="0" reverseOrder="false"/>
+		</barcodes>
+		<usablesize width="2050" height="2050"/>
+		<productionnumbering>0,1,2,3,4</productionnumbering>
+		<pages>FullCover, Spine, FullCover, Empty, NormalPages, Empty</pages>
+		<spines>
+			<spine pages="26" maxfontheight="6" width="32" spinetextwidth="32"/>
+			<spine pages="30" maxfontheight="6" width="32" spinetextwidth="32"/>
+			<spine pages="34" maxfontheight="6" width="32" spinetextwidth="32"/>
+			<spine pages="38" maxfontheight="6" width="32" spinetextwidth="32"/>
+			<spine pages="42" maxfontheight="6" width="46" spinetextwidth="46"/>
+			<spine pages="46" maxfontheight="6" width="46" spinetextwidth="46"/>
+			<spine pages="50" maxfontheight="6" width="46" spinetextwidth="46"/>
+			<spine pages="54" maxfontheight="6" width="46" spinetextwidth="46"/>
+			<spine pages="58" maxfontheight="8" width="59" spinetextwidth="59"/>
+			<spine pages="62" maxfontheight="8" width="59" spinetextwidth="59"/>
+			<spine pages="66" maxfontheight="8" width="59" spinetextwidth="59"/>
+			<spine pages="70" maxfontheight="8" width="59" spinetextwidth="59"/>
+			<spine pages="74" maxfontheight="12" width="73" spinetextwidth="73"/>
+			<spine pages="78" maxfontheight="12" width="73" spinetextwidth="73"/>
+			<spine pages="82" maxfontheight="12" width="73" spinetextwidth="73"/>
+			<spine pages="86" maxfontheight="12" width="73" spinetextwidth="73"/>
+			<spine pages="90" maxfontheight="14" width="87" spinetextwidth="87"/>
+			<spine pages="94" maxfontheight="14" width="87" spinetextwidth="87"/>
+			<spine pages="98" maxfontheight="14" width="87" spinetextwidth="87"/>			
+		</spines>
+		<defaults>
+			<default pageType="FullCover" alignment="left" background="Weiß" layout="emptypage"/>
+			<default pageType="Spine" background="Weiß" layout="emptypage"/>
+			<default pageType="FullCover" alignment="right" background="Weiß" layout="4 Bilder vertikal rechts quadratic"/>
+			<default pageType="Normal" alignment="left" background="Weiß" layout="schema_quad_007"/>
+			<default pageType="Normal" alignment="right" background="Weiß" layout="schema_quad_007_X-AXIS"/>
+			<default pageType="Empty" background="empty-ffffff" layout="emptypage"/>
+			<default theme="albfreetheme" pageType="Normal" alignment="left" background="Weiß" layout="schema_quad_007"/>
+			<default theme="albfreetheme" pageType="Normal" alignment="right" background="Weiß" layout="schema_quad_007_X-AXIS"/>
+		</defaults>
+		<surroundings>
+			<surrounding type="book" hasbindingshade="true" pageType="FullCover, Spine, Empty, NormalPage"/>
+		</surroundings>
+		<pageNumberConfig>
+			<margin verticalMargin = "40" horizontalMargin = "93" />
+			<font fontSize = "12"/>
+		</pageNumberConfig>
+	</album>
+
+	<!-- A4 Fotobuch Softcover mit gestaltbarem Cover auf Hochglanzpapier = ALB87 -->
+	<!-- rechecked by DF according to Image and Text Positioning V1.18 -->
+	<album name="ALB87"
+			safetymargin="50"
+			bleedmargin="30" bleedmargincover="100"
+			coverextravertical="0" coverextrahorizontal="0"
+			productionPageNumbering="cover_is_0" defaultSellingPages="26"
+			hasAssistant="true"
+			space="600cm2" binding="softcover" pageNamingStyle="book" sortSequence="200"
+			paper="glossy" >
+		<barcodes>
+			<barcode left="960" bottom="2760" width="330" height="121" pageNr="0" reverseOrder="false"/>
+		</barcodes>
+		<usablesize width="2050" height="2700"/>
+		<productionnumbering>0,1,2,3,4</productionnumbering>
+		<pages>FullCover, Spine, FullCover, Empty, NormalPages, Empty</pages>
+		<spines>
+			<spine pages="26" maxfontheight="6" width="32" spinetextwidth="32"/>
+			<spine pages="30" maxfontheight="6" width="32" spinetextwidth="32"/>
+			<spine pages="34" maxfontheight="6" width="32" spinetextwidth="32"/>
+			<spine pages="38" maxfontheight="6" width="32" spinetextwidth="32"/>
+			<spine pages="42" maxfontheight="8" width="46" spinetextwidth="46"/>
+			<spine pages="46" maxfontheight="8" width="46" spinetextwidth="46"/>
+			<spine pages="50" maxfontheight="8" width="46" spinetextwidth="46"/>
+			<spine pages="54" maxfontheight="8" width="46" spinetextwidth="46"/>
+			<spine pages="58" maxfontheight="10" width="59" spinetextwidth="59"/>
+			<spine pages="62" maxfontheight="10" width="59" spinetextwidth="59"/>
+			<spine pages="66" maxfontheight="10" width="159" spinetextwidth="59"/>
+			<spine pages="70" maxfontheight="10" width="59" spinetextwidth="59"/>
+			<spine pages="74" maxfontheight="12" width="73" spinetextwidth="73"/>
+			<spine pages="78" maxfontheight="12" width="73" spinetextwidth="73"/>
+			<spine pages="82" maxfontheight="12" width="73" spinetextwidth="73"/>
+			<spine pages="86" maxfontheight="12" width="73" spinetextwidth="73"/>
+			<spine pages="90" maxfontheight="14" width="87" spinetextwidth="87"/>
+			<spine pages="94" maxfontheight="14" width="87" spinetextwidth="87"/>
+			<spine pages="98" maxfontheight="14" width="87" spinetextwidth="87"/>
+			<spine pages="102" maxfontheight="14" width="87" spinetextwidth="87"/>
+			<spine pages="106" maxfontheight="18" width="101" spinetextwidth="101"/>
+			<spine pages="110" maxfontheight="18" width="101" spinetextwidth="101"/>
+			<spine pages="114" maxfontheight="18" width="101" spinetextwidth="101"/>
+			<spine pages="118" maxfontheight="18" width="101" spinetextwidth="101"/>
+			<spine pages="122" maxfontheight="22" width="115" spinetextwidth="115"/>
+			<spine pages="126" maxfontheight="22" width="115" spinetextwidth="115"/>
+			<spine pages="130" maxfontheight="22" width="115" spinetextwidth="115"/>			
+		</spines>
+		<defaults>
+			<default pageType="FullCover" alignment="left" background="Weiß" layout="emptypage"/>
+			<default pageType="Spine" background="Weiß" layout="emptypage"/>
+			<default pageType="FullCover" alignment="right" background="Weiß" layout="4 Bilder vertikal rechts portrait"/>
+			<default pageType="Normal" alignment="left" background="Weiß" layout="schema_portrait_002"/>
+			<default pageType="Normal" alignment="right" background="Weiß" layout="schema_portrait_002"/>
+			<default pageType="Empty" background="empty-ffffff" layout="emptypage"/>
+			<default theme="albfreetheme" pageType="Normal" alignment="left" background="Weiß" layout="albfreetheme_a4_links_4_portrait"/>
+			<default theme="albfreetheme" pageType="Normal" alignment="right" background="Weiß" layout="albfreetheme_a4_links_4_portrait"/>
+		</defaults>
+		<surroundings>
+			<surrounding type="book" hasbindingshade="true" pageType="FullCover, Spine, Empty, NormalPage"/>
+		</surroundings>
+		<pageNumberConfig>
+			<margin verticalMargin = "50" horizontalMargin = "110" />
+			<font fontSize = "12"/>
+		</pageNumberConfig>
+	</album>
+
+	<!-- A4 Panorama mit gestaltbarem Softcover auf Hochglanzpapier = ALB88 -->
+	<!-- rechecked by DF according to Image and Text Positioning V1.18 -->
+	<album name="ALB88"
+			safetymargin="50"
+			bleedmargin="30" bleedmargincover="100"
+			coverextravertical="0" coverextrahorizontal="0"
+			productionPageNumbering="cover_is_0" orientation="landscape" defaultSellingPages="26"
+			hasAssistant="true" hasLogoOnSpine="true"
+			space="600cm2" binding="softcover" pageNamingStyle="book" sortSequence="102"
+			paper="glossy" >
+		<barcodes>
+			<barcode left="1285" bottom="2110" width="330" height="121" pageNr="0" reverseOrder="false"/>
+		</barcodes>
+		<usablesize width="2700" height="2050"/>
+		<productionnumbering>0,1,2,3,4</productionnumbering>
+		<pages>FullCover, Spine, FullCover, Empty, NormalPages, Empty</pages>
+		<spines>	
+			<spine pages="26" maxfontheight="6" width="32" spinetextwidth="32"/>
+			<spine pages="30" maxfontheight="6" width="32" spinetextwidth="32"/>
+			<spine pages="34" maxfontheight="6" width="32" spinetextwidth="32"/>
+			<spine pages="38" maxfontheight="6" width="32" spinetextwidth="32"/>
+			<spine pages="42" maxfontheight="8" width="46" spinetextwidth="46"/>
+			<spine pages="46" maxfontheight="8" width="46" spinetextwidth="46"/>
+			<spine pages="50" maxfontheight="8" width="46" spinetextwidth="46"/>
+			<spine pages="54" maxfontheight="8" width="46" spinetextwidth="46"/>
+			<spine pages="58" maxfontheight="10" width="59" spinetextwidth="59"/>
+			<spine pages="62" maxfontheight="10" width="59" spinetextwidth="59"/>
+			<spine pages="66" maxfontheight="10" width="159" spinetextwidth="59"/>
+			<spine pages="70" maxfontheight="10" width="59" spinetextwidth="59"/>
+			<spine pages="74" maxfontheight="12" width="73" spinetextwidth="73"/>
+			<spine pages="78" maxfontheight="12" width="73" spinetextwidth="73"/>
+			<spine pages="82" maxfontheight="12" width="73" spinetextwidth="73"/>
+			<spine pages="86" maxfontheight="12" width="73" spinetextwidth="73"/>
+			<spine pages="90" maxfontheight="14" width="87" spinetextwidth="87"/>
+			<spine pages="94" maxfontheight="14" width="87" spinetextwidth="87"/>
+			<spine pages="98" maxfontheight="14" width="87" spinetextwidth="87"/>
+			<spine pages="102" maxfontheight="14" width="87" spinetextwidth="87"/>
+			<spine pages="106" maxfontheight="18" width="101" spinetextwidth="101"/>
+			<spine pages="110" maxfontheight="18" width="101" spinetextwidth="101"/>
+			<spine pages="114" maxfontheight="18" width="101" spinetextwidth="101"/>
+			<spine pages="118" maxfontheight="18" width="101" spinetextwidth="101"/>
+			<spine pages="122" maxfontheight="22" width="115" spinetextwidth="115"/>
+			<spine pages="126" maxfontheight="22" width="115" spinetextwidth="115"/>
+			<spine pages="130" maxfontheight="22" width="115" spinetextwidth="115"/>			
+		</spines>
+		<defaults>
+			<default pageType="FullCover" alignment="left" background="Weiß" layout="emptypage"/>
+			<default pageType="Spine" background="Weiß" layout="emptypage-xl"/>
+			<default pageType="FullCover" alignment="right" background="Weiß" layout="4 Bilder vertikal rechts landscape"/>
+			<default pageType="Normal" alignment="left" background="Weiß" layout="XXL-2 Bilder quer 1"/>
+			<default pageType="Normal" alignment="right" background="Weiß" layout="XXL-2 Bilder quer 1"/>
+			<default pageType="Empty" background="empty-ffffff" layout="emptypage"/>
+		</defaults>
+		<surroundings>
+			<surrounding type="book" hasbindingshade="true" pageType="FullCover, Spine, Empty, NormalPage"/>
+		</surroundings>
+		<pageNumberConfig>
+			<margin verticalMargin = "50" horizontalMargin = "111" />
+			<font fontSize = "12"/>
+		</pageNumberConfig>
+	</album>
+
+	<!-- Quad Fotobuch Hardcover mit gestaltbarem Cover auf Hochglanzfotopapier = ALB89-->
+	<!-- rechecked by DF according to Image and Text Positioning V1.18 -->
+	<album name="ALB89"
+			safetymargin="50"
+			bleedmargin="30" bleedmargincover="100"
+			coverextravertical="50" coverextrahorizontal="50"
+			productionPageNumbering="cover_is_0" orientation="quadratic" defaultSellingPages="26"
+			hasAssistant="true" hasLogoOnSpine="true"
+			space="400cm2" binding="hardcover" pageNamingStyle="book" sortSequence="101"
+			paper="fotopaper-glossy" >
+		<barcodes>
+			<barcode left="980" bottom="2160" width="330" height="121" pageNr="0" reverseOrder="false"/>
+		</barcodes>
+		<usablesize width="2050" height="2050"/>
+		<productionnumbering>0,1,2,3,4</productionnumbering>
+		<pages>FullCover, Spine, FullCover, Empty, NormalPages, Empty</pages>
+		<spines>
+			<spine pages="26" maxfontheight="20" width="90" spinetextwidth="90"/>
+			<spine pages="30" maxfontheight="20" width="90" spinetextwidth="90"/>
+			<spine pages="34" maxfontheight="24" width="105" spinetextwidth="105"/>
+			<spine pages="38" maxfontheight="24" width="105" spinetextwidth="105"/>
+			<spine pages="42" maxfontheight="26" width="120" spinetextwidth="120"/>
+			<spine pages="46" maxfontheight="26" width="120" spinetextwidth="120"/>
+			<spine pages="50" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="54" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="58" maxfontheight="32" width="150" spinetextwidth="150"/>
+			<spine pages="62" maxfontheight="32" width="150" spinetextwidth="150"/>
+			<spine pages="66" maxfontheight="36" width="165" spinetextwidth="165"/>
+			<spine pages="70" maxfontheight="36" width="165" spinetextwidth="165"/>
+			<spine pages="74" maxfontheight="36" width="180" spinetextwidth="180"/>
+			<spine pages="78" maxfontheight="36" width="180" spinetextwidth="180"/>
+			<spine pages="82" maxfontheight="36" width="195" spinetextwidth="195"/>
+			<spine pages="86" maxfontheight="36" width="195" spinetextwidth="195"/>
+			<spine pages="90" maxfontheight="48" width="210" spinetextwidth="210"/>
+			<spine pages="94" maxfontheight="48" width="210" spinetextwidth="210"/>
+			<spine pages="98" maxfontheight="48" width="225" spinetextwidth="225"/>		
+			<spine pages="102" maxfontheight="48" width="225" spinetextwidth="225"/>
+			<spine pages="106" maxfontheight="48" width="240" spinetextwidth="240"/>
+			<spine pages="110" maxfontheight="60" width="240" spinetextwidth="240"/>
+			<spine pages="114" maxfontheight="60" width="255" spinetextwidth="255"/>
+			<spine pages="118" maxfontheight="60" width="255" spinetextwidth="255"/>
+			<spine pages="122" maxfontheight="60" width="270" spinetextwidth="270"/>
+			<spine pages="126" maxfontheight="60" width="270" spinetextwidth="270"/>
+			<spine pages="130" maxfontheight="72" width="285" spinetextwidth="285"/>
+		</spines>
+		<defaults>
+			<default pageType="FullCover" alignment="left" background="Weiß" layout="emptypage"/>
+			<default pageType="Spine" background="Weiß" layout="emptypage"/>
+			<default pageType="FullCover" alignment="right" background="Weiß" layout="4 Bilder vertikal rechts quadratic"/>
+			<default pageType="Normal" alignment="left" background="Weiß" layout="schema_quad_007"/>
+			<default pageType="Normal" alignment="right" background="Weiß" layout="schema_quad_007_X-AXIS"/>
+			<default pageType="Empty" background="empty-ffffff" layout="emptypage"/>
+			<default theme="albfreetheme" pageType="Normal" alignment="left" background="Weiß" layout="schema_quad_007"/>
+			<default theme="albfreetheme" pageType="Normal" alignment="right" background="Weiß" layout="schema_quad_007_X-AXIS"/>
+		</defaults>
+		<surroundings>
+			<surrounding type="photopaperbook" pageType="FullCover, Spine, Empty, NormalPage"/>
+		</surroundings>
+		<pageNumberConfig>
+			<margin verticalMargin = "50" horizontalMargin = "50" />
+			<font fontSize = "24"/>
+		</pageNumberConfig>
+		</album>
+		
+			
+		<!-- A4 Fotobuch Hardcover auf Fotopapier Premium-Matt = ALB98 -->
+	<!-- rechecked by DF according to Image and Text Positioning V1.18 -->
+	<album name="ALB98"
+			safetymargin="50"
+			bleedmargin="30" bleedmargincover="100"
+			coverextravertical="50" coverextrahorizontal="50"
+			productionPageNumbering="cover_is_0" defaultSellingPages="26"
+			hasAssistant="true" hasLogoOnSpine="true"
+			space="600cm2" binding="hardcover" pageNamingStyle="book" sortSequence="100"
+			paper="fotopaper-matte" >
+		<barcodes>
+			<barcode left="980" bottom="2810" width="330" height="121" pageNr="0" reverseOrder="false"/>
+		</barcodes>
+		<usablesize width="2050" height="2700"/>
+		<productionnumbering>0,1,2,3,4</productionnumbering>
+		<pages>FullCover, Spine, FullCover, Empty, NormalPages, Empty</pages>
+		<spines>
+			<spine pages="26" maxfontheight="20" width="90" spinetextwidth="90"/>
+			<spine pages="30" maxfontheight="20" width="90" spinetextwidth="90"/>
+			<spine pages="34" maxfontheight="24" width="105" spinetextwidth="105"/>
+			<spine pages="38" maxfontheight="24" width="105" spinetextwidth="105"/>
+			<spine pages="42" maxfontheight="26" width="120" spinetextwidth="120"/>
+			<spine pages="46" maxfontheight="26" width="120" spinetextwidth="120"/>
+			<spine pages="50" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="54" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="58" maxfontheight="32" width="150" spinetextwidth="150"/>
+			<spine pages="62" maxfontheight="32" width="150" spinetextwidth="150"/>
+			<spine pages="66" maxfontheight="36" width="165" spinetextwidth="165"/>
+			<spine pages="70" maxfontheight="36" width="165" spinetextwidth="165"/>
+			<spine pages="74" maxfontheight="36" width="180" spinetextwidth="180"/>
+			<spine pages="78" maxfontheight="36" width="180" spinetextwidth="180"/>
+			<spine pages="82" maxfontheight="36" width="195" spinetextwidth="195"/>
+			<spine pages="86" maxfontheight="36" width="195" spinetextwidth="195"/>
+			<spine pages="90" maxfontheight="48" width="210" spinetextwidth="210"/>
+			<spine pages="94" maxfontheight="48" width="210" spinetextwidth="210"/>
+			<spine pages="98" maxfontheight="48" width="225" spinetextwidth="225"/>
+			<spine pages="102" maxfontheight="48" width="225" spinetextwidth="225"/>
+			<spine pages="106" maxfontheight="60" width="240" spinetextwidth="240"/>
+			<spine pages="110" maxfontheight="60" width="240" spinetextwidth="240"/>
+			<spine pages="114" maxfontheight="60" width="255" spinetextwidth="255"/>
+			<spine pages="118" maxfontheight="60" width="255" spinetextwidth="255"/>
+			<spine pages="122" maxfontheight="60" width="270" spinetextwidth="270"/>
+			<spine pages="126" maxfontheight="60" width="270" spinetextwidth="270"/>
+			<spine pages="130" maxfontheight="72" width="285" spinetextwidth="285"/>			
+		</spines>
+		<defaults>
+			<default pageType="FullCover" alignment="left" background="Weiß" layout="emptypage"/>
+			<default pageType="Spine" background="Weiß" layout="emptypage"/>
+			<default pageType="FullCover" alignment="right" background="Weiß" layout="4 Bilder vertikal rechts portrait"/>
+			<default pageType="Normal" alignment="left" background="Weiß" layout="schema_portrait_002"/>
+			<default pageType="Normal" alignment="right" background="Weiß" layout="schema_portrait_002"/>
+			<default pageType="Empty" background="empty-ffffff" layout="emptypage"/>
+			<default theme="albfreetheme" pageType="Normal" alignment="left" background="Weiß" layout="albfreetheme_a4_links_4_portrait"/>
+			<default theme="albfreetheme" pageType="Normal" alignment="right" background="Weiß" layout="albfreetheme_a4_links_4_portrait"/>
+		</defaults>
+		<surroundings>
+			<surrounding type="photopaperbook" pageType="FullCover, Spine, Empty, NormalPage"/>
+		</surroundings>
+		<pageNumberConfig>
+			<margin verticalMargin = "50" horizontalMargin = "50" />
+			<font fontSize = "24"/>
+		</pageNumberConfig>
+	</album>
+
+	<!-- CEWE Fotobuch A4 quer auf Fotopapier Premium-Matt mit gestaltbarem HardCover = ALB99 -->
+	<!-- rechecked by DF according to Image and Text Positioning V1.18 -->
+	<album name="ALB99"
+			safetymargin="50"
+			bleedmargin="30" bleedmargincover="100"
+			coverextravertical="50" coverextrahorizontal="50"
+			productionPageNumbering="cover_is_0" orientation="landscape" defaultSellingPages="26"
+			hasAssistant="true" hasLogoOnSpine="true"
+			space="600cm2" binding="hardcover" pageNamingStyle="book" sortSequence="102"
+			paper="fotopaper-matte">
+		<barcodes>
+			<barcode left="1305" bottom="2160" width="330" height="121" pageNr="0" reverseOrder="false"/>
+		</barcodes>
+		<usablesize width="2700" height="2050"/>
+		<productionnumbering>0,1,2,3,4</productionnumbering>
+		<pages>FullCover, Spine, FullCover, Empty, NormalPages, Empty</pages>
+		<spines>
+			<spine pages="26" maxfontheight="20" width="90" spinetextwidth="90"/>
+			<spine pages="30" maxfontheight="20" width="90" spinetextwidth="90"/>
+			<spine pages="34" maxfontheight="24" width="105" spinetextwidth="105"/>
+			<spine pages="38" maxfontheight="24" width="105" spinetextwidth="105"/>
+			<spine pages="42" maxfontheight="26" width="120" spinetextwidth="120"/>
+			<spine pages="46" maxfontheight="26" width="120" spinetextwidth="120"/>
+			<spine pages="50" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="54" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="58" maxfontheight="32" width="150" spinetextwidth="150"/>
+			<spine pages="62" maxfontheight="32" width="150" spinetextwidth="150"/>
+			<spine pages="66" maxfontheight="36" width="165" spinetextwidth="165"/>
+			<spine pages="70" maxfontheight="36" width="165" spinetextwidth="165"/>
+			<spine pages="74" maxfontheight="36" width="180" spinetextwidth="180"/>
+			<spine pages="78" maxfontheight="36" width="180" spinetextwidth="180"/>
+			<spine pages="82" maxfontheight="36" width="195" spinetextwidth="195"/>
+			<spine pages="86" maxfontheight="36" width="195" spinetextwidth="195"/>
+			<spine pages="90" maxfontheight="48" width="210" spinetextwidth="210"/>
+			<spine pages="94" maxfontheight="48" width="210" spinetextwidth="210"/>
+			<spine pages="98" maxfontheight="48" width="225" spinetextwidth="225"/>
+			<spine pages="102" maxfontheight="48" width="225" spinetextwidth="225"/>
+			<spine pages="106" maxfontheight="60" width="240" spinetextwidth="240"/>
+			<spine pages="110" maxfontheight="60" width="240" spinetextwidth="240"/>
+			<spine pages="114" maxfontheight="60" width="255" spinetextwidth="255"/>
+			<spine pages="118" maxfontheight="60" width="255" spinetextwidth="255"/>
+			<spine pages="122" maxfontheight="60" width="270" spinetextwidth="270"/>
+			<spine pages="126" maxfontheight="60" width="270" spinetextwidth="270"/>
+			<spine pages="130" maxfontheight="72" width="285" spinetextwidth="285"/>
+			
+		</spines>
+		<defaults>
+			<default pageType="FullCover" alignment="left" background="Weiß" layout="emptypage"/>
+			<default pageType="Spine" background="Weiß" layout="emptypage"/>
+			<default pageType="FullCover" alignment="right" background="Weiß" layout="4 Bilder vertikal rechts portrait"/>
+			<default pageType="Normal" alignment="left" background="Weiß" layout="XXL-2 Bilder quer 1"/>
+			<default pageType="Normal" alignment="right" background="Weiß" layout="XXL-2 Bilder quer 1"/>
+			<default pageType="Empty" background="empty-ffffff" layout="emptypage"/>
+		</defaults>
+		<surroundings>
+			<surrounding type="photopaperbook" pageType="FullCover, Spine, Empty, NormalPage"/>
+		</surroundings>
+		<pageNumberConfig>
+			<margin verticalMargin = "50" horizontalMargin = "111" />
+			<font fontSize = "12"/>
+		</pageNumberConfig>
+	</album>
+
+	<!-- CEWE Fotobuch XL auf Fotopapier Premium-Matt mit gestaltbarem HardCover = ALB100 -->
+	<!-- rechecked by DF according to Image and Text Positioning V1.18 -->
+	<album name="ALB100"
+			safetymargin="50"
+			bleedmargin="30" bleedmargincover="100"
+			coverextravertical="60" coverextrahorizontal="60"
+			productionPageNumbering="cover_is_0" orientation="quadratic" defaultSellingPages="26"
+			hasAssistant="true"  hasLogoOnSpine="true"
+			space="900cm2" binding="hardcover" pageNamingStyle="book" sortSequence="102"
+			paper="fotopaper-matte">
+		<barcodes>
+			<barcode left="1410" bottom="3020" width="330" height="121" pageNr="0" reverseOrder="false"/>
+		</barcodes>
+		<usablesize width="2900" height="2900"/>
+		<productionnumbering>0,1,2,3,4</productionnumbering>
+		<pages>FullCover, Spine, FullCover, Empty, NormalPages, Empty</pages>
+		<spines>
+			<spine pages="26" maxfontheight="20" width="90" spinetextwidth="90"/>
+			<spine pages="30" maxfontheight="20" width="90" spinetextwidth="90"/>
+			<spine pages="34" maxfontheight="24" width="105" spinetextwidth="105"/>
+			<spine pages="38" maxfontheight="24" width="105" spinetextwidth="105"/>
+			<spine pages="42" maxfontheight="26" width="120" spinetextwidth="120"/>
+			<spine pages="46" maxfontheight="26" width="120" spinetextwidth="120"/>
+			<spine pages="50" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="54" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="58" maxfontheight="32" width="150" spinetextwidth="150"/>
+			<spine pages="62" maxfontheight="32" width="150" spinetextwidth="150"/>
+			<spine pages="66" maxfontheight="36" width="165" spinetextwidth="165"/>
+			<spine pages="70" maxfontheight="36" width="165" spinetextwidth="165"/>
+			<spine pages="74" maxfontheight="36" width="180" spinetextwidth="180"/>
+			<spine pages="78" maxfontheight="36" width="180" spinetextwidth="180"/>
+			<spine pages="82" maxfontheight="36" width="195" spinetextwidth="195"/>
+			<spine pages="86" maxfontheight="36" width="195" spinetextwidth="195"/>
+			<spine pages="90" maxfontheight="48" width="210" spinetextwidth="210"/>
+			<spine pages="94" maxfontheight="48" width="210" spinetextwidth="210"/>
+			<spine pages="98" maxfontheight="48" width="225" spinetextwidth="225"/>
+			<spine pages="102" maxfontheight="48" width="225" spinetextwidth="225"/>
+			<spine pages="106" maxfontheight="60" width="240" spinetextwidth="240"/>
+			<spine pages="110" maxfontheight="60" width="240" spinetextwidth="240"/>
+			<spine pages="114" maxfontheight="60" width="255" spinetextwidth="255"/>
+			<spine pages="118" maxfontheight="60" width="255" spinetextwidth="255"/>
+			<spine pages="122" maxfontheight="60" width="270" spinetextwidth="270"/>
+			<spine pages="126" maxfontheight="60" width="270" spinetextwidth="270"/>
+			<spine pages="130" maxfontheight="72" width="285" spinetextwidth="285"/>
+			
+		</spines>
+		<defaults>
+			<default pageType="FullCover" alignment="left" background="Weiß" layout="emptypage-xl"/>
+			<default pageType="Spine" background="Weiß" layout="emptypage-xl"/>
+			<default pageType="FullCover" alignment="right" background="Weiß" layout="4 Bilder vertikal rechts quadratic"/>
+			<default pageType="Normal" alignment="left" background="Weiß" layout="schema_quad_007"/>
+			<default pageType="Normal" alignment="right" background="Weiß" layout="schema_quad_007_X-AXIS"/>
+			<default pageType="Empty" background="empty-ffffff" layout="emptypage"/>
+		</defaults>
+		<surroundings>
+			<surrounding type="photopaperbook" pageType="FullCover, Spine, Empty, NormalPage"/>
+		</surroundings>
+
+		<pageNumberConfig>
+			<margin verticalMargin = "50" horizontalMargin = "131" />
+			<font fontSize = "12"/>
+		</pageNumberConfig>
+	</album>
+
+	<!-- XXL "Panorama" mit gestaltbarem HardCover auf Fotopapier Premium-Matt = ALB101 -->
+	<!-- rechecked by DF according to Image and Text Positioning V1.18 -->
+	<album name="ALB101"
+			safetymargin="50"
+			bleedmargin="30" bleedmargincoverhorizontal="150" bleedmargincoververtical="100"
+			coverextravertical="60" coverextrahorizontal="70"
+			productionPageNumbering="cover_is_0" orientation="landscape" defaultSellingPages="26"
+			hasAssistant="true" hasLogoOnSpine="true"
+			space="1200cm2" binding="hardcover" pageNamingStyle="book" sortSequence="102"
+			paper="fotopaper-matte"
+			fullBackgroundOnEachPage="true" coverBackgroundCategories="Einfarbig" >
+		<barcodes>
+			<barcode left="1930" bottom="3020" width="330" height="121" pageNr="0" reverseOrder="false"/>
+		</barcodes>
+		<usablesize width="3820" height="2900"/>
+		<productionnumbering>0,1,2,3,4</productionnumbering>
+		<pages>FullCover, Spine, FullCover, Empty, NormalPages, Empty</pages>
+		<spines>
+			<spine pages="26" maxfontheight="18" width="110" spinetextwidth="110"/>
+			<spine pages="30" maxfontheight="18" width="110" spinetextwidth="110"/>
+			<spine pages="34" maxfontheight="22" width="126" spinetextwidth="126"/>
+			<spine pages="38" maxfontheight="22" width="126" spinetextwidth="126"/>
+			<spine pages="42" maxfontheight="26" width="142" spinetextwidth="142"/>
+			<spine pages="46" maxfontheight="26" width="142" spinetextwidth="142"/>
+			<spine pages="50" maxfontheight="30" width="158" spinetextwidth="158"/>
+			<spine pages="54" maxfontheight="30" width="158" spinetextwidth="158"/>
+			<spine pages="58" maxfontheight="34" width="174" spinetextwidth="174"/>
+			<spine pages="62" maxfontheight="34" width="174" spinetextwidth="174"/>
+			<spine pages="66" maxfontheight="38" width="190" spinetextwidth="190"/>
+			<spine pages="70" maxfontheight="38" width="190" spinetextwidth="190"/>
+			<spine pages="74" maxfontheight="42" width="206" spinetextwidth="206"/>
+			<spine pages="78" maxfontheight="42" width="206" spinetextwidth="206"/>
+			<spine pages="82" maxfontheight="46" width="222" spinetextwidth="222"/>
+			<spine pages="86" maxfontheight="46" width="222" spinetextwidth="222"/>
+			<spine pages="90" maxfontheight="54" width="238" spinetextwidth="238"/>
+			<spine pages="94" maxfontheight="54" width="238" spinetextwidth="238"/>
+			<spine pages="98" maxfontheight="58" width="254" spinetextwidth="254"/>
+			<spine pages="102" maxfontheight="58" width="254" spinetextwidth="254"/>
+			<spine pages="106" maxfontheight="62" width="270" spinetextwidth="270"/>				
+		</spines>
+		<defaults>
+			<default pageType="FullCover" alignment="left" background="Weiß" layout="emptypage"/>
+			<default pageType="Spine" background="Weiß" layout="emptypage"/>
+			<default pageType="FullCover" alignment="right" background="Weiß" layout="4 Bilder vertikal rechts landscape"/>
+			<default pageType="Normal" alignment="left" background="Weiß" layout="XXL-2 Bilder quer 1"/>
+			<default pageType="Normal" alignment="right" background="Weiß" layout="XXL-2 Bilder quer 1"/>
+			<default pageType="Empty" background="empty-ffffff" layout="emptypage"/>
+		</defaults>
+		<surroundings>
+			<surrounding type="book" hasbindingshade="true" pageType="FullCover, Spine, Empty, NormalPage"/>
+		</surroundings>
+		<pageNumberConfig>
+			<margin verticalMargin = "50" horizontalMargin = "156" />
+			<font fontSize = "18"/>
+		</pageNumberConfig>
+	</album>
+
+	<!-- CEWE Fotobuch quadratisch auf Fotopapier Premium-Matt mit gestaltbarem HardCover = ALB97 -->
+	<!-- rechecked by DF according to Image and Text Positioning V1.18 -->
+	<album name="ALB97"
+			safetymargin="50"
+			bleedmargin="30" bleedmargincover="100"
+			coverextravertical="50" coverextrahorizontal="50"
+			productionPageNumbering="cover_is_0" orientation="quadratic" defaultSellingPages="26"
+			hasAssistant="true" hasLogoOnSpine="true"
+			space="400cm2" binding="hardcover" pageNamingStyle="book" sortSequence="102"
+			paper="fotopaper-matte">
+		<barcodes>
+			<barcode left="980" bottom="2160" width="330" height="121" pageNr="0" reverseOrder="false"/>
+		</barcodes>
+		<usablesize width="2050" height="2050"/>
+		<productionnumbering>0,1,2,3,4</productionnumbering>
+		<pages>FullCover, Spine, FullCover, Empty, NormalPages, Empty</pages>
+		<spines>
+			<spine pages="26" maxfontheight="20" width="90" spinetextwidth="90"/>
+			<spine pages="30" maxfontheight="20" width="90" spinetextwidth="90"/>
+			<spine pages="34" maxfontheight="22" width="105" spinetextwidth="105"/>
+			<spine pages="38" maxfontheight="22" width="105" spinetextwidth="105"/>
+			<spine pages="42" maxfontheight="26" width="120" spinetextwidth="120"/>
+			<spine pages="46" maxfontheight="26" width="120" spinetextwidth="120"/>
+			<spine pages="50" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="54" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="58" maxfontheight="32" width="150" spinetextwidth="150"/>
+			<spine pages="62" maxfontheight="32" width="150" spinetextwidth="150"/>
+			<spine pages="66" maxfontheight="36" width="165" spinetextwidth="165"/>
+			<spine pages="70" maxfontheight="36" width="165" spinetextwidth="165"/>
+			<spine pages="74" maxfontheight="36" width="180" spinetextwidth="180"/>
+			<spine pages="78" maxfontheight="36" width="180" spinetextwidth="180"/>
+			<spine pages="82" maxfontheight="36" width="195" spinetextwidth="195"/>
+			<spine pages="86" maxfontheight="36" width="195" spinetextwidth="195"/>
+			<spine pages="90" maxfontheight="48" width="210" spinetextwidth="210"/>
+			<spine pages="94" maxfontheight="48" width="210" spinetextwidth="210"/>
+			<spine pages="98" maxfontheight="48" width="225" spinetextwidth="225"/>	
+			<spine pages="102" maxfontheight="48" width="225" spinetextwidth="225"/>
+			<spine pages="106" maxfontheight="48" width="240" spinetextwidth="240"/>
+			<spine pages="110" maxfontheight="48" width="240" spinetextwidth="240"/>
+			<spine pages="114" maxfontheight="60" width="255" spinetextwidth="255"/>
+			<spine pages="118" maxfontheight="60" width="255" spinetextwidth="255"/>
+			<spine pages="122" maxfontheight="60" width="270" spinetextwidth="270"/>
+			<spine pages="126" maxfontheight="60" width="270" spinetextwidth="270"/>
+			<spine pages="130" maxfontheight="60" width="285" spinetextwidth="285"/>
+			
+		</spines>
+		<defaults>
+			<default pageType="FullCover" alignment="left" background="Weiß" layout="emptypage"/>
+			<default pageType="Spine" background="Weiß" layout="emptypage"/>
+			<default pageType="FullCover" alignment="right" background="Weiß" layout="4 Bilder vertikal rechts quadratic"/>
+			<default pageType="Normal" alignment="left" background="Weiß" layout="schema_quad_007"/>
+			<default pageType="Normal" alignment="right" background="Weiß" layout="schema_quad_007_X-AXIS"/>
+			<default pageType="Empty" background="empty-ffffff" layout="emptypage"/>
+			<default theme="albfreetheme" pageType="Normal" alignment="left" background="Weiß" layout="schema_quad_007"/>
+			<default theme="albfreetheme" pageType="Normal" alignment="right" background="Weiß" layout="albfreetheme_quad_rechts_2_landscape"/>
+		</defaults>
+		<surroundings>
+			<surrounding type="photopaperbook" pageType="FullCover, Spine, Empty, NormalPage"/>
+		</surroundings>
+		<pageNumberConfig>
+			<margin verticalMargin = "40" horizontalMargin = "93" />
+			<font fontSize = "12"/>
+		</pageNumberConfig>
+	</album>
+
+	<!-- Compact Panorama Hardcover auf Fotopapier Premium-Matt = ALB96 -->
+	<!-- rechecked by DF according to Image and Text Positioning V1.18 -->
+	<album name="ALB96"
+			safetymargin="50"
+			bleedmargin="30" bleedmargincoverhorizontal="150" bleedmargincoververtical="100"
+			coverextravertical="50" coverextrahorizontal="50"
+			productionPageNumbering="cover_is_0" orientation="landscape" defaultSellingPages="26"
+			hasAssistant="true" hasLogoOnSpine="true"
+			space="280cm2" binding="hardcover" pageNamingStyle="book" sortSequence="102"
+			paper="fotopaper-matte">
+		<barcodes>
+			<barcode left="855" bottom="1590" width="330" height="121" pageNr="0" reverseOrder="false"/>
+		</barcodes>
+		<usablesize width="1900" height="1480"/>
+		<productionnumbering>0,1,2,3,4</productionnumbering>
+		<pages>FullCover, Spine, FullCover, Empty, NormalPages, Empty</pages>
+		<spines>
+			<spine pages="26" maxfontheight="20" width="90" spinetextwidth="90"/>
+			<spine pages="30" maxfontheight="20" width="90" spinetextwidth="90"/>
+			<spine pages="34" maxfontheight="24" width="105" spinetextwidth="105"/>
+			<spine pages="38" maxfontheight="24" width="105" spinetextwidth="105"/>
+			<spine pages="42" maxfontheight="26" width="120" spinetextwidth="120"/>
+			<spine pages="46" maxfontheight="26" width="120" spinetextwidth="120"/>
+			<spine pages="50" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="54" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="58" maxfontheight="32" width="150" spinetextwidth="150"/>
+			<spine pages="62" maxfontheight="32" width="150" spinetextwidth="150"/>
+			<spine pages="66" maxfontheight="36" width="165" spinetextwidth="165"/>
+			<spine pages="70" maxfontheight="36" width="165" spinetextwidth="165"/>
+			<spine pages="74" maxfontheight="36" width="180" spinetextwidth="180"/>	
+			<spine pages="78" maxfontheight="36" width="180" spinetextwidth="180"/>
+			<spine pages="82" maxfontheight="36" width="195" spinetextwidth="195"/>
+			<spine pages="86" maxfontheight="36" width="195" spinetextwidth="195"/>
+			<spine pages="90" maxfontheight="48" width="210" spinetextwidth="210"/>
+			<spine pages="94" maxfontheight="48" width="210" spinetextwidth="210"/>
+			<spine pages="98" maxfontheight="48" width="225" spinetextwidth="225"/>	
+			<spine pages="102" maxfontheight="48" width="225" spinetextwidth="225"/>
+			<spine pages="106" maxfontheight="48" width="240" spinetextwidth="240"/>
+			<spine pages="110" maxfontheight="48" width="240" spinetextwidth="240"/>
+			<spine pages="114" maxfontheight="60" width="255" spinetextwidth="255"/>
+			<spine pages="118" maxfontheight="60" width="255" spinetextwidth="255"/>
+			<spine pages="122" maxfontheight="60" width="270" spinetextwidth="270"/>
+			<spine pages="126" maxfontheight="60" width="270" spinetextwidth="270"/>
+			<spine pages="130" maxfontheight="60" width="285" spinetextwidth="285"/>
+				
+		</spines>
+		<defaults>
+			<default pageType="FullCover" alignment="left" background="Weiß" layout="emptypage"/>
+			<default pageType="Spine" background="Weiß" layout="emptypage-xl"/>
+			<default pageType="FullCover" alignment="right" background="Weiß" layout="cover_schema_landscape_072"/>
+			<default pageType="Normal" alignment="left" background="Weiß" layout="XXL-2 Bilder quer 1"/>
+			<default pageType="Normal" alignment="right" background="Weiß" layout="XXL-2 Bilder quer 1"/>
+			<default pageType="Empty" background="empty-ffffff" layout="emptypage"/>
+		</defaults>
+		<surroundings>
+			<surrounding type="photopaperbook" pageType="FullCover, Spine, Empty, NormalPage"/>
+		</surroundings>
+		<pageNumberConfig>
+			<margin verticalMargin = "50" horizontalMargin = "50" />
+			<font fontSize = "24"/>
+		</pageNumberConfig>
+	</album>
+	
+	<!-- Quad Fotobuch Hardcover mit gestaltbarem Cover (Matt Finishing) = ALB95-->
+	<!-- rechecked by DF according to Image and Text Positioning V1.18 -->
+	<album name="ALB95"
+			safetymargin="50"
+			bleedmargin="30" bleedmargincover="100"
+			coverextravertical="50" coverextrahorizontal="50"
+			productionPageNumbering="cover_is_0" orientation="quadratic" defaultSellingPages="26"
+			hasAssistant="true" hasLogoOnSpine="true"
+			space="400cm2" binding="hardcover" pageNamingStyle="book" sortSequence="101"
+			paper="matte_paper">
+		<barcodes>
+			<barcode left="980" bottom="2160" width="330" height="121" pageNr="0" reverseOrder="false"/>
+		</barcodes>
+		<usablesize width="2050" height="2050"/>
+		<productionnumbering>0,1,2,3,4</productionnumbering>
+		<pages>FullCover, Spine, FullCover, Empty, NormalPages, Empty</pages>
+		<spines>		
+			<spine pages="26" maxfontheight="10" width="75" spinetextwidth="75"/>
+			<spine pages="30" maxfontheight="10" width="75" spinetextwidth="75"/>
+			<spine pages="34" maxfontheight="10" width="55" spinetextwidth="75"/>
+			<spine pages="38" maxfontheight="10" width="75" spinetextwidth="75"/>
+			<spine pages="42" maxfontheight="10" width="90" spinetextwidth="90"/>
+			<spine pages="46" maxfontheight="10" width="90" spinetextwidth="90"/>
+			<spine pages="50" maxfontheight="10" width="90" spinetextwidth="90"/>
+			<spine pages="54" maxfontheight="10" width="90" spinetextwidth="90"/>
+			<spine pages="58" maxfontheight="20" width="105" spinetextwidth="105"/>
+			<spine pages="62" maxfontheight="20" width="105" spinetextwidth="105"/>
+			<spine pages="66" maxfontheight="20" width="105" spinetextwidth="105"/>
+			<spine pages="70" maxfontheight="20" width="105" spinetextwidth="105"/>
+			<spine pages="74" maxfontheight="20" width="120" spinetextwidth="120"/>
+			<spine pages="78" maxfontheight="20" width="120" spinetextwidth="120"/>
+			<spine pages="82" maxfontheight="20" width="120" spinetextwidth="120"/>
+			<spine pages="86" maxfontheight="28" width="120" spinetextwidth="120"/>
+			<spine pages="90" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="94" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="98" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="102" maxfontheight="28" width="122" spinetextwidth="135"/>
+			<spine pages="106" maxfontheight="28" width="150" spinetextwidth="150"/>
+			<spine pages="110" maxfontheight="28" width="150" spinetextwidth="150"/>
+			<spine pages="114" maxfontheight="36" width="150" spinetextwidth="150"/>
+			<spine pages="118" maxfontheight="36" width="150" spinetextwidth="150"/>
+			<spine pages="122" maxfontheight="36" width="165" spinetextwidth="165"/>
+			<spine pages="126" maxfontheight="36" width="165" spinetextwidth="165"/>
+			<spine pages="130" maxfontheight="36" width="165" spinetextwidth="165"/>
+			<spine pages="134" maxfontheight="36" width="165" spinetextwidth="165"/>
+			<spine pages="138" maxfontheight="36" width="180" spinetextwidth="180"/>
+			<spine pages="142" maxfontheight="44" width="180" spinetextwidth="180"/>
+			<spine pages="146" maxfontheight="44" width="180" spinetextwidth="180"/>
+			<spine pages="150" maxfontheight="44" width="180" spinetextwidth="180"/>
+			<spine pages="154" maxfontheight="44" width="195" spinetextwidth="195"/>
+			<spine pages="158" maxfontheight="44" width="195" spinetextwidth="195"/>
+			<spine pages="162" maxfontheight="44" width="195" spinetextwidth="195"/>
+			<spine pages="166" maxfontheight="44" width="195" spinetextwidth="195"/>
+			<spine pages="170" maxfontheight="52" width="210" spinetextwidth="210"/>
+			<spine pages="174" maxfontheight="52" width="210" spinetextwidth="210"/>
+			<spine pages="178" maxfontheight="52" width="210" spinetextwidth="210"/>
+			<spine pages="182" maxfontheight="52" width="210" spinetextwidth="210"/>
+			<spine pages="186" maxfontheight="52" width="225" spinetextwidth="225"/>
+			<spine pages="190" maxfontheight="52" width="225" spinetextwidth="225"/>
+			<spine pages="194" maxfontheight="52" width="225" spinetextwidth="225"/>
+			<spine pages="198" maxfontheight="52" width="225" spinetextwidth="225"/>
+			<spine pages="202" maxfontheight="52" width="240" spinetextwidth="240"/>
+			
+		</spines>
+		<defaults>
+			<default pageType="FullCover" alignment="left" background="Weiß" layout="emptypage"/>
+			<default pageType="Spine" background="Weiß" layout="emptypage"/>
+			<default pageType="FullCover" alignment="right" background="Weiß" layout="4 Bilder vertikal rechts quadratic"/>
+			<default pageType="Normal" alignment="left" background="Weiß" layout="schema_quad_007"/>
+			<default pageType="Normal" alignment="right" background="Weiß" layout="schema_quad_007_X-AXIS"/>
+			<default pageType="Empty" background="empty-ffffff" layout="emptypage"/>
+			<default theme="albfreetheme" pageType="Normal" alignment="left" background="Weiß" layout="schema_quad_007"/>
+			<default theme="albfreetheme" pageType="Normal" alignment="right" background="Weiß" layout="schema_quad_007_X-AXIS"/>
+		</defaults>
+		<surroundings>
+			<surrounding type="book" hasbindingshade="true" pageType="FullCover, Spine, Empty, NormalPage"/>
+		</surroundings>
+		<pageNumberConfig>
+			<margin verticalMargin = "40" horizontalMargin = "93" />
+			<font fontSize = "12"/>
+		</pageNumberConfig>
+	</album>
+	
+	<!-- Compact Panorama Hardcover auf Fotopapier glänzend = ALB94 -->
+	<!-- rechecked by DF according to Image and Text Positioning V1.18 -->
+	<album name="ALB94"
+			safetymargin="50"
+			bleedmargin="30" bleedmargincoverhorizontal="150" bleedmargincoververtical="100"
+			coverextravertical="50" coverextrahorizontal="50"
+			productionPageNumbering="cover_is_0" orientation="landscape" defaultSellingPages="26"
+			hasAssistant="true" hasLogoOnSpine="true"
+			space="280cm2" binding="hardcover" pageNamingStyle="book" sortSequence="102"
+			paper="fotopaper-glossy">
+		<barcodes>
+			<barcode left="855" bottom="1590" width="330" height="121" pageNr="0" reverseOrder="false"/>
+		</barcodes>
+		<usablesize width="1900" height="1480"/>
+		<productionnumbering>0,1,2,3,4</productionnumbering>
+		<pages>FullCover, Spine, FullCover, Empty, NormalPages, Empty</pages>
+		<spines>		
+			<spine pages="26" maxfontheight="20" width="90" spinetextwidth="90"/>
+			<spine pages="30" maxfontheight="20" width="90" spinetextwidth="90"/>
+			<spine pages="34" maxfontheight="24" width="105" spinetextwidth="105"/>
+			<spine pages="38" maxfontheight="24" width="105" spinetextwidth="105"/>
+			<spine pages="42" maxfontheight="26" width="120" spinetextwidth="120"/>
+			<spine pages="46" maxfontheight="26" width="120" spinetextwidth="120"/>
+			<spine pages="50" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="54" maxfontheight="28" width="135" spinetextwidth="135"/>
+			<spine pages="58" maxfontheight="32" width="150" spinetextwidth="150"/>
+			<spine pages="62" maxfontheight="32" width="150" spinetextwidth="150"/>
+			<spine pages="66" maxfontheight="36" width="165" spinetextwidth="165"/>
+			<spine pages="70" maxfontheight="36" width="165" spinetextwidth="165"/>
+			<spine pages="74" maxfontheight="36" width="180" spinetextwidth="180"/>	
+			<spine pages="78" maxfontheight="36" width="180" spinetextwidth="180"/>
+			<spine pages="82" maxfontheight="36" width="195" spinetextwidth="195"/>
+			<spine pages="86" maxfontheight="36" width="195" spinetextwidth="195"/>
+			<spine pages="90" maxfontheight="48" width="210" spinetextwidth="210"/>
+			<spine pages="94" maxfontheight="48" width="210" spinetextwidth="210"/>
+			<spine pages="98" maxfontheight="48" width="225" spinetextwidth="225"/>	
+			<spine pages="102" maxfontheight="48" width="225" spinetextwidth="225"/>
+			<spine pages="106" maxfontheight="48" width="240" spinetextwidth="240"/>
+			<spine pages="110" maxfontheight="48" width="240" spinetextwidth="240"/>
+			<spine pages="114" maxfontheight="60" width="255" spinetextwidth="255"/>
+			<spine pages="118" maxfontheight="60" width="255" spinetextwidth="255"/>
+			<spine pages="122" maxfontheight="60" width="270" spinetextwidth="270"/>
+			<spine pages="126" maxfontheight="60" width="270" spinetextwidth="270"/>
+			<spine pages="130" maxfontheight="60" width="285" spinetextwidth="285"/>		
+		</spines>
+		<defaults>
+			<default pageType="FullCover" alignment="left" background="Weiß" layout="emptypage"/>
+			<default pageType="Spine" background="Weiß" layout="emptypage-xl"/>
+			<default pageType="FullCover" alignment="right" background="Weiß" layout="cover_schema_landscape_072"/>
+			<default pageType="Normal" alignment="left" background="Weiß" layout="XXL-2 Bilder quer 1"/>
+			<default pageType="Normal" alignment="right" background="Weiß" layout="XXL-2 Bilder quer 1"/>
+			<default pageType="Empty" background="empty-ffffff" layout="emptypage"/>
+		</defaults>
+		<surroundings>
+			<surrounding type="photopaperbook" pageType="FullCover, Spine, Empty, NormalPage"/>
+		</surroundings>
+		<pageNumberConfig>
+			<margin verticalMargin = "50" horizontalMargin = "50" />
+			<font fontSize = "24"/>
+		</pageNumberConfig>
+	</album>
+
+
+</fotobookdefinitions>
