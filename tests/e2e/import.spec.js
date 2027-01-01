@@ -189,7 +189,21 @@ test("imports photos, persists flags, skips duplicates and removes files", async
     await expect(page.locator("#photo-action-error")).toBeHidden();
   });
 
-  await test.step("Report invalid selected files", async () => {
+  await test.step("Show upload activity and report invalid files", async () => {
+    await expect(page.locator("#upload-progress")).toBeHidden();
+    await page.locator("#upload-form").evaluate((form) => {
+      form.addEventListener(
+        "submit",
+        () => {
+          // Record the indicator's state before native submission replaces the page.
+          const progress = form.querySelector("#upload-progress progress");
+          const visible =
+            progress.matches(":indeterminate") && progress.checkVisibility();
+          sessionStorage.setItem("visibleUploadProgress", String(visible));
+        },
+        { once: true },
+      );
+    });
     await page.getByLabel("Choose photos", { exact: true }).setInputFiles([
       { name: "Selected.png", mimeType: "image/png", buffer: firstPNG },
       {
@@ -199,6 +213,12 @@ test("imports photos, persists flags, skips duplicates and removes files", async
       },
     ]);
     await expect(page.locator(".photo-row")).toHaveCount(21);
+    expect(
+      await page.evaluate(() =>
+        sessionStorage.getItem("visibleUploadProgress"),
+      ),
+    ).toBe("true");
+    await expect(page.locator("#upload-progress")).toBeHidden();
     await expect(page.locator("ul.import-errors")).toContainText("Broken.jpg");
     await expect(
       page.locator(".photo-row").filter({ hasText: "Selected.png" }),

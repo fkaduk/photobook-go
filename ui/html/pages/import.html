@@ -7,7 +7,11 @@
 		<form id="upload-form" method="post" enctype="multipart/form-data" action="/projects/{{ .ProjectID }}/photos{{ if .IsGalleryView }}?view=gallery{{ end }}">
 			<label class="import-upload" id="drop-zone" for="photo-files">
 				<span class="import-upload-mark" aria-hidden="true">＋</span>
-				<span class="import-upload-copy"><strong>Choose or drop photos</strong><span id="photo-upload-help">JPEG or PNG. Up to 10,000 files.</span><span id="upload-progress" role="status" hidden>Uploading and processing photos…</span></span>
+				<span class="import-upload-copy">
+					<strong>Choose or drop photos</strong>
+					<span id="photo-upload-help">JPEG or PNG. Up to 10,000 files.</span>
+					<span id="upload-progress" role="status" hidden><progress aria-hidden="true"></progress>Uploading and processing photos…</span>
+				</span>
 				<input id="photo-files" class="native-file-input" type="file" name="photos" accept="image/jpeg,image/png,.jpg,.jpeg,.png" multiple aria-label="Choose photos" aria-describedby="photo-upload-help">
 			</label>
 		</form>

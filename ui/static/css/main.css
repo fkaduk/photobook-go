@@ -280,6 +280,8 @@ dialog::backdrop { background: rgba(5, 7, 8, .74); backdrop-filter: blur(3px); }
 .import-upload-copy { flex: 1; }
 .import-upload-copy strong,.photo-meta strong { display: block; font-size: 13px; }
 .import-upload-copy span { display: block; color: var(--muted); font-size: 11px; margin-top: 3px; }
+.import-upload-copy #upload-progress { display: flex; align-items: center; gap: 8px; color: var(--text); }
+#upload-progress progress { width: 72px; accent-color: var(--teal); }
 .import-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 12px; color: var(--muted); font-size: 11px; }
 .view-switch { display: flex; padding: 3px; border: 1px solid var(--line); border-radius: 10px; background: #14171a; }
 .view-switch a { padding: 6px 10px; border-radius: 7px; color: var(--muted); text-decoration: none; }

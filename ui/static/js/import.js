@@ -34,9 +34,12 @@
     // The server enforces each file size and preserves valid files in mixed batches.
     uploading = true;
     uploadProgress.hidden = false;
-    uploadForm.requestSubmit();
     document.querySelectorAll("button").forEach((button) => {
       button.disabled = true;
+    });
+    // Paint the indicator before starting the multipart navigation.
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => uploadForm.requestSubmit());
     });
   }
 
