@@ -189,18 +189,14 @@ func TestBuiltInCEWEXLMatchesCatalog(t *testing.T) {
 		t.Fatalf("unexpected built-in formats: %+v", formats)
 	}
 	provider := loadCEWEFixtureProvider(t)
-	for pages := 25; pages <= 131; pages++ {
+	for pages := 26; pages <= 130; pages += 4 {
 		want, err := provider.Resolve(map[string]string{
 			"binding": "hardcover", "paper": "fotopaper-matte", "format": "large_square", "pages": strconv.Itoa(pages),
 		})
 		got := formats[0].ResolvedParameters()
 		spine, supported := printing.CEWEXLSpine(pages)
-		wantSupported := pages >= 26 && pages <= 130 && (pages-26)%4 == 0
-		if supported != wantSupported || (err == nil) != wantSupported {
-			t.Fatalf("%d pages: built-in supported = %t, provider error = %v; want supported = %t", pages, supported, err, wantSupported)
-		}
-		if !supported {
-			continue
+		if !supported || err != nil {
+			t.Fatalf("%d pages: built-in supported = %t, provider error = %v", pages, supported, err)
 		}
 		if got.RequiredPageCount != 0 {
 			t.Fatalf("built-in format pins the book to %d pages", got.RequiredPageCount)
@@ -209,6 +205,19 @@ func TestBuiltInCEWEXLMatchesCatalog(t *testing.T) {
 		got.Cover.Spine = spine
 		if !reflect.DeepEqual(got, want) || !reflect.DeepEqual(got.Cover.Barcode, want.Cover.Barcode) {
 			t.Errorf("%d pages: got %+v (barcode %+v), want %+v (barcode %+v)", pages, got, got.Cover.Barcode, want, want.Cover.Barcode)
+		}
+	}
+}
+
+// TestBuiltInCEWEXLSpineFitsIntermediateCounts checks the sizing rule between catalog options.
+func TestBuiltInCEWEXLSpineFitsIntermediateCounts(t *testing.T) {
+	for _, test := range []struct {
+		pages int
+		width float64
+	}{{0, 0}, {1, 9}, {29, 9}, {30, 9}, {31, 10.5}, {32, 10.5}, {34, 10.5}, {129, 28.5}, {130, 28.5}, {131, 0}} {
+		spine, supported := printing.CEWEXLSpine(test.pages)
+		if spine.WidthMM != test.width || supported != (test.width > 0) {
+			t.Errorf("%d pages: got %g mm (available: %t), want %g mm", test.pages, spine.WidthMM, supported, test.width)
 		}
 	}
 }

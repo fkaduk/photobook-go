@@ -145,18 +145,10 @@ func TestCEWEXLCoverUsesAssignedPages(t *testing.T) {
 	}
 	previewURL := fmt.Sprintf("/projects/%d/cover/preview.svg", projectID)
 	bookURL := fmt.Sprintf("/projects/%d/export.pdf", projectID)
-	for _, path := range []string{previewURL, bookURL} {
-		recorder := httptest.NewRecorder()
-		app.routes().ServeHTTP(recorder, httptest.NewRequest(http.MethodGet, path, nil))
-		if recorder.Code != http.StatusUnprocessableEntity || !strings.Contains(recorder.Body.String(), printing.CEWEXLPageCountHelp) {
-			t.Fatalf("%s: expected page-count guidance, got %d %q", path, recorder.Code, recorder.Body.String())
-		}
-	}
-
 	for _, test := range []struct {
 		pageCount    int
 		spineWidthMM float64
-	}{{30, 9}, {34, 10.5}} {
+	}{{5, 9}, {30, 9}, {32, 10.5}, {34, 10.5}} {
 		// Blank pages still count toward the physical spine width.
 		if _, err := app.projects.DB.Exec(`
 			WITH RECURSIVE numbers(number) AS (
@@ -173,6 +165,11 @@ func TestCEWEXLCoverUsesAssignedPages(t *testing.T) {
 		}
 		if got := app.coverRenderer.(*stubCoverRenderer).Cover.SpineWidthMM; got != test.spineWidthMM {
 			t.Errorf("%d pages: spine is %g mm, want %g mm", test.pageCount, got, test.spineWidthMM)
+		}
+		recorder = httptest.NewRecorder()
+		app.routes().ServeHTTP(recorder, httptest.NewRequest(http.MethodGet, bookURL, nil))
+		if recorder.Code != http.StatusOK {
+			t.Fatalf("%d pages: expected book export, got %d %q", test.pageCount, recorder.Code, recorder.Body.String())
 		}
 	}
 }

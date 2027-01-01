@@ -2,7 +2,7 @@ package printing
 
 const CEWEXLSlug = "cewe-fotobuch-xl-premium-matt"
 
-const CEWEXLPageCountHelp = "CEWE Fotobuch XL Premium-Matt supports 26 to 130 interior pages in steps of four. Adjust the page count in Assign."
+const CEWEXLPageCountHelp = "No CEWE XL Premium-Matt spine size is available. The interior must have at least one page and no more than 130 pages."
 
 // ceweXLParameters contains the page-count-independent geometry of CEWE ALB100.
 func ceweXLParameters() FormatParameters {
@@ -23,13 +23,15 @@ func ceweXLParameters() FormatParameters {
 	}
 }
 
-// CEWEXLSpine returns the ALB100 spine geometry for an actual interior page count.
+// CEWEXLSpine sizes the spine using the smallest ALB100 page option that fits the interior.
 func CEWEXLSpine(pageCount int) (SpineParameters, bool) {
-	if pageCount < 26 || pageCount > 130 || (pageCount-26)%4 != 0 {
+	const minOption, maxOption, optionStep = 26, 130, 4
+	if pageCount < 1 || pageCount > maxOption {
 		return SpineParameters{}, false
 	}
-	// Each thickness serves two successive page counts, except the largest.
-	thicknessStep := (pageCount - 26) / 8
+	// Options are spaced four pages apart. Adjacent options can share the same spine thickness.
+	optionIndex := (max(pageCount, minOption) - minOption + optionStep - 1) / optionStep
+	thicknessStep := optionIndex / 2
 	widthMM := 9 + 1.5*float64(thicknessStep)
 	maxTextHeightMM := [...]float64{2, 2.4, 2.6, 2.8, 3.2, 3.6, 3.6, 3.6, 4.8, 4.8, 6, 6, 6, 7.2}
 	return SpineParameters{WidthMM: widthMM, TextWidthMM: widthMM, MaxTextHeightMM: maxTextHeightMM[thicknessStep]}, true
