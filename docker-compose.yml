@@ -1,0 +1,11 @@
+services:
+  photobook:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "${PHOTOBOOK_BIND_IP:-0.0.0.0}:${PHOTOBOOK_PORT:-4000}:4000"
+    volumes:
+      - photobook-data:/data
+
+volumes:
+  photobook-data:
