@@ -12,6 +12,7 @@ import (
 
 	"photobook/internal/covers"
 	"photobook/internal/photos"
+	"photobook/internal/presets"
 	"photobook/internal/printing"
 	"photobook/internal/projects"
 )
@@ -27,6 +28,7 @@ type coverPageData struct {
 	HasPhoto             bool
 	CanExportCover       bool
 	CoverIssue           string
+	PageCountIssue       string
 	PhotoEligible        bool
 	SpineTitleSuppressed bool
 	PanelHeightMM        float64
@@ -49,29 +51,32 @@ type coverPageData struct {
 }
 
 // coverContext loads the ready assignment, physical format, and saved cover settings.
-func (app *application) coverContext(w http.ResponseWriter, r *http.Request) (projects.Project, printing.BookFormat, covers.Cover, bool) {
+func (app *application) coverContext(w http.ResponseWriter, r *http.Request) (projects.Project, printing.BookFormat, covers.Cover, presets.SpineResolution, bool) {
 	project, book, format, ok := app.layoutBook(w, r)
 	if !ok {
-		return project, format, covers.Cover{}, false
+		return project, format, covers.Cover{}, presets.SpineResolution{}, false
+	}
+	spine, err := app.presets.SpineForPageCount(format, len(book.Pages))
+	if err != nil {
+		app.serverError(w, r, err)
+		return project, format, covers.Cover{}, spine, false
 	}
 	cover, err := app.covers.Get(project.ID, project.Name)
 	if err != nil {
 		app.serverError(w, r, err)
-		return project, format, cover, false
+		return project, format, cover, spine, false
 	}
-	if format.Slug == printing.CEWEXLSlug {
-		spine, supported := printing.CEWEXLSpine(len(book.Pages))
-		format.Parameters.Cover.Spine = spine
-		cover.SpineWidthMM = sql.NullFloat64{Float64: spine.WidthMM, Valid: supported}
-	} else if spineWidth := format.ResolvedParameters().Cover.Spine.WidthMM; spineWidth > 0 {
-		cover.SpineWidthMM = sql.NullFloat64{Float64: spineWidth, Valid: true}
+	if spine.Derived || spine.Geometry.WidthMM > 0 {
+		format.Parameters = format.ResolvedParameters()
+		format.Parameters.Cover.Spine = spine.Geometry
+		cover.SpineWidthMM = sql.NullFloat64{Float64: spine.Geometry.WidthMM, Valid: spine.Geometry.WidthMM > 0}
 	}
-	return project, format, cover, book.ReadyForLayout()
+	return project, format, cover, spine, true
 }
 
 // coverView presents the persisted cover controls and Typst preview.
 func (app *application) coverView(w http.ResponseWriter, r *http.Request) {
-	project, format, cover, ok := app.coverContext(w, r)
+	project, format, cover, spine, ok := app.coverContext(w, r)
 	if !ok {
 		return
 	}
@@ -94,8 +99,9 @@ func (app *application) coverView(w http.ResponseWriter, r *http.Request) {
 		Cover:                cover,
 		PanelHeightMM:        parameters.PanelHeightMM,
 		SafeVerticalMM:       parameters.Safe.Top + parameters.Safe.Bottom,
-		FixedSpineWidth:      parameters.Spine.WidthMM > 0 || format.Slug == printing.CEWEXLSlug,
-		DerivedSpineWidth:    format.Slug == printing.CEWEXLSlug,
+		FixedSpineWidth:      parameters.Spine.WidthMM > 0 || spine.Derived,
+		DerivedSpineWidth:    spine.Derived,
+		PageCountIssue:       spine.PageCountIssue,
 		SpineTitleSizePT:     spineTitleSizePT,
 		TitleYPercent:        ratioPercent(cover.Reveal.TitleYRatio),
 		TitleSizePT:          int(math.Round(cover.Reveal.TitleSizePT)),
@@ -124,7 +130,7 @@ func (app *application) coverView(w http.ResponseWriter, r *http.Request) {
 		data.HasPhoto = true
 		data.PhotoEligible = covers.PhotoEligible(parameters.PanelWidthMM, parameters.PanelHeightMM, data.Photo.Width, data.Photo.Height)
 	}
-	data.CoverIssue = coverIssue(format, cover, data.HasPhoto, data.PhotoEligible)
+	data.CoverIssue = coverIssue(cover, data.HasPhoto, data.PhotoEligible, spine.PageCountIssue)
 	data.CanExportCover = data.CoverIssue == ""
 	if cover.SpineWidthMM.Valid {
 		data.SpineTitleSuppressed = cover.Title != "" && !printing.SpineTitleVisible(cover.Title, format, cover.SpineWidthMM.Float64)
@@ -135,7 +141,7 @@ func (app *application) coverView(w http.ResponseWriter, r *http.Request) {
 
 // coverSave validates and autosaves independently editable cover settings.
 func (app *application) coverSave(w http.ResponseWriter, r *http.Request) {
-	project, format, _, ok := app.coverContext(w, r)
+	project, format, _, spine, ok := app.coverContext(w, r)
 	if !ok {
 		return
 	}
@@ -149,8 +155,8 @@ func (app *application) coverSave(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var spineWidth sql.NullFloat64
-	if format.Slug != printing.CEWEXLSlug {
-		if fixedSpineWidth := format.ResolvedParameters().Cover.Spine.WidthMM; fixedSpineWidth > 0 {
+	if !spine.Derived {
+		if fixedSpineWidth := spine.Geometry.WidthMM; fixedSpineWidth > 0 {
 			spineWidth = sql.NullFloat64{Float64: fixedSpineWidth, Valid: true}
 		} else {
 			var err error
@@ -263,7 +269,7 @@ func ratioPercent(value float64) int {
 }
 
 // coverIssue reports the first saved-cover constraint blocking rendering.
-func coverIssue(format printing.BookFormat, cover covers.Cover, hasPhoto, photoEligible bool) string {
+func coverIssue(cover covers.Cover, hasPhoto, photoEligible bool, pageCountIssue string) string {
 	if cover.Style == covers.StylePhotoReveal && !hasPhoto {
 		return "Photo Reveal requires a cover photo. Choose one in Import."
 	}
@@ -273,10 +279,10 @@ func coverIssue(format printing.BookFormat, cover covers.Cover, hasPhoto, photoE
 	if cover.Style == covers.StylePhotoReveal && cover.Title == "" {
 		return "Photo Reveal requires a title."
 	}
+	if pageCountIssue != "" {
+		return pageCountIssue
+	}
 	if !cover.SpineWidthMM.Valid {
-		if format.Slug == printing.CEWEXLSlug {
-			return printing.CEWEXLPageCountHelp
-		}
 		return "Enter the printer's spine width to generate the wraparound preview."
 	}
 	return ""
@@ -284,7 +290,7 @@ func coverIssue(format printing.BookFormat, cover covers.Cover, hasPhoto, photoE
 
 // coverPreview renders saved settings with trim, fold, and safe-area guides.
 func (app *application) coverPreview(w http.ResponseWriter, r *http.Request) {
-	project, format, cover, ok := app.coverContext(w, r)
+	project, format, cover, spine, ok := app.coverContext(w, r)
 	if !ok {
 		return
 	}
@@ -293,7 +299,7 @@ func (app *application) coverPreview(w http.ResponseWriter, r *http.Request) {
 		app.serverError(w, r, err)
 		return
 	}
-	if issue := coverIssue(format, cover, hasPhoto, eligible); issue != "" {
+	if issue := coverIssue(cover, hasPhoto, eligible, spine.PageCountIssue); issue != "" {
 		http.Error(w, issue, http.StatusUnprocessableEntity)
 		return
 	}
@@ -313,7 +319,7 @@ func (app *application) coverPreview(w http.ResponseWriter, r *http.Request) {
 
 // coverExport renders saved settings as a clean, full-resolution cover PDF.
 func (app *application) coverExport(w http.ResponseWriter, r *http.Request) {
-	project, format, cover, ok := app.coverContext(w, r)
+	project, format, cover, spine, ok := app.coverContext(w, r)
 	if !ok {
 		return
 	}
@@ -322,7 +328,7 @@ func (app *application) coverExport(w http.ResponseWriter, r *http.Request) {
 		app.serverError(w, r, err)
 		return
 	}
-	if issue := coverIssue(format, cover, hasPhoto, eligible); issue != "" {
+	if issue := coverIssue(cover, hasPhoto, eligible, spine.PageCountIssue); issue != "" {
 		http.Error(w, issue, http.StatusUnprocessableEntity)
 		return
 	}

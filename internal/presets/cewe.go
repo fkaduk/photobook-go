@@ -1,6 +1,7 @@
 package presets
 
 import (
+	"errors"
 	"fmt"
 	"strconv"
 
@@ -63,18 +64,25 @@ func (provider *CEWE) Combinations() []Combination {
 	return combinations
 }
 
+// ResolveSpine looks up spine geometry using the book's actual page count, not the setup selection's sample count.
+func (provider *CEWE) ResolveSpine(values map[string]string, pageCount int) (printing.SpineParameters, error) {
+	spine, err := provider.catalog.SpineForSelection(ceweSelection(values, pageCount))
+	if errors.Is(err, cewe.ErrUnsupportedPageCount) {
+		return printing.SpineParameters{}, ErrUnsupportedPageCount
+	}
+	if err != nil {
+		return printing.SpineParameters{}, err
+	}
+	return mapSpine(spine), nil
+}
+
 // Resolve calculates generic parameters from the four CEWE input values.
 func (provider *CEWE) Resolve(values map[string]string) (printing.FormatParameters, error) {
 	pages, err := strconv.Atoi(values["pages"])
 	if err != nil || pages < 1 {
 		return printing.FormatParameters{}, fmt.Errorf("CEWE page count %q is invalid", values["pages"])
 	}
-	parameters, err := provider.catalog.CreateParameters(cewe.Selection{
-		Binding:   cewe.Binding(values["binding"]),
-		Paper:     cewe.Paper(values["paper"]),
-		Format:    cewe.Format(values["format"]),
-		PageCount: pages,
-	})
+	parameters, err := provider.catalog.CreateParameters(ceweSelection(values, pages))
 	if err != nil {
 		return printing.FormatParameters{}, err
 	}
@@ -92,12 +100,8 @@ func (provider *CEWE) Resolve(values map[string]string) (printing.FormatParamete
 			PanelHeightMM: parameters.Cover.PanelHeightMM,
 			Bleed:         mapEdges(parameters.Cover.Page.Bleed.Top, parameters.Cover.Page.Bleed.Bottom, parameters.Cover.Page.Bleed.Inside, parameters.Cover.Page.Bleed.Outside),
 			Safe:          mapEdges(parameters.Cover.Page.Safe.Top, parameters.Cover.Page.Safe.Bottom, parameters.Cover.Page.Safe.Inside, parameters.Cover.Page.Safe.Outside),
-			Spine: printing.SpineParameters{
-				WidthMM:         parameters.Cover.Spine.WidthMM,
-				TextWidthMM:     parameters.Cover.Spine.TextWidthMM,
-				MaxTextHeightMM: parameters.Cover.Spine.MaxTextHeightMM,
-			},
-			HingeWidthMM: parameters.Cover.HingeWidthMM,
+			Spine:         mapSpine(parameters.Cover.Spine),
+			HingeWidthMM:  parameters.Cover.HingeWidthMM,
 		},
 	}
 	if parameters.Cover.Barcode != nil {
@@ -113,6 +117,23 @@ func (provider *CEWE) Resolve(values map[string]string) (printing.FormatParamete
 		return printing.FormatParameters{}, fmt.Errorf("map CEWE parameters: %w", err)
 	}
 	return result, nil
+}
+
+// ceweSelection combines the saved product attributes with the requested page count.
+func ceweSelection(values map[string]string, pageCount int) cewe.Selection {
+	return cewe.Selection{
+		Binding:   cewe.Binding(values["binding"]),
+		Paper:     cewe.Paper(values["paper"]),
+		Format:    cewe.Format(values["format"]),
+		PageCount: pageCount,
+	}
+}
+
+// mapSpine converts CEWE geometry to the application print contract.
+func mapSpine(spine cewe.SpineParameters) printing.SpineParameters {
+	return printing.SpineParameters{
+		WidthMM: spine.WidthMM, TextWidthMM: spine.TextWidthMM, MaxTextHeightMM: spine.MaxTextHeightMM,
+	}
 }
 
 func mapEdges(top, bottom, inside, outside float64) printing.Edges {

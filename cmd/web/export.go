@@ -1,7 +1,6 @@
 package main
 
 import (
-	"fmt"
 	"mime"
 	"net/http"
 
@@ -29,22 +28,17 @@ func (app *application) bookExport(w http.ResponseWriter, r *http.Request) {
 		app.serverError(w, r, err)
 		return
 	}
-	if format.Slug == printing.CEWEXLSlug {
-		if _, supported := printing.CEWEXLSpine(len(book.Pages)); !supported {
-			http.Error(w, printing.CEWEXLPageCountHelp, http.StatusUnprocessableEntity)
-			return
-		}
+	spine, err := app.presets.SpineForPageCount(format, len(book.Pages))
+	if err != nil {
+		app.serverError(w, r, err)
+		return
 	}
-	parameters := format.ResolvedParameters()
-	if parameters.RequiredPageCount > 0 && len(book.Pages) != parameters.RequiredPageCount {
-		http.Error(
-			w,
-			fmt.Sprintf("This format requires exactly %d interior pages; the book currently has %d.", parameters.RequiredPageCount, len(book.Pages)),
-			http.StatusUnprocessableEntity,
-		)
+	if spine.PageCountIssue != "" {
+		http.Error(w, spine.PageCountIssue, http.StatusUnprocessableEntity)
 		return
 	}
 
+	parameters := format.ResolvedParameters()
 	pages := make([]printing.BookPage, 0, len(book.Pages))
 	for _, page := range book.Pages {
 		fingerprint := layouts.Fingerprint(parameters.Content.WidthMM, parameters.Content.HeightMM, page.Photos)

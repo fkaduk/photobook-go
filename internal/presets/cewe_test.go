@@ -213,6 +213,58 @@ func TestBuiltInCEWEXLMatchesCatalog(t *testing.T) {
 	}
 }
 
+// TestSpineForPageCountUsesSelectedProfile verifies both product and book page count affect the spine.
+func TestSpineForPageCountUsesSelectedProfile(t *testing.T) {
+	registry, err := NewRegistry(loadCEWEFixtureProvider(t))
+	if err != nil {
+		t.Fatal(err)
+	}
+	xl := printing.BookFormat{
+		Name: "CEWE XL Premium Matte", PresetProvider: "cewe",
+		PresetSelection: []byte(`{"binding":"hardcover","paper":"fotopaper-matte","format":"large_square","pages":"30"}`),
+	}
+	square := printing.BookFormat{
+		Name: "CEWE Square Digital Print", PresetProvider: "cewe",
+		PresetSelection: []byte(`{"binding":"hardcover","paper":"paper_def","format":"square","pages":"30"}`),
+	}
+	for _, test := range []struct {
+		profile      printing.BookFormat
+		pages        int
+		widthMM      float64
+		textHeightMM float64
+	}{
+		{profile: xl, pages: 30, widthMM: 9, textHeightMM: 2},
+		{profile: xl, pages: 34, widthMM: 10.5, textHeightMM: 2.4},
+		{profile: square, pages: 34, widthMM: 7, textHeightMM: 1},
+	} {
+		result, err := registry.SpineForPageCount(test.profile, test.pages)
+		want := printing.SpineParameters{WidthMM: test.widthMM, TextWidthMM: test.widthMM, MaxTextHeightMM: test.textHeightMM}
+		if err != nil || !result.Derived || result.PageCountIssue != "" || result.Geometry != want {
+			t.Errorf("%s, %d pages: got %+v, %v; want derived spine %+v", test.profile.Name, test.pages, result, err, want)
+		}
+	}
+	result, err := registry.SpineForPageCount(xl, 32)
+	if err != nil || !result.Derived || result.PageCountIssue == "" || result.Geometry.WidthMM != 0 {
+		t.Fatalf("unsupported page count got %+v, %v; want an issue and no spine width", result, err)
+	}
+}
+
+// TestSpineWithoutCatalog retains the saved width and page count for a fixed print contract.
+func TestSpineWithoutCatalog(t *testing.T) {
+	var registry *Registry
+	format := printing.BookFormat{Name: "Saved profile", PresetProvider: "cewe", Parameters: printing.DefaultFormatParameters(290, 290)}
+	format.Parameters.RequiredPageCount = 30
+	format.Parameters.Cover.Spine.WidthMM = 9
+	result, err := registry.SpineForPageCount(format, 30)
+	if err != nil || result.Derived || result.Geometry.WidthMM != 9 || result.PageCountIssue != "" {
+		t.Fatalf("saved spine got %+v, %v; want fixed width of 9 mm", result, err)
+	}
+	result, err = registry.SpineForPageCount(format, 34)
+	if err != nil || result.PageCountIssue == "" {
+		t.Fatalf("wrong page count got %+v, %v; want an issue", result, err)
+	}
+}
+
 // TestCEWEPDFIncludesDocumentBleed checks the rendered canvas, not PDF/X conformance.
 func TestCEWEPDFIncludesDocumentBleed(t *testing.T) {
 	typst, err := exec.LookPath("typst")

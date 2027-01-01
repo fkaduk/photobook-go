@@ -39,6 +39,7 @@
       return "Choose a cover photo whose aspect ratio is within 15% of the book.";
     if (style.value === "photo-reveal" && !title.value.trim())
       return "Photo Reveal requires a title.";
+    if (form.dataset.pageCountIssue) return form.dataset.pageCountIssue;
     if (!spineWidth.value)
       return "Enter the printer's spine width to generate the wraparound preview.";
     return "";

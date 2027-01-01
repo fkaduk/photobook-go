@@ -253,6 +253,19 @@ func (catalog *Catalog) Products() []Product {
 	return products
 }
 
+// ErrUnsupportedPageCount indicates that the selected product has no spine for the requested pages.
+var ErrUnsupportedPageCount = errors.New("unsupported CEWE page count")
+
+// SpineForSelection looks up the product's spine without loading interior or cover templates.
+func (catalog *Catalog) SpineForSelection(selection Selection) (SpineParameters, error) {
+	albumID, err := catalog.resolveSelection(selection)
+	if err != nil {
+		return SpineParameters{}, err
+	}
+	spine, _ := catalog.products[albumID].spine(selection.PageCount) // resolveSelection checked this count.
+	return spine.parameters(), nil
+}
+
 // CreateParameters reproduces the Template Creator's selection and geometry calculations.
 func (catalog *Catalog) CreateParameters(selection Selection) (TemplateParameters, error) {
 	albumID, err := catalog.resolveSelection(selection)
@@ -294,6 +307,7 @@ func (catalog *Catalog) createParameters(albumID string, selection Selection) (T
 	if photoPaper {
 		contentTemplate.Page.Safe.Inside = 0
 	}
+	spineParameters := spine.parameters()
 	spineWidthMM := spine.Width / xmlUnitsPerMM
 	coverWidthMM := coverTemplate.Page.WidthMM + spineWidthMM - coverTemplate.BaselineSpineMM
 	panelWidthMM := (coverWidthMM - spineWidthMM) / 2
@@ -321,14 +335,10 @@ func (catalog *Catalog) createParameters(albumID string, selection Selection) (T
 			Page:          coverTemplate.Page,
 			PanelWidthMM:  panelWidthMM,
 			PanelHeightMM: coverTemplate.Page.HeightMM,
-			Spine: SpineParameters{
-				WidthMM:         spineWidthMM,
-				TextWidthMM:     spine.TextWidth / xmlUnitsPerMM,
-				MaxTextHeightMM: spine.MaxFontHeight / xmlUnitsPerMM,
-			},
-			HingeWidthMM: coverTemplate.HingeWidthMM,
-			BackSafe:     backSafe,
-			FrontSafe:    frontSafe,
+			Spine:         spineParameters,
+			HingeWidthMM:  coverTemplate.HingeWidthMM,
+			BackSafe:      backSafe,
+			FrontSafe:     frontSafe,
 		},
 	}
 	parameters.Cover.Page.WidthMM = coverWidthMM
@@ -351,9 +361,6 @@ func normalizeTemplateParameters(parameters *TemplateParameters) {
 	parameters.Cover.Page = normalizedPageSpec(parameters.Cover.Page)
 	parameters.Cover.PanelWidthMM = roundMM(parameters.Cover.PanelWidthMM)
 	parameters.Cover.PanelHeightMM = roundMM(parameters.Cover.PanelHeightMM)
-	parameters.Cover.Spine.WidthMM = roundMM(parameters.Cover.Spine.WidthMM)
-	parameters.Cover.Spine.TextWidthMM = roundMM(parameters.Cover.Spine.TextWidthMM)
-	parameters.Cover.Spine.MaxTextHeightMM = roundMM(parameters.Cover.Spine.MaxTextHeightMM)
 	parameters.Cover.HingeWidthMM = roundMM(parameters.Cover.HingeWidthMM)
 	parameters.Cover.BackSafe = normalizedRect(parameters.Cover.BackSafe)
 	parameters.Cover.FrontSafe = normalizedRect(parameters.Cover.FrontSafe)
@@ -417,8 +424,8 @@ func (catalog *Catalog) resolveSelection(selection Selection) (string, error) {
 	}
 	if _, ok := catalog.products[albumID].spine(selection.PageCount); !ok {
 		return "", fmt.Errorf(
-			"CEWE product %q does not support %d pages for binding %q, paper %q, and format %q",
-			albumID,
+			"%w: CEWE product %q does not support %d pages for binding %q, paper %q, and format %q",
+			ErrUnsupportedPageCount, albumID,
 			selection.PageCount,
 			selection.Binding,
 			selection.Paper,
@@ -451,6 +458,15 @@ func (catalog *Catalog) baselineSpine(templateName string) (float64, bool) {
 		}
 	}
 	return 0, false
+}
+
+// parameters converts catalog spine units to normalized millimetres.
+func (spine spineXML) parameters() SpineParameters {
+	return SpineParameters{
+		WidthMM:         roundMM(spine.Width / xmlUnitsPerMM),
+		TextWidthMM:     roundMM(spine.TextWidth / xmlUnitsPerMM),
+		MaxTextHeightMM: roundMM(spine.MaxFontHeight / xmlUnitsPerMM),
+	}
 }
 
 func (product productXML) spine(pageCount int) (spineXML, bool) {

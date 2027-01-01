@@ -4,7 +4,7 @@
 	<section class="card card-pad cover-controls">
 		<h1>Finish the cover</h1>
 		<p class="cover-intro">The preview uses the selected format's production bleed, folds, and safety areas.</p>
-		<form id="cover-form" method="post" action="/projects/{{ .ProjectID }}/cover" data-panel-height="{{ .PanelHeightMM }}" data-safe-vertical="{{ .SafeVerticalMM }}" data-spine-title-size="{{ .SpineTitleSizePT }}" data-has-photo="{{ .HasPhoto }}" data-photo-eligible="{{ .PhotoEligible }}">
+		<form id="cover-form" method="post" action="/projects/{{ .ProjectID }}/cover" data-panel-height="{{ .PanelHeightMM }}" data-safe-vertical="{{ .SafeVerticalMM }}" data-spine-title-size="{{ .SpineTitleSizePT }}" data-page-count-issue="{{ .PageCountIssue }}" data-has-photo="{{ .HasPhoto }}" data-photo-eligible="{{ .PhotoEligible }}">
 			<div class="field">
 				<label for="cover-style">Cover style</label>
 				<select id="cover-style" name="style">
