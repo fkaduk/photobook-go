@@ -56,6 +56,7 @@ func (app *application) bookExport(w http.ResponseWriter, r *http.Request) {
 		if exists {
 			candidate = saved
 		}
+		candidate, _ = layouts.FitSinglePhotoForPrint(candidate, page.Photos)
 		images := make(map[int][]byte, len(page.Photos))
 		for _, photo := range page.Photos {
 			content, err := app.photos.FullResolution(project.ID, photo.ID)

@@ -81,13 +81,15 @@ func (r *stubCoverRenderer) RenderCover(_ context.Context, _ printing.BookFormat
 
 type stubLayoutPreviewer struct {
 	Calls     int
+	Preview   layouts.Candidate
 	BookPages []printing.BookPage
 	BookErr   error
 }
 
 // RenderLayout records compilation requests without requiring Typst in handler unit tests.
-func (p *stubLayoutPreviewer) RenderLayout(_ context.Context, _ printing.BookFormat, _ layouts.Candidate, _ map[int][]byte) ([]byte, error) {
+func (p *stubLayoutPreviewer) RenderLayout(_ context.Context, _ printing.BookFormat, candidate layouts.Candidate, _ map[int][]byte) ([]byte, error) {
 	p.Calls++
+	p.Preview = candidate
 	return []byte(`<svg xmlns="http://www.w3.org/2000/svg"></svg>`), nil
 }
 

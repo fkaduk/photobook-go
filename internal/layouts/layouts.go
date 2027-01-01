@@ -16,6 +16,7 @@ import (
 const MarginMM = 10.0
 const GapMM = 4.0
 const CandidateCount = 8
+const TargetPrintPPI = 300
 
 var ErrStaleSelection = errors.New("the page changed; review its new layout options")
 
@@ -31,6 +32,33 @@ type Candidate struct {
 }
 
 type Store struct{ DB *sql.DB }
+
+// PrintPPI reports the resolution when the edited photo fits inside the placement without cropping.
+func (placement Placement) PrintPPI(photo photos.Photo) float64 {
+	return 25.4 * max(float64(photo.Width)/placement.WidthMM, float64(photo.Height)/placement.HeightMM)
+}
+
+// FitSinglePhotoForPrint shrinks a lone low-resolution photo around its existing center.
+// Apply it at render time so saved choices and layouts with multiple photos remain unchanged.
+func FitSinglePhotoForPrint(candidate Candidate, pagePhotos []photos.Photo) (Candidate, bool) {
+	if len(pagePhotos) != 1 || len(candidate.Placements) != 1 {
+		return candidate, false
+	}
+	photo, placement := pagePhotos[0], candidate.Placements[0]
+	if photo.ID != placement.PhotoID || photo.Width <= 0 || photo.Height <= 0 || placement.WidthMM <= 0 || placement.HeightMM <= 0 {
+		return candidate, false
+	}
+	scale := placement.PrintPPI(photo) / TargetPrintPPI
+	if scale >= 1 {
+		return candidate, false
+	}
+	width, height := placement.WidthMM*scale, placement.HeightMM*scale
+	placement.XMM += (placement.WidthMM - width) / 2
+	placement.YMM += (placement.HeightMM - height) / 2
+	placement.WidthMM, placement.HeightMM = width, height
+	candidate.Placements = []Placement{placement}
+	return candidate, true
+}
 
 // Fingerprint identifies all inputs that influence the candidate geometry.
 func Fingerprint(widthMM, heightMM float64, pagePhotos []photos.Photo) string {

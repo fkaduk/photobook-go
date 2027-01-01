@@ -41,6 +41,7 @@ type layoutPageData struct {
 	Options            []layoutOption
 	Fingerprint        string
 	ResolutionWarnings []string
+	PhotoReducedToFit  bool
 	CanProceedToLayout bool
 }
 
@@ -117,7 +118,10 @@ func (app *application) renderLayouts(w http.ResponseWriter, r *http.Request) {
 		if hasSaved {
 			selectedCandidate = saved
 		}
-		data.ResolutionWarnings = printResolutionWarnings(page.Photos, selectedCandidate)
+		_, data.PhotoReducedToFit = layouts.FitSinglePhotoForPrint(selectedCandidate, page.Photos)
+		if !data.PhotoReducedToFit {
+			data.ResolutionWarnings = printResolutionWarnings(page.Photos, selectedCandidate)
+		}
 		selectedPreviewURL := preview.PreviewURL
 		for i, candidate := range candidates {
 			selected := i == 0 && !hasSaved || hasSaved && saved.Number == candidate.Number
@@ -163,9 +167,8 @@ func printResolutionWarnings(pagePhotos []photos.Photo, candidate layouts.Candid
 		if !ok || placement.WidthMM <= 0 || placement.HeightMM <= 0 {
 			continue
 		}
-		// Typst uses contain, so the limiting dimension determines the printed scale.
-		ppi := 25.4 * max(float64(photo.Width)/placement.WidthMM, float64(photo.Height)/placement.HeightMM)
-		if ppi < 300 {
+		ppi := placement.PrintPPI(photo)
+		if ppi < layouts.TargetPrintPPI {
 			warnings = append(warnings, fmt.Sprintf("%s: %d ppi", photo.Filename, int(ppi)))
 		}
 	}
@@ -269,6 +272,7 @@ func (app *application) layoutPreview(w http.ResponseWriter, r *http.Request) {
 				candidate = saved
 			}
 		}
+		candidate, _ = layouts.FitSinglePhotoForPrint(candidate, page.Photos)
 		images := map[int][]byte{}
 		for _, photo := range page.Photos {
 			content, err := app.photos.Thumbnail(project.ID, photo.ID)

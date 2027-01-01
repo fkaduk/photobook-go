@@ -8,6 +8,29 @@ import (
 	"photobook/internal/photos"
 )
 
+// TestFitSinglePhotoForPrint keeps a low-resolution photo centered without enlarging other photos.
+func TestFitSinglePhotoForPrint(t *testing.T) {
+	placement := Placement{PhotoID: 1, XMM: 10, YMM: 20, WidthMM: 100, HeightMM: 50}
+	candidate := Candidate{Number: 3, Placements: []Placement{placement}}
+	low := photos.Photo{ID: 1, Width: 600, Height: 300}
+	high := photos.Photo{ID: 1, Width: 2400, Height: 1200}
+	fitted, reduced := FitSinglePhotoForPrint(candidate, []photos.Photo{low})
+	if !reduced || fitted.Number != 3 || candidate.Placements[0] != placement {
+		t.Fatalf("expected a reduced copy of the selected candidate, got %+v; original %+v", fitted, candidate)
+	}
+	got := fitted.Placements[0]
+	if math.Abs(got.WidthMM-50.8) > 1e-8 || math.Abs(got.HeightMM-25.4) > 1e-8 ||
+		math.Abs(got.XMM+got.WidthMM/2-60) > 1e-8 || math.Abs(got.YMM+got.HeightMM/2-45) > 1e-8 {
+		t.Fatalf("expected 50.8 × 25.4 mm centered at (60, 45), got %+v", got)
+	}
+	for _, pagePhotos := range [][]photos.Photo{{high}, {low, {ID: 2, Width: 600, Height: 300}}, nil} {
+		unchanged, reduced := FitSinglePhotoForPrint(candidate, pagePhotos)
+		if reduced || !reflect.DeepEqual(unchanged, candidate) {
+			t.Fatalf("unexpected size change for page photos %+v: %+v", pagePhotos, unchanged)
+		}
+	}
+}
+
 // TestGeneratedGeometry verifies all options preserve identity, aspect ratios and printable bounds.
 func TestGeneratedGeometry(t *testing.T) {
 	for _, count := range []int{0, 1, 2, 3, 5, 8, 20} {
