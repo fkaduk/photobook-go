@@ -6,7 +6,6 @@ import (
 	"database/sql"
 	"errors"
 	"fmt"
-	"image"
 	_ "image/jpeg"
 	"image/png"
 	"os"
@@ -25,9 +24,11 @@ type Photo struct {
 	Filename, StorageKey, SHA256Digest, Format string
 	Size                                       int64
 	Width, Height, Orientation                 int
+	OriginalWidth, OriginalHeight              int
 	Captured                                   string
 	Favorite, Excluded, Cover                  bool
 	Latitude, Longitude                        sql.NullFloat64
+	editRecipe                                 []byte
 }
 
 type Store struct {
@@ -37,7 +38,7 @@ type Store struct {
 
 // List returns metadata ordered by camera capture time, with unknown dates last.
 func (s *Store) List(projectID int) ([]Photo, error) {
-	rows, err := s.DB.Query(`SELECT p.id, p.project_id, p.filename, p.storage_key, p.hash, p.format, p.size, p.width, p.height, p.orientation, coalesce(p.captured, ''), p.favorite, p.excluded, c.photo_id IS NOT NULL, p.latitude, p.longitude FROM photos p LEFT JOIN book_covers c ON c.project_id=p.project_id AND c.photo_id=p.id WHERE p.project_id = ? ORDER BY p.captured IS NULL, p.captured, p.id`, projectID)
+	rows, err := s.DB.Query(`SELECT p.id, p.project_id, p.filename, p.storage_key, p.hash, p.format, p.size, coalesce(e.width,p.width), coalesce(e.height,p.height), p.orientation, coalesce(p.captured, ''), p.favorite, p.excluded, c.photo_id IS NOT NULL, p.latitude, p.longitude FROM photos p LEFT JOIN book_covers c ON c.project_id=p.project_id AND c.photo_id=p.id LEFT JOIN photo_edits e ON e.photo_id=p.id WHERE p.project_id = ? ORDER BY p.captured IS NULL, p.captured, p.id`, projectID)
 	if err != nil {
 		return nil, err
 	}
@@ -70,7 +71,7 @@ func (s *Store) HasPhotos(projectID int) (bool, error) {
 // Get loads a photo only if it belongs to the requested project.
 func (s *Store) Get(projectID, photoID int) (Photo, error) {
 	var photo Photo
-	err := s.DB.QueryRow(`SELECT p.id, p.project_id, p.filename, p.storage_key, p.hash, p.format, p.size, p.width, p.height, p.orientation, coalesce(p.captured, ''), p.favorite, p.excluded, c.photo_id IS NOT NULL, p.latitude, p.longitude FROM photos p LEFT JOIN book_covers c ON c.project_id=p.project_id AND c.photo_id=p.id WHERE p.project_id=? AND p.id=?`, projectID, photoID).Scan(&photo.ID, &photo.ProjectID, &photo.Filename, &photo.StorageKey, &photo.SHA256Digest, &photo.Format, &photo.Size, &photo.Width, &photo.Height, &photo.Orientation, &photo.Captured, &photo.Favorite, &photo.Excluded, &photo.Cover, &photo.Latitude, &photo.Longitude)
+	err := s.DB.QueryRow(`SELECT p.id, p.project_id, p.filename, p.storage_key, p.hash, p.format, p.size, coalesce(e.width,p.width), coalesce(e.height,p.height), p.orientation, coalesce(p.captured, ''), p.favorite, p.excluded, c.photo_id IS NOT NULL, p.latitude, p.longitude, e.recipe, p.width, p.height FROM photos p LEFT JOIN book_covers c ON c.project_id=p.project_id AND c.photo_id=p.id LEFT JOIN photo_edits e ON e.photo_id=p.id WHERE p.project_id=? AND p.id=?`, projectID, photoID).Scan(&photo.ID, &photo.ProjectID, &photo.Filename, &photo.StorageKey, &photo.SHA256Digest, &photo.Format, &photo.Size, &photo.Width, &photo.Height, &photo.Orientation, &photo.Captured, &photo.Favorite, &photo.Excluded, &photo.Cover, &photo.Latitude, &photo.Longitude, &photo.editRecipe, &photo.OriginalWidth, &photo.OriginalHeight)
 	if errors.Is(err, sql.ErrNoRows) {
 		return Photo{}, ErrNoRecord
 	}
@@ -124,6 +125,32 @@ func (s *Store) SetFlag(projectID, photoID int, flagName string, isEnabled bool)
 // Thumbnail returns preview bytes only if the photo belongs to the requested project.
 func (s *Store) Thumbnail(projectID, photoID int) ([]byte, error) {
 	var content []byte
+	var photo Photo
+	err := s.DB.QueryRow(`SELECT coalesce(e.thumbnail,t.content),e.recipe,p.storage_key,p.orientation FROM photo_thumbnails t JOIN photos p ON p.id=t.photo_id LEFT JOIN photo_edits e ON e.photo_id=p.id WHERE p.project_id=? AND p.id=?`, projectID, photoID).Scan(&content, &photo.editRecipe, &photo.StorageKey, &photo.Orientation)
+	if errors.Is(err, sql.ErrNoRows) {
+		return nil, ErrNoRecord
+	}
+	if err != nil {
+		return nil, err
+	}
+	// Local previews from the earlier editor can contain color adjustments that are no longer rendered.
+	if bytes.Contains(photo.editRecipe, []byte(`"Tone":`)) {
+		edit, err := decodeEdit(photo.editRecipe)
+		if err != nil {
+			return nil, err
+		}
+		original, err := s.openOrientedOriginal(photo)
+		if err != nil {
+			return nil, err
+		}
+		return thumbnailPNG(applyEdit(original, edit))
+	}
+	return content, nil
+}
+
+// OriginalThumbnail ignores edits so the editor can frame the complete camera-oriented photo.
+func (s *Store) OriginalThumbnail(projectID, photoID int) ([]byte, error) {
+	var content []byte
 	err := s.DB.QueryRow(`SELECT t.content FROM photo_thumbnails t JOIN photos p ON p.id=t.photo_id WHERE p.project_id=? AND p.id=?`, projectID, photoID).Scan(&content)
 	if errors.Is(err, sql.ErrNoRows) {
 		return nil, ErrNoRecord
@@ -131,26 +158,23 @@ func (s *Store) Thumbnail(projectID, photoID int) ([]byte, error) {
 	return content, err
 }
 
-// FullResolution returns visibly oriented PNG data for an owned original photo.
+// FullResolution applies the saved recipe to a project-owned original and returns PNG data.
 func (s *Store) FullResolution(projectID, photoID int) ([]byte, error) {
 	photo, err := s.Get(projectID, photoID)
 	if err != nil {
 		return nil, err
 	}
-	file, err := os.Open(filepath.Join(s.PhotoStorageDirectory, photo.StorageKey, "original"))
+	edit, err := decodeEdit(photo.editRecipe)
 	if err != nil {
-		return nil, fmt.Errorf("open original photo: %w", err)
+		return nil, err
 	}
-	decoded, _, decodeErr := image.Decode(file)
-	if err := file.Close(); err != nil {
-		return nil, errors.Join(decodeErr, err)
-	}
-	if decodeErr != nil {
-		return nil, fmt.Errorf("decode original photo: %w", decodeErr)
+	original, err := s.openOrientedOriginal(photo)
+	if err != nil {
+		return nil, err
 	}
 	var content bytes.Buffer
-	if err := png.Encode(&content, orientedImage{decoded, photo.Orientation}); err != nil {
-		return nil, fmt.Errorf("orient original photo: %w", err)
+	if err := png.Encode(&content, applyEdit(original, edit)); err != nil {
+		return nil, fmt.Errorf("encode photo for print: %w", err)
 	}
 	return content.Bytes(), nil
 }

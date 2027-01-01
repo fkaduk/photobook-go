@@ -33,6 +33,7 @@ module.exports = defineConfig({
       name: "import-chromium",
       testMatch: [
         "import.spec.js",
+        "edit.spec.js",
         "assign.spec.js",
         "layout.spec.js",
         "cover.spec.js",

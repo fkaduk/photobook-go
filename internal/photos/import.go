@@ -9,7 +9,6 @@ import (
 	"errors"
 	"image"
 	_ "image/jpeg"
-	"image/png"
 	"io"
 	"math"
 	"os"
@@ -19,7 +18,6 @@ import (
 
 	"github.com/mattn/go-sqlite3"
 	"github.com/rwcarlsen/goexif/exif"
-	"golang.org/x/image/draw"
 )
 
 // InvalidImageError distinguishes recoverable file rejection from storage failures.
@@ -79,22 +77,8 @@ func (s *Store) Import(projectID int, filename string, input io.Reader) (resultE
 	extractedMetadata := readPhotoMetadata(originalPath, imageFormat)
 	orientedPhoto := orientedImage{decodedImage, extractedMetadata.Orientation}
 	width, height := orientedPhoto.Bounds().Dx(), orientedPhoto.Bounds().Dy()
-	thumbnailWidth, thumbnailHeight := width, height
-	if thumbnailWidth > 480 || thumbnailHeight > 480 {
-		if thumbnailWidth >= thumbnailHeight {
-			thumbnailHeight = max(1, thumbnailHeight*480/thumbnailWidth)
-			thumbnailWidth = 480
-		} else {
-			thumbnailWidth = max(1, thumbnailWidth*480/thumbnailHeight)
-			thumbnailHeight = 480
-		}
-	}
-	// RGBA supports x/image's generic-source scaling path used by orientedImage.
-	// NRGBA selects an RGBA64 fast path that cannot handle this wrapper.
-	thumbnail := image.NewRGBA(image.Rect(0, 0, thumbnailWidth, thumbnailHeight))
-	draw.ApproxBiLinear.Scale(thumbnail, thumbnail.Bounds(), orientedPhoto, orientedPhoto.Bounds(), draw.Src, nil)
-	var encodedThumbnail bytes.Buffer
-	if err := png.Encode(&encodedThumbnail, thumbnail); err != nil {
+	thumbnail, err := thumbnailPNG(orientedPhoto)
+	if err != nil {
 		return err
 	}
 	var keyBytes [16]byte
@@ -131,7 +115,7 @@ func (s *Store) Import(projectID int, filename string, input io.Reader) (resultE
 	if err != nil {
 		return err
 	}
-	if _, err := tx.Exec(`INSERT INTO photo_thumbnails(photo_id,content) VALUES(?,?)`, photoID, encodedThumbnail.Bytes()); err != nil {
+	if _, err := tx.Exec(`INSERT INTO photo_thumbnails(photo_id,content) VALUES(?,?)`, photoID, thumbnail); err != nil {
 		return err
 	}
 	if err := tx.Commit(); err != nil {

@@ -17,7 +17,7 @@ test("selects persistent generated layouts using actual Typst previews", async (
     await page.goto(`${projectPath}/import`);
     await page.getByRole("button", { name: "Use demo photos" }).click();
     await expect(page.locator(".photo-row")).toHaveCount(20);
-    await page.getByRole("button", { name: "Assign →", exact: true }).click();
+    await page.getByRole("button", { name: /^4\s*Assign$/ }).click();
     await expect(page.locator(".book-page")).toHaveCount(5);
     firstPageID = await page
       .locator(".book-page")

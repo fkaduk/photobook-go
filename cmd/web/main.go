@@ -27,6 +27,7 @@ type workflowStep string
 const (
 	stepSetup  workflowStep = "setup"
 	stepImport workflowStep = "import"
+	stepEdit   workflowStep = "edit"
 	stepAssign workflowStep = "assign"
 	stepLayout workflowStep = "layout"
 	stepCover  workflowStep = "cover"

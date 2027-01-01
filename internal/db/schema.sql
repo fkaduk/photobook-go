@@ -72,6 +72,14 @@ CREATE TABLE IF NOT EXISTS photo_thumbnails (
     content  BLOB    NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS photo_edits (
+    photo_id  INTEGER PRIMARY KEY REFERENCES photos(id) ON DELETE CASCADE,
+    recipe    BLOB    NOT NULL,
+    width     INTEGER NOT NULL    CHECK (width > 0),
+    height    INTEGER NOT NULL    CHECK (height > 0),
+    thumbnail BLOB    NOT NULL
+);
+
 CREATE UNIQUE INDEX IF NOT EXISTS photo_project_identity ON photos (id, project_id);
 
 CREATE TABLE IF NOT EXISTS book_covers (

@@ -15,6 +15,21 @@ import (
 	"photobook/internal/photos"
 )
 
+// TestPrintResolutionWarnings uses fitted dimensions rather than the enclosing box.
+func TestPrintResolutionWarnings(t *testing.T) {
+	pagePhotos := []photos.Photo{
+		{ID: 1, Filename: "portrait.jpg", Width: 1000, Height: 3000},
+		{ID: 2, Filename: "cropped.jpg", Width: 500, Height: 500},
+	}
+	chosen := layouts.Candidate{Placements: []layouts.Placement{
+		{PhotoID: 1, WidthMM: 200, HeightMM: 100}, // Contain uses only 33.3 mm of the box's width.
+		{PhotoID: 2, WidthMM: 100, HeightMM: 100},
+	}}
+	if got := printResolutionWarnings(pagePhotos, chosen); !reflect.DeepEqual(got, []string{"cropped.jpg: 127 ppi"}) {
+		t.Fatalf("resolution warnings = %v", got)
+	}
+}
+
 // TestLayoutSelectionAndPreviewCache exercises persistence, ownership, cache reuse and stale submissions.
 func TestLayoutSelectionAndPreviewCache(t *testing.T) {
 	app := newTestApplication(t)

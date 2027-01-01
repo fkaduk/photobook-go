@@ -34,7 +34,7 @@ test("builds event pages once and persists manual assignments", async ({
     await expect(
       page.getByRole("button", { name: "Include Harbor-04.png", exact: true }),
     ).toHaveAttribute("aria-pressed", "false");
-    await page.getByRole("button", { name: "Assign →", exact: true }).click();
+    await page.getByRole("button", { name: /^4\s*Assign$/ }).click();
     await expect(page).toHaveURL(new RegExp(`${projectPath}/assign$`));
     await expect(page.locator('.workflow [aria-current="step"]')).toHaveCount(
       1,
@@ -176,7 +176,7 @@ test("builds event pages once and persists manual assignments", async ({
     await expect(
       page.getByRole("button", { name: "Include Beach-01.png", exact: true }),
     ).toHaveAttribute("aria-pressed", "true");
-    await page.getByRole("button", { name: "Assign →", exact: true }).click();
+    await page.getByRole("button", { name: /^4\s*Assign$/ }).click();
     await expect(page.locator(".tray-photo")).toHaveCount(1);
     await expect(
       page.getByRole("button", { name: "Layout →", exact: true }),
@@ -235,7 +235,7 @@ test("fully unassigned books rebuild on entry but remain editable during the cur
   });
 
   await test.step("Rebuild a fully unassigned book on reload", async () => {
-    await page.getByRole("button", { name: "Assign →", exact: true }).click();
+    await page.getByRole("button", { name: /^4\s*Assign$/ }).click();
     await expect(page.locator(".book-page")).toHaveCount(1);
     await page
       .getByRole("img", { name: "Beach-01.png", exact: true })
@@ -260,7 +260,7 @@ test("fully unassigned books rebuild on entry but remain editable during the cur
       .getByRole("navigation", { name: "Book creation progress" })
       .getByRole("link", { name: /Import/ })
       .click();
-    await page.getByRole("button", { name: "Assign →", exact: true }).click();
+    await page.getByRole("button", { name: /^4\s*Assign$/ }).click();
     await expect(page.locator(".book-page")).toHaveCount(1);
     await expect(page.locator(".tray-photo")).toHaveCount(0);
   });

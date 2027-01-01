@@ -201,7 +201,7 @@ func (s *Store) Save(projectID, pageID int, fingerprint string, widthMM, heightM
 	if err != nil {
 		return err
 	}
-	rows, err := tx.Query(`SELECT p.id,p.hash,p.width,p.height,p.favorite FROM photos p JOIN page_photos pp ON pp.photo_id=p.id AND pp.project_id=p.project_id WHERE pp.project_id=? AND pp.page_id=? AND p.excluded=0 ORDER BY p.captured IS NULL,p.captured,p.id`, projectID, pageID)
+	rows, err := tx.Query(`SELECT p.id,p.hash,coalesce(e.width,p.width),coalesce(e.height,p.height),p.favorite FROM photos p JOIN page_photos pp ON pp.photo_id=p.id AND pp.project_id=p.project_id LEFT JOIN photo_edits e ON e.photo_id=p.id WHERE pp.project_id=? AND pp.page_id=? AND p.excluded=0 ORDER BY p.captured IS NULL,p.captured,p.id`, projectID, pageID)
 	if err != nil {
 		return err
 	}

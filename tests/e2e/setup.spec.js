@@ -51,7 +51,7 @@ test("creates and renames a project from setup", async ({ page, request }) => {
           return { x: bounds.x + bounds.width / 2, y: bounds.y };
         }),
       );
-    expect(dots).toHaveLength(5);
+    expect(dots).toHaveLength(6);
     expect(
       Math.max(...dots.map((dot) => dot.y)) -
         Math.min(...dots.map((dot) => dot.y)),

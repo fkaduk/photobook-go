@@ -42,7 +42,9 @@ fmt-check:
 	node --check tests/e2e/assign.spec.js
 	node --check tests/e2e/layout.spec.js
 	node --check tests/e2e/cover.spec.js
+	node --check tests/e2e/edit.spec.js
 	node --check ui/static/js/import.js
+	node --check ui/static/js/edit.js
 	node --check ui/static/js/assign.js
 	node --check ui/static/js/layout.js
 	node --check ui/static/js/cover.js

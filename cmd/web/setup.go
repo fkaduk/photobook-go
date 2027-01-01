@@ -27,6 +27,7 @@ type setupPageData struct {
 	ProjectForm        setupForm
 	Formats            []printing.BookFormat
 	PresetProviders    []presets.Summary
+	HasPhotos          bool
 	HasIncludedPhotos  bool
 	CanProceedToLayout bool
 	PageCount          int
@@ -221,6 +222,14 @@ func (app *application) renderSetup(w http.ResponseWriter, r *http.Request, resp
 			return
 		}
 		pageData.HasIncludedPhotos = hasIncludedPhotos
+		pageData.HasPhotos = hasIncludedPhotos
+		if !hasIncludedPhotos {
+			pageData.HasPhotos, err = app.photos.HasPhotos(pageData.ProjectID)
+			if err != nil {
+				app.serverError(w, r, err)
+				return
+			}
+		}
 		book, err := app.assignments.LoadBook(pageData.ProjectID)
 		if err != nil {
 			app.serverError(w, r, err)

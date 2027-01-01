@@ -20,6 +20,7 @@ type importPageData struct {
 	Projects           []projects.Project
 	ActiveStep         workflowStep
 	Photos             []photos.Photo
+	HasPhotos          bool
 	HasIncludedPhotos  bool
 	CanProceedToLayout bool
 	PageCount          int
@@ -69,6 +70,7 @@ func (app *application) renderImport(w http.ResponseWriter, r *http.Request, res
 		Projects:           projectPickerItems,
 		ActiveStep:         stepImport,
 		Photos:             projectPhotos,
+		HasPhotos:          len(projectPhotos) > 0,
 		HasIncludedPhotos:  hasIncludedPhotos(projectPhotos),
 		CanProceedToLayout: book.ReadyForLayout(),
 		IsGalleryView:      r.URL.Query().Get("view") == "gallery",
@@ -320,5 +322,6 @@ func (app *application) photoThumbnail(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	w.Header().Set("Content-Type", "image/png")
+	w.Header().Set("Cache-Control", "no-cache")
 	http.ServeContent(w, r, "thumbnail.png", time.Time{}, bytes.NewReader(thumbnail))
 }

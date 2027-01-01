@@ -11,6 +11,7 @@ import (
 
 	"photobook/internal/assignments"
 	"photobook/internal/layouts"
+	"photobook/internal/photos"
 	"photobook/internal/printing"
 	"photobook/internal/projects"
 )
@@ -39,6 +40,7 @@ type layoutPageData struct {
 	SelectedPage       layoutPagePreview
 	Options            []layoutOption
 	Fingerprint        string
+	ResolutionWarnings []string
 	CanProceedToLayout bool
 }
 
@@ -111,6 +113,11 @@ func (app *application) renderLayouts(w http.ResponseWriter, r *http.Request) {
 			app.serverError(w, r, err)
 			return
 		}
+		selectedCandidate := candidates[0]
+		if hasSaved {
+			selectedCandidate = saved
+		}
+		data.ResolutionWarnings = printResolutionWarnings(page.Photos, selectedCandidate)
 		selectedPreviewURL := preview.PreviewURL
 		for i, candidate := range candidates {
 			selected := i == 0 && !hasSaved || hasSaved && saved.Number == candidate.Number
@@ -142,6 +149,27 @@ func (app *application) renderLayouts(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	app.render(w, r, http.StatusOK, "layout.html", data)
+}
+
+// printResolutionWarnings compares edited pixels with the actual fitted print size.
+func printResolutionWarnings(pagePhotos []photos.Photo, candidate layouts.Candidate) []string {
+	photosByID := make(map[int]photos.Photo, len(pagePhotos))
+	for _, photo := range pagePhotos {
+		photosByID[photo.ID] = photo
+	}
+	var warnings []string
+	for _, placement := range candidate.Placements {
+		photo, ok := photosByID[placement.PhotoID]
+		if !ok || placement.WidthMM <= 0 || placement.HeightMM <= 0 {
+			continue
+		}
+		// Typst uses contain, so the limiting dimension determines the printed scale.
+		ppi := 25.4 * max(float64(photo.Width)/placement.WidthMM, float64(photo.Height)/placement.HeightMM)
+		if ppi < 300 {
+			warnings = append(warnings, fmt.Sprintf("%s: %d ppi", photo.Filename, int(ppi)))
+		}
+	}
+	return warnings
 }
 
 // layoutSelect regenerates trusted geometry and rejects submissions from an older page state.

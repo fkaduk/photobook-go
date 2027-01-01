@@ -1,0 +1,65 @@
+{{ define "title" }}Photobook Go · {{ .ProjectName }} · Edit{{ end }}
+{{ define "main" }}
+<div class="edit-workspace">
+	<nav class="card edit-photo-strip" aria-label="Photos to edit">
+		{{ range .Photos }}
+			<a href="/projects/{{ $.ProjectID }}/edit?photo={{ .ID }}" {{ if eq .ID $.Photo.ID }}aria-current="page"{{ end }}>
+				<img src="/projects/{{ $.ProjectID }}/photos/{{ .ID }}/thumbnail" alt="" loading="lazy"><span>{{ .Filename }}</span>
+			</a>
+		{{ end }}
+	</nav>
+	{{ if .Error }}<p class="import-errors" role="alert">{{ .Error }}</p>{{ end }}
+	<div class="edit-grid">
+		<div class="edit-previews">
+			<section class="card edit-preview" aria-labelledby="edit-guides-heading">
+				<h2 id="edit-guides-heading">Crop guides</h2>
+				<canvas id="edit-canvas" aria-label="Full photo with crop guides" aria-describedby="edit-drag-help" hidden></canvas>
+				<img id="edit-original" src="/projects/{{ .ProjectID }}/edit/{{ .Photo.ID }}/original.png" alt="Original {{ .Photo.Filename }}" data-width="{{ .Photo.OriginalWidth }}" data-height="{{ .Photo.OriginalHeight }}">
+				<p class="field-help" id="edit-drag-help" hidden>Drag to crop. Double-click the photo to reset the crop.</p>
+			</section>
+			<section class="card edit-preview" aria-labelledby="edit-result-heading">
+				<h2 id="edit-result-heading">Cropped preview</h2>
+				<canvas id="edit-result" aria-label="Photo with crop and edits applied" hidden></canvas>
+				<noscript><img src="/projects/{{ .ProjectID }}/photos/{{ .Photo.ID }}/thumbnail" alt="Saved edit of {{ .Photo.Filename }}"></noscript>
+			</section>
+		</div>
+		<section class="card card-pad edit-controls">
+			<h1>{{ .Photo.Filename }}</h1>
+			<p class="field-help">Saved size: {{ .Photo.Width }} × {{ .Photo.Height }} px. The original is never changed.</p>
+			<form id="photo-edit-form" method="post" action="/projects/{{ .ProjectID }}/edit/{{ .Photo.ID }}">
+				<div class="field">
+					<label for="edit-rotation">Rotate</label>
+					<select id="edit-rotation" name="rotation">
+						<option value="0" {{ if eq .Edit.Rotation 0 }}selected{{ end }}>Original orientation</option>
+						<option value="1" {{ if eq .Edit.Rotation 1 }}selected{{ end }}>90° clockwise</option>
+						<option value="2" {{ if eq .Edit.Rotation 2 }}selected{{ end }}>180°</option>
+						<option value="3" {{ if eq .Edit.Rotation 3 }}selected{{ end }}>90° counterclockwise</option>
+					</select>
+				</div>
+				<div class="field" id="edit-crop-presets" hidden>
+					<label for="edit-crop-ratio">Crop preset</label>
+					<div class="edit-actions">
+						<select id="edit-crop-ratio"><option value="1">1:1 Square</option><option value="1.3333333333">4:3 Landscape</option><option value="0.75">3:4 Portrait</option><option value="1.5">3:2 Landscape</option><option value="0.6666666667">2:3 Portrait</option></select>
+						<button class="btn" id="edit-center-crop" type="button">Apply centered crop</button>
+					</div>
+				</div>
+				<details class="edit-details">
+					<summary>Crop coordinates</summary>
+					<p class="field-help">Each axis runs from 0 to 10,000 (100%). The coordinates apply after rotation.</p>
+					<div class="edit-crop-fields">
+						<div class="field"><label for="edit-crop-x">Left</label><input id="edit-crop-x" name="crop_x" type="number" min="0" max="9999" value="{{ .Edit.CropX }}" required></div>
+						<div class="field"><label for="edit-crop-y">Top</label><input id="edit-crop-y" name="crop_y" type="number" min="0" max="9999" value="{{ .Edit.CropY }}" required></div>
+						<div class="field"><label for="edit-crop-w">Width</label><input id="edit-crop-w" name="crop_w" type="number" min="1" max="10000" value="{{ .Edit.CropW }}" required></div>
+						<div class="field"><label for="edit-crop-h">Height</label><input id="edit-crop-h" name="crop_h" type="number" min="1" max="10000" value="{{ .Edit.CropH }}" required></div>
+					</div>
+				</details>
+				<div class="edit-actions">
+					<button class="btn primary" name="action" value="save">Save edit</button>
+					<button class="btn" name="action" value="reset" formnovalidate>Reset to original</button>
+				</div>
+			</form>
+		</section>
+	</div>
+</div>
+<script src="/static/js/edit.js" defer></script>
+{{ end }}

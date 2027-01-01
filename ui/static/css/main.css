@@ -95,7 +95,7 @@ button { cursor: pointer; }
 .project-menu .new span:last-child { color: inherit; font-size: inherit; }
 
 .workflow { display: flex; justify-content: center; min-width: 0; }
-.steps { width: min(700px, 100%); display: grid; grid-template-columns: repeat(5, 1fr); }
+.steps { width: min(700px, 100%); display: grid; grid-template-columns: repeat(6, 1fr); }
 .steps > form { position: relative; min-width: 0; display: grid; }
 .step { position: relative; min-width: 0; display: grid; justify-items: center; gap: 4px; color: var(--muted-2); }
 .steps > :not(:last-child)::after {
@@ -283,6 +283,25 @@ dialog::backdrop { background: rgba(5, 7, 8, .74); backdrop-filter: blur(3px); }
 .import-upload-copy #upload-progress { display: flex; align-items: center; gap: 8px; color: var(--text); }
 #upload-progress progress { width: 72px; accent-color: var(--teal); }
 .import-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 12px; color: var(--muted); font-size: 11px; }
+.edit-workspace { width: 100%; }
+.edit-photo-strip { display: flex; gap: 8px; overflow-x: auto; padding: 8px; margin-bottom: 14px; }
+.edit-photo-strip a { flex: 0 0 108px; min-width: 0; padding: 5px; border: 1px solid transparent; border-radius: 8px; }
+.edit-photo-strip a[aria-current] { border-color: var(--teal); }
+.edit-photo-strip img { width: 100%; height: 65px; object-fit: contain; }
+.edit-photo-strip span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.edit-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(270px, 350px); align-items: start; gap: 14px; }
+.edit-previews { display: grid; min-width: 0; gap: 14px; }
+.edit-preview { display: grid; justify-items: center; gap: 10px; padding: 16px; }
+.edit-preview h2 { margin: 0; font-size: 15px; }
+.edit-preview canvas,.edit-preview img { display: block; width: auto; height: auto; max-width: 100%; max-height: 42vh; }
+#edit-canvas { cursor: crosshair; touch-action: none; }
+.edit-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.edit-controls form { display: grid; gap: 12px; }
+.edit-controls h1 { overflow-wrap: anywhere; }
+.edit-details { margin-top: 8px; }
+.edit-details summary { cursor: pointer; }
+.edit-crop-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 850px) { .edit-grid { grid-template-columns: minmax(0, 1fr); } }
 .view-switch { display: flex; padding: 3px; border: 1px solid var(--line); border-radius: 10px; background: #14171a; }
 .view-switch a { padding: 6px 10px; border-radius: 7px; color: var(--muted); text-decoration: none; }
 .view-switch a[aria-current] { background: var(--surface-3); color: var(--text); }

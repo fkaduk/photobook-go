@@ -11,6 +11,7 @@
 	<nav class="page-ribbon" aria-label="Book pages">
 		{{ range .Pages }}<a class="page-tick{{ if eq .ID $.SelectedPage.ID }} current{{ end }}" href="/projects/{{ $.ProjectID }}/layout?page={{ .ID }}" {{ if eq .ID $.SelectedPage.ID }}aria-current="page"{{ end }}><img src="{{ .PreviewURL }}" alt="Typst preview of page {{ .Number }}" loading="lazy"><span>{{ .Number }}</span></a>{{ end }}
 	</nav>
+	{{ if .ResolutionWarnings }}<details class="cover-note"><summary>Some photos on page {{ .SelectedPage.Number }} are below 300 ppi at this print size</summary><ul>{{ range .ResolutionWarnings }}<li>{{ . }}</li>{{ end }}</ul></details>{{ end }}
 	<div class="layouts-grid">
 		<section class="card layout-stage" aria-label="Selected spread">
 			<div class="layout-spread{{ if eq (len .Spread) 1 }} standalone{{ end }}">

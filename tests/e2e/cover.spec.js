@@ -34,7 +34,7 @@ test("reserves a cover photo and exports a wraparound cover", async ({
   });
 
   await test.step("Finish the interior and open Cover", async () => {
-    await page.getByRole("button", { name: "Assign →", exact: true }).click();
+    await page.getByRole("button", { name: /^4\s*Assign$/ }).click();
     await page.getByRole("link", { name: "Layout →", exact: true }).click();
     await page.getByRole("link", { name: "Cover →", exact: true }).click();
     await expect(page.locator('.workflow [aria-current="step"]')).toContainText(

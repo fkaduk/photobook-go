@@ -52,12 +52,10 @@ test("imports photos, persists flags, skips duplicates and removes files", async
   });
 
   await test.step("Prevent proceeding when no photos are imported", async () => {
-    await expect(
-      page.getByRole("button", { name: "Assign →", exact: true }),
-    ).toBeDisabled();
+    await expect(page.getByRole("button", { name: "Edit →" })).toBeDisabled();
     await expect(
       page.locator(".workflow .step.disabled .step-label"),
-    ).toHaveText(["Assign", "Layout", "Cover"]);
+    ).toHaveText(["Edit", "Assign", "Layout", "Cover"]);
     for (const route of [
       { method: "get", suffix: "/assign" },
       { method: "post", suffix: "/assign/initialize" },
@@ -303,11 +301,9 @@ test("imports photos, persists flags, skips duplicates and removes files", async
     }
     await page.reload();
     await expect(includedForms).toHaveCount(1);
+    await expect(page.getByRole("button", { name: "Assign →" })).toHaveCount(0);
+    await expect(page.getByRole("link", { name: "Edit →" })).toBeVisible();
     await includedForms.getByRole("button").click();
-
-    await expect(
-      page.getByRole("button", { name: "Assign →", exact: true }),
-    ).toBeDisabled();
     await expect(
       page.locator(".workflow .step.disabled .step-label"),
     ).toHaveText(["Assign", "Layout", "Cover"]);
