@@ -4,6 +4,7 @@ package db
 import (
 	"database/sql"
 	"embed"
+	"errors"
 	"fmt"
 	"strings"
 
@@ -47,6 +48,11 @@ func Open(path string) (*sql.DB, error) {
 		return nil, fmt.Errorf("migrate cover columns: %w", err)
 	}
 
+	if err := widenCoverTitleSize(database, string(schema)); err != nil {
+		database.Close()
+		return nil, fmt.Errorf("migrate cover title size: %w", err)
+	}
+
 	return database, nil
 }
 
@@ -83,7 +89,7 @@ func ensureCoverColumns(database *sql.DB) error {
 		{"title_y_ratio", "REAL NOT NULL DEFAULT 0.68 CHECK (title_y_ratio BETWEEN 0 AND 1)"},
 		{"fade_start_ratio", "REAL NOT NULL DEFAULT 0.42 CHECK (fade_start_ratio BETWEEN 0 AND 1)"},
 		{"fade_length_ratio", "REAL NOT NULL DEFAULT 0.40 CHECK (fade_length_ratio > 0 AND fade_length_ratio <= 1)"},
-		{"title_size_pt", "REAL NOT NULL DEFAULT 64 CHECK (title_size_pt BETWEEN 24 AND 96)"},
+		{"title_size_pt", "REAL NOT NULL DEFAULT 64 CHECK (title_size_pt BETWEEN 24 AND 240)"},
 	}
 	for _, column := range columns {
 		if existing[column.name] {
@@ -94,4 +100,43 @@ func ensureCoverColumns(database *sql.DB) error {
 		}
 	}
 	return nil
+}
+
+// widenCoverTitleSize replaces the old CHECK constraint without changing stored cover settings.
+func widenCoverTitleSize(database *sql.DB, schema string) (resultErr error) {
+	var definition string
+	if err := database.QueryRow(`SELECT sql FROM sqlite_schema WHERE type='table' AND name='book_covers'`).Scan(&definition); err != nil {
+		return err
+	}
+	if !strings.Contains(definition, "title_size_pt BETWEEN 24 AND 96") {
+		return nil
+	}
+	const tableStart = "CREATE TABLE IF NOT EXISTS book_covers ("
+	_, rest, foundStart := strings.Cut(schema, tableStart)
+	body, _, foundEnd := strings.Cut(rest, ";")
+	if !foundStart || !foundEnd {
+		return errors.New("book_covers definition not found in schema")
+	}
+	tx, err := database.Begin()
+	if err != nil {
+		return err
+	}
+	defer func() {
+		if err := tx.Rollback(); err != nil && !errors.Is(err, sql.ErrTxDone) {
+			resultErr = errors.Join(resultErr, err)
+		}
+	}()
+	// No tables reference book_covers. Copy by name because older columns were appended in place.
+	const columns = `project_id,photo_id,title,style,title_font,spine_width_mm,title_y_ratio,fade_start_ratio,fade_length_ratio,title_size_pt,updated`
+	for _, statement := range []string{
+		`CREATE TABLE book_covers_new (` + body,
+		`INSERT INTO book_covers_new (` + columns + `) SELECT ` + columns + ` FROM book_covers`,
+		`DROP TABLE book_covers`,
+		`ALTER TABLE book_covers_new RENAME TO book_covers`,
+	} {
+		if _, err := tx.Exec(statement); err != nil {
+			return err
+		}
+	}
+	return tx.Commit()
 }

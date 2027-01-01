@@ -86,7 +86,7 @@ func TestCoverSourceRejectsInvalidRevealGeometry(t *testing.T) {
 		{TitleYRatio: 0.55, FadeStartRatio: 0.05, FadeLengthRatio: 0.20, TitleSizePT: 64},
 		{TitleYRatio: 0.55, FadeStartRatio: 0.30, FadeLengthRatio: 0.60, TitleSizePT: 64},
 		{TitleYRatio: 0.55, FadeStartRatio: 0.80, FadeLengthRatio: 0.30, TitleSizePT: 64},
-		{TitleYRatio: 0.55, FadeStartRatio: 0.30, FadeLengthRatio: 0.20, TitleSizePT: 120},
+		{TitleYRatio: 0.55, FadeStartRatio: 0.30, FadeLengthRatio: 0.20, TitleSizePT: 241},
 	} {
 		cover := BookCover{SpineWidthMM: 12, Title: "Title", FrontImage: []byte("image"), Style: covers.StylePhotoReveal, Reveal: reveal}
 		if _, err := coverSource(format, cover, false); err == nil {

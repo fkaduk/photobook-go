@@ -108,7 +108,7 @@ CREATE TABLE IF NOT EXISTS book_covers (
         AND fade_length_ratio <= 1
     ),
     title_size_pt     REAL     NOT NULL    DEFAULT 64        CHECK (
-        title_size_pt BETWEEN 24 AND 96
+        title_size_pt BETWEEN 24 AND 240
     ),
     updated           DATETIME NOT NULL    DEFAULT CURRENT_TIMESTAMP
 );

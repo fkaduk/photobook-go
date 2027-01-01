@@ -32,7 +32,7 @@ const (
 	MinFadeLengthRatio = 0.05
 	MaxFadeLengthRatio = 0.50
 	MinTitleSizePT     = 24
-	MaxTitleSizePT     = 96
+	MaxTitleSizePT     = 240
 )
 
 // RevealLayout stores Photo Reveal geometry and title size.

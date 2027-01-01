@@ -54,11 +54,11 @@ test("reserves a cover photo and exports a wraparound cover", async ({
     await page.getByLabel("Title font").selectOption("go-mono");
     await page.getByLabel("Spine width (mm)").fill("12");
     await setRange(page.getByLabel("Title position"), "58");
-    await setRange(page.getByLabel("Title size"), "72");
+    await setRange(page.getByLabel("Title size"), "240");
     await setRange(page.getByLabel("Fade start"), "35");
     await setRange(page.getByLabel("Fade softness"), "25");
     await expect(page.locator("#title-y-value")).toHaveText("58%");
-    await expect(page.locator("#title-size-value")).toHaveText("72 pt");
+    await expect(page.locator("#title-size-value")).toHaveText("240 pt");
     await expect(page.locator("#fade-start-value")).toHaveText("35%");
     await expect(page.locator("#fade-length-value")).toHaveText("25%");
     await expect(page.locator("#cover-save-status")).toHaveText("Saved");
@@ -80,7 +80,7 @@ test("reserves a cover photo and exports a wraparound cover", async ({
     await expect(page.getByLabel("Title font")).toHaveValue("go-mono");
     await expect(page.getByLabel("Spine width (mm)")).toHaveValue("12");
     await expect(page.getByLabel("Title position")).toHaveValue("58");
-    await expect(page.getByLabel("Title size")).toHaveValue("72");
+    await expect(page.getByLabel("Title size")).toHaveValue("240");
     await expect(page.getByLabel("Fade start")).toHaveValue("35");
     await expect(page.getByLabel("Fade softness")).toHaveValue("25");
     await page.getByLabel("Cover style").selectOption("default");
