@@ -56,10 +56,11 @@ test("crops a photo before assigning and can reset it afterward", async ({
   const pageID = await photoPage.getAttribute("data-page-id");
   await page.getByRole("link", { name: "Layout →", exact: true }).click();
   await expect(page.getByText(/below 300 ppi/)).toBeVisible();
-  await page
+  const editStep = page
     .getByRole("navigation", { name: "Book creation progress" })
-    .getByRole("link", { name: /Edit/ })
-    .click();
+    .getByRole("link", { name: /Edit/ });
+  await expect(editStep).toHaveText("✓Edit");
+  await editStep.click();
   await page.getByRole("button", { name: "Reset to original" }).click();
   await expect(page.locator(".edit-controls")).toContainText("240 × 180 px");
   await page.getByRole("button", { name: "Assign →", exact: true }).click();
