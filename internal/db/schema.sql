@@ -101,7 +101,7 @@ CREATE TABLE IF NOT EXISTS book_covers (
         title_y_ratio BETWEEN 0 AND 1
     ),
     fade_start_ratio  REAL     NOT NULL    DEFAULT 0.42      CHECK (
-        fade_start_ratio BETWEEN 0 AND 1
+        fade_start_ratio BETWEEN -1 AND 1
     ),
     fade_length_ratio REAL     NOT NULL    DEFAULT 0.40      CHECK (
         fade_length_ratio > 0

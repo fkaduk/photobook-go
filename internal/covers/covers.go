@@ -27,7 +27,7 @@ const (
 	DefaultFadeLengthRatio = 0.40
 	DefaultTitleSizePT     = 64
 
-	MinFadeStartRatio  = 0.10
+	MinFadeStartRatio  = -0.80
 	MaxFadeStartRatio  = 0.80
 	MinFadeLengthRatio = 0.05
 	MaxFadeLengthRatio = 0.50
@@ -37,7 +37,8 @@ const (
 
 // RevealLayout stores Photo Reveal geometry and title size.
 type RevealLayout struct {
-	TitleYRatio     float64
+	TitleYRatio float64
+	// The magnitude is the position from the top. Negative values fade upward.
 	FadeStartRatio  float64
 	FadeLengthRatio float64
 	TitleSizePT     float64

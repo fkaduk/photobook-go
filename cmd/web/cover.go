@@ -210,10 +210,11 @@ func parseRevealLayout(r *http.Request, format printing.BookFormat) (covers.Reve
 	if err != nil {
 		return covers.RevealLayout{}, err
 	}
-	fadeStart, err := parsePercent("Fade start", r.PostForm.Get("fade_start"))
-	if err != nil {
-		return covers.RevealLayout{}, err
+	fadeStartPercent, err := strconv.ParseFloat(strings.TrimSpace(r.PostForm.Get("fade_start")), 64)
+	if err != nil || math.IsNaN(fadeStartPercent) || math.IsInf(fadeStartPercent, 0) {
+		return covers.RevealLayout{}, errors.New("fade start must be a number")
 	}
+	fadeStart := fadeStartPercent / 100
 	fadeLength, err := parsePercent("Fade softness", r.PostForm.Get("fade_length"))
 	if err != nil {
 		return covers.RevealLayout{}, err

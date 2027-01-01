@@ -48,9 +48,9 @@ func Open(path string) (*sql.DB, error) {
 		return nil, fmt.Errorf("migrate cover columns: %w", err)
 	}
 
-	if err := widenCoverTitleSize(database, string(schema)); err != nil {
+	if err := updateCoverConstraints(database, string(schema)); err != nil {
 		database.Close()
-		return nil, fmt.Errorf("migrate cover title size: %w", err)
+		return nil, fmt.Errorf("migrate cover constraints: %w", err)
 	}
 
 	return database, nil
@@ -87,7 +87,7 @@ func ensureCoverColumns(database *sql.DB) error {
 		{"style", "TEXT NOT NULL DEFAULT 'default' CHECK (style IN ('default', 'photo-reveal'))"},
 		{"title_font", "TEXT NOT NULL DEFAULT 'go-bold' CHECK (title_font IN ('go-bold', 'go-medium', 'go-regular', 'go-mono'))"},
 		{"title_y_ratio", "REAL NOT NULL DEFAULT 0.68 CHECK (title_y_ratio BETWEEN 0 AND 1)"},
-		{"fade_start_ratio", "REAL NOT NULL DEFAULT 0.42 CHECK (fade_start_ratio BETWEEN 0 AND 1)"},
+		{"fade_start_ratio", "REAL NOT NULL DEFAULT 0.42 CHECK (fade_start_ratio BETWEEN -1 AND 1)"},
 		{"fade_length_ratio", "REAL NOT NULL DEFAULT 0.40 CHECK (fade_length_ratio > 0 AND fade_length_ratio <= 1)"},
 		{"title_size_pt", "REAL NOT NULL DEFAULT 64 CHECK (title_size_pt BETWEEN 24 AND 240)"},
 	}
@@ -102,13 +102,13 @@ func ensureCoverColumns(database *sql.DB) error {
 	return nil
 }
 
-// widenCoverTitleSize replaces the old CHECK constraint without changing stored cover settings.
-func widenCoverTitleSize(database *sql.DB, schema string) (resultErr error) {
+// updateCoverConstraints replaces old CHECK constraints without changing stored cover settings.
+func updateCoverConstraints(database *sql.DB, schema string) (resultErr error) {
 	var definition string
 	if err := database.QueryRow(`SELECT sql FROM sqlite_schema WHERE type='table' AND name='book_covers'`).Scan(&definition); err != nil {
 		return err
 	}
-	if !strings.Contains(definition, "title_size_pt BETWEEN 24 AND 96") {
+	if !strings.Contains(definition, "title_size_pt BETWEEN 24 AND 96") && !strings.Contains(definition, "fade_start_ratio BETWEEN 0 AND 1") {
 		return nil
 	}
 	const tableStart = "CREATE TABLE IF NOT EXISTS book_covers ("

@@ -292,8 +292,8 @@ func coverSource(format BookFormat, cover BookCover, guides bool) (string, error
 
 // validateRevealLayout rejects geometry that would clip the title or extend the fade past the panel.
 func validateRevealLayout(format BookFormat, reveal covers.RevealLayout) error {
-	if !finitePositive(reveal.TitleYRatio) || !finitePositive(reveal.FadeStartRatio) || !finitePositive(reveal.FadeLengthRatio) || !finitePositive(reveal.TitleSizePT) {
-		return errors.New("render cover: photo reveal geometry and title size must be finite and positive")
+	if !finitePositive(reveal.TitleYRatio) || (math.IsNaN(reveal.FadeStartRatio) || math.IsInf(reveal.FadeStartRatio, 0)) || !finitePositive(reveal.FadeLengthRatio) || !finitePositive(reveal.TitleSizePT) {
+		return errors.New("render cover: photo reveal settings must be finite, and title position, softness, and size must be positive")
 	}
 	minimum, maximum, ok := PhotoRevealTitleYRange(format)
 	if !ok {
@@ -344,13 +344,26 @@ func writePhotoRevealFront(source *strings.Builder, format BookFormat, frontXMM 
 	titleYMM := parameters.PanelHeightMM * cover.Reveal.TitleYRatio
 	titleWidthMM := parameters.PanelWidthMM - innerSafeMM - parameters.Safe.Outside
 	titleHeightMM := parameters.PanelHeightMM * photoRevealTitleHeightRatio
-	fadeYMM := parameters.PanelHeightMM * cover.Reveal.FadeStartRatio
+	fadeAnchorMM := parameters.PanelHeightMM * math.Abs(cover.Reveal.FadeStartRatio)
 	fadeHeightMM := parameters.PanelHeightMM * cover.Reveal.FadeLengthRatio
+	fadeYMM := fadeAnchorMM
+	charcoalYMM, charcoalHeightMM := fadeYMM+fadeHeightMM, parameters.PanelHeightMM-fadeYMM-fadeHeightMM
+	photoStop := fmt.Sprintf("rgb(%s).transparentize(100%%)", strconv.Quote(pageBackground))
+	charcoalStop := fmt.Sprintf("rgb(%s)", strconv.Quote(pageBackground))
+	firstStop, lastStop := photoStop, charcoalStop
+	if cover.Reveal.FadeStartRatio < 0 {
+		// The panel clips the gradient if softness extends above the top edge.
+		fadeYMM = fadeAnchorMM - fadeHeightMM
+		charcoalYMM, charcoalHeightMM = 0, fadeYMM
+		firstStop, lastStop = charcoalStop, photoStop
+	}
 
 	fmt.Fprintf(source, "#place(top + left, dx: %.6fmm, dy: %.6fmm)[#box(width: %.6fmm, height: %.6fmm, clip: true)[\n", frontXMM, parameters.Bleed.Top, parameters.PanelWidthMM, parameters.PanelHeightMM)
 	fmt.Fprintf(source, "#place(top + left)[#image(\"front.png\", width: %.6fmm, height: %.6fmm, fit: \"contain\")]\n", parameters.PanelWidthMM, parameters.PanelHeightMM)
-	fmt.Fprintf(source, "#place(top + left, dy: %.6fmm)[#rect(width: %.6fmm, height: %.6fmm, fill: gradient.linear(rgb(%s).transparentize(100%%), rgb(%s), angle: 90deg))]\n", fadeYMM, parameters.PanelWidthMM, fadeHeightMM, strconv.Quote(pageBackground), strconv.Quote(pageBackground))
-	fmt.Fprintf(source, "#place(top + left, dy: %.6fmm)[#rect(width: %.6fmm, height: %.6fmm, fill: rgb(%s))]\n", fadeYMM+fadeHeightMM, parameters.PanelWidthMM, parameters.PanelHeightMM-fadeYMM-fadeHeightMM, strconv.Quote(pageBackground))
+	fmt.Fprintf(source, "#place(top + left, dy: %.6fmm)[#rect(width: %.6fmm, height: %.6fmm, fill: gradient.linear(%s, %s, angle: 90deg))]\n", fadeYMM, parameters.PanelWidthMM, fadeHeightMM, firstStop, lastStop)
+	if charcoalHeightMM > 0 {
+		fmt.Fprintf(source, "#place(top + left, dy: %.6fmm)[#rect(width: %.6fmm, height: %.6fmm, fill: %s)]\n", charcoalYMM, parameters.PanelWidthMM, charcoalHeightMM, charcoalStop)
+	}
 	fmt.Fprintf(source, "#let reveal-photo = tiling(size: (%.6fmm, %.6fmm), offset: (-%.6fmm, -%.6fmm), relative: \"parent\", [#place(top + left)[#image(\"front.png\", width: %.6fmm, height: %.6fmm, fit: \"contain\")]])\n", parameters.PanelWidthMM, parameters.PanelHeightMM, titleXMM, titleYMM, parameters.PanelWidthMM, parameters.PanelHeightMM)
 	source.WriteString("#context {\n")
 	fmt.Fprintf(source, "let reveal-title = text(font: %s, fill: reveal-photo, size: %.3fpt, weight: %s, %s)\n", strconv.Quote(fontFamily), cover.Reveal.TitleSizePT, strconv.Quote(fontWeight), strconv.Quote(cover.Title))

@@ -78,12 +78,33 @@ func TestCoverSourceRevealGeometry(t *testing.T) {
 	}
 }
 
+// TestCoverSourceReverseFade places charcoal above the gradient and preserves the photo below it.
+func TestCoverSourceReverseFade(t *testing.T) {
+	format := BookFormat{WidthMM: 210, HeightMM: 210}
+	cover := BookCover{
+		SpineWidthMM: 12, FrontImage: []byte("image"), Title: "Title", Style: covers.StylePhotoReveal,
+		Reveal: covers.RevealLayout{TitleYRatio: 0.55, FadeStartRatio: -0.30, FadeLengthRatio: 0.20, TitleSizePT: 72},
+	}
+	source, err := coverSource(format, cover, false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, expected := range []string{
+		`dy: 21.000000mm)[#rect(width: 210.000000mm, height: 42.000000mm, fill: gradient.linear(rgb("` + pageBackground + `"), rgb("` + pageBackground + `").transparentize(100%)`,
+		`dy: 0.000000mm)[#rect(width: 210.000000mm, height: 21.000000mm, fill: rgb("` + pageBackground + `")`,
+	} {
+		if !strings.Contains(source, expected) {
+			t.Fatalf("reverse fade missing %q in source", expected)
+		}
+	}
+}
+
 // TestCoverSourceRejectsInvalidRevealGeometry keeps unsafe slider values out of Typst.
 func TestCoverSourceRejectsInvalidRevealGeometry(t *testing.T) {
 	format := BookFormat{WidthMM: 210, HeightMM: 210}
 	for _, reveal := range []covers.RevealLayout{
 		{TitleYRatio: 0.90, FadeStartRatio: 0.30, FadeLengthRatio: 0.20, TitleSizePT: 64},
-		{TitleYRatio: 0.55, FadeStartRatio: 0.05, FadeLengthRatio: 0.20, TitleSizePT: 64},
+		{TitleYRatio: 0.55, FadeStartRatio: -0.81, FadeLengthRatio: 0.20, TitleSizePT: 64},
 		{TitleYRatio: 0.55, FadeStartRatio: 0.30, FadeLengthRatio: 0.60, TitleSizePT: 64},
 		{TitleYRatio: 0.55, FadeStartRatio: 0.80, FadeLengthRatio: 0.30, TitleSizePT: 64},
 		{TitleYRatio: 0.55, FadeStartRatio: 0.30, FadeLengthRatio: 0.20, TitleSizePT: 241},

@@ -97,7 +97,7 @@ func TestCoverWorkflow(t *testing.T) {
 	if !strings.Contains(recorder.Body.String(), `id="cover-export" class="next disabled-action"`) {
 		t.Fatal("cover export should require a spine width")
 	}
-	for _, expected := range []string{`id="cover-font" name="title_font"`, `id="title-y" name="title_y" type="range" min="5" max="71"`, `id="title-size" name="title_size" type="range" min="24" max="240"`, `id="fade-start" name="fade_start" type="range" min="10" max="80"`, `id="fade-length" name="fade_length" type="range" min="5" max="50"`, `id="reveal-controls" class="reveal-controls" hidden`} {
+	for _, expected := range []string{`id="cover-font" name="title_font"`, `id="title-y" name="title_y" type="range" min="5" max="71"`, `id="title-size" name="title_size" type="range" min="24" max="240"`, `id="fade-start" name="fade_start" type="range" min="-80" max="80"`, `id="fade-length" name="fade_length" type="range" min="5" max="50"`, `id="reveal-controls" class="reveal-controls" hidden`} {
 		if !strings.Contains(recorder.Body.String(), expected) {
 			t.Fatalf("cover page missing %q", expected)
 		}
@@ -213,7 +213,7 @@ func TestCoverValidation(t *testing.T) {
 		want string
 	}{
 		{"title position", "title_y=90&title_size=64&fade_start=42&fade_length=40", "title position must be between"},
-		{"fade start", "title_y=68&title_size=64&fade_start=5&fade_length=40", "fade start must be between"},
+		{"fade start", "title_y=68&title_size=64&fade_start=-81&fade_length=40", "fade start must be between"},
 		{"fade softness", "title_y=68&title_size=64&fade_start=42&fade_length=60", "fade softness must be between"},
 		{"title size", "title_y=68&title_size=241&fade_start=42&fade_length=40", "title size must be between"},
 		{"fade overflow", "title_y=68&title_size=64&fade_start=80&fade_length=30", "must not exceed 100%"},
