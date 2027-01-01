@@ -11,11 +11,13 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"reflect"
 	"strconv"
 	"strings"
 	"testing"
 
 	"photobook/internal/cewe"
+	"photobook/internal/db"
 	"photobook/internal/printing"
 )
 
@@ -58,8 +60,8 @@ func readIDMLPage(t *testing.T, name string) idmlPage {
 	return document.Page
 }
 
-// resolveCEWE30PagePreset selects the product used for the reference IDML output.
-func resolveCEWE30PagePreset(t *testing.T) printing.FormatParameters {
+// loadCEWEFixtureProvider loads the reference CEWE product data and templates.
+func loadCEWEFixtureProvider(t *testing.T) *CEWE {
 	t.Helper()
 	config, err := os.ReadFile(filepath.Join(ceweFixtures, "tc_config.xml"))
 	if err != nil {
@@ -77,7 +79,13 @@ func resolveCEWE30PagePreset(t *testing.T) printing.FormatParameters {
 	if err != nil {
 		t.Fatal(err)
 	}
-	parameters, err := provider.Resolve(map[string]string{
+	return provider
+}
+
+// resolveCEWE30PagePreset selects the product used for the reference IDML output.
+func resolveCEWE30PagePreset(t *testing.T) printing.FormatParameters {
+	t.Helper()
+	parameters, err := loadCEWEFixtureProvider(t).Resolve(map[string]string{
 		"binding": "hardcover", "paper": "fotopaper-matte", "format": "large_square", "pages": "30",
 	})
 	if err != nil {
@@ -164,6 +172,45 @@ func TestCEWEPresetMatchesIDML(t *testing.T) {
 		cover := parameters.Cover
 		checkIDMLGeometry(t, readIDMLPage(t, "CEWE-cover.idml"), 2*cover.PanelWidthMM+cover.Spine.WidthMM, cover.PanelHeightMM, cover.Bleed)
 	})
+}
+
+// TestBuiltInCEWEXLMatchesCatalog checks the default against every supported ALB100 page count.
+func TestBuiltInCEWEXLMatchesCatalog(t *testing.T) {
+	database, err := db.Open(filepath.Join(t.TempDir(), "photobook.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer database.Close()
+	formats, err := (&printing.BookFormats{DB: database}).ListForSetup(0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(formats) != 1 || formats[0].Slug != printing.CEWEXLSlug {
+		t.Fatalf("unexpected built-in formats: %+v", formats)
+	}
+	provider := loadCEWEFixtureProvider(t)
+	for pages := 25; pages <= 131; pages++ {
+		want, err := provider.Resolve(map[string]string{
+			"binding": "hardcover", "paper": "fotopaper-matte", "format": "large_square", "pages": strconv.Itoa(pages),
+		})
+		got := formats[0].ResolvedParameters()
+		spine, supported := printing.CEWEXLSpine(pages)
+		wantSupported := pages >= 26 && pages <= 130 && (pages-26)%4 == 0
+		if supported != wantSupported || (err == nil) != wantSupported {
+			t.Fatalf("%d pages: built-in supported = %t, provider error = %v; want supported = %t", pages, supported, err, wantSupported)
+		}
+		if !supported {
+			continue
+		}
+		if got.RequiredPageCount != 0 {
+			t.Fatalf("built-in format pins the book to %d pages", got.RequiredPageCount)
+		}
+		got.RequiredPageCount = pages
+		got.Cover.Spine = spine
+		if !reflect.DeepEqual(got, want) || !reflect.DeepEqual(got.Cover.Barcode, want.Cover.Barcode) {
+			t.Errorf("%d pages: got %+v (barcode %+v), want %+v (barcode %+v)", pages, got, got.Cover.Barcode, want, want.Cover.Barcode)
+		}
+	}
 }
 
 // TestCEWEPDFIncludesDocumentBleed checks the rendered canvas, not PDF/X conformance.

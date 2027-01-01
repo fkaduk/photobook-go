@@ -32,6 +32,7 @@ type coverPageData struct {
 	PanelHeightMM        float64
 	SafeVerticalMM       float64
 	FixedSpineWidth      bool
+	DerivedSpineWidth    bool
 	SpineTitleSizePT     float64
 	TitleYPercent        int
 	TitleMinPercent      int
@@ -58,7 +59,11 @@ func (app *application) coverContext(w http.ResponseWriter, r *http.Request) (pr
 		app.serverError(w, r, err)
 		return project, format, cover, false
 	}
-	if spineWidth := format.ResolvedParameters().Cover.Spine.WidthMM; spineWidth > 0 {
+	if format.Slug == printing.CEWEXLSlug {
+		spine, supported := printing.CEWEXLSpine(len(book.Pages))
+		format.Parameters.Cover.Spine = spine
+		cover.SpineWidthMM = sql.NullFloat64{Float64: spine.WidthMM, Valid: supported}
+	} else if spineWidth := format.ResolvedParameters().Cover.Spine.WidthMM; spineWidth > 0 {
 		cover.SpineWidthMM = sql.NullFloat64{Float64: spineWidth, Valid: true}
 	}
 	return project, format, cover, book.ReadyForLayout()
@@ -89,7 +94,8 @@ func (app *application) coverView(w http.ResponseWriter, r *http.Request) {
 		Cover:                cover,
 		PanelHeightMM:        parameters.PanelHeightMM,
 		SafeVerticalMM:       parameters.Safe.Top + parameters.Safe.Bottom,
-		FixedSpineWidth:      parameters.Spine.WidthMM > 0,
+		FixedSpineWidth:      parameters.Spine.WidthMM > 0 || format.Slug == printing.CEWEXLSlug,
+		DerivedSpineWidth:    format.Slug == printing.CEWEXLSlug,
 		SpineTitleSizePT:     spineTitleSizePT,
 		TitleYPercent:        ratioPercent(cover.Reveal.TitleYRatio),
 		TitleSizePT:          int(math.Round(cover.Reveal.TitleSizePT)),
@@ -118,7 +124,7 @@ func (app *application) coverView(w http.ResponseWriter, r *http.Request) {
 		data.HasPhoto = true
 		data.PhotoEligible = covers.PhotoEligible(parameters.PanelWidthMM, parameters.PanelHeightMM, data.Photo.Width, data.Photo.Height)
 	}
-	data.CoverIssue = coverIssue(cover, data.HasPhoto, data.PhotoEligible)
+	data.CoverIssue = coverIssue(format, cover, data.HasPhoto, data.PhotoEligible)
 	data.CanExportCover = data.CoverIssue == ""
 	if cover.SpineWidthMM.Valid {
 		data.SpineTitleSuppressed = cover.Title != "" && !printing.SpineTitleVisible(cover.Title, format, cover.SpineWidthMM.Float64)
@@ -142,13 +148,18 @@ func (app *application) coverSave(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Title must be 200 characters or fewer.", http.StatusUnprocessableEntity)
 		return
 	}
-	spineWidth, err := parseSpineWidth(r.PostForm.Get("spine_width_mm"))
-	if err != nil {
-		http.Error(w, err.Error(), http.StatusUnprocessableEntity)
-		return
-	}
-	if fixedSpineWidth := format.ResolvedParameters().Cover.Spine.WidthMM; fixedSpineWidth > 0 {
-		spineWidth = sql.NullFloat64{Float64: fixedSpineWidth, Valid: true}
+	var spineWidth sql.NullFloat64
+	if format.Slug != printing.CEWEXLSlug {
+		if fixedSpineWidth := format.ResolvedParameters().Cover.Spine.WidthMM; fixedSpineWidth > 0 {
+			spineWidth = sql.NullFloat64{Float64: fixedSpineWidth, Valid: true}
+		} else {
+			var err error
+			spineWidth, err = parseSpineWidth(r.PostForm.Get("spine_width_mm"))
+			if err != nil {
+				http.Error(w, err.Error(), http.StatusUnprocessableEntity)
+				return
+			}
+		}
 	}
 	style := r.PostForm.Get("style")
 	if !covers.ValidStyle(style) {
@@ -251,7 +262,8 @@ func ratioPercent(value float64) int {
 	return int(math.Round(value * 100))
 }
 
-func coverIssue(cover covers.Cover, hasPhoto, photoEligible bool) string {
+// coverIssue reports the first saved-cover constraint blocking rendering.
+func coverIssue(format printing.BookFormat, cover covers.Cover, hasPhoto, photoEligible bool) string {
 	if cover.Style == covers.StylePhotoReveal && !hasPhoto {
 		return "Photo Reveal requires a cover photo. Choose one in Import."
 	}
@@ -262,6 +274,9 @@ func coverIssue(cover covers.Cover, hasPhoto, photoEligible bool) string {
 		return "Photo Reveal requires a title."
 	}
 	if !cover.SpineWidthMM.Valid {
+		if format.Slug == printing.CEWEXLSlug {
+			return printing.CEWEXLPageCountHelp
+		}
 		return "Enter the printer's spine width to generate the wraparound preview."
 	}
 	return ""
@@ -278,7 +293,7 @@ func (app *application) coverPreview(w http.ResponseWriter, r *http.Request) {
 		app.serverError(w, r, err)
 		return
 	}
-	if issue := coverIssue(cover, hasPhoto, eligible); issue != "" {
+	if issue := coverIssue(format, cover, hasPhoto, eligible); issue != "" {
 		http.Error(w, issue, http.StatusUnprocessableEntity)
 		return
 	}
@@ -307,7 +322,7 @@ func (app *application) coverExport(w http.ResponseWriter, r *http.Request) {
 		app.serverError(w, r, err)
 		return
 	}
-	if issue := coverIssue(cover, hasPhoto, eligible); issue != "" {
+	if issue := coverIssue(format, cover, hasPhoto, eligible); issue != "" {
 		http.Error(w, issue, http.StatusUnprocessableEntity)
 		return
 	}

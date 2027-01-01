@@ -25,8 +25,19 @@ CREATE TABLE IF NOT EXISTS projects (
     updated            DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
+-- Keep the old format available for existing projects, but not in new setup pickers.
 INSERT OR IGNORE INTO book_formats (id, slug, name, width_mm, height_mm)
 VALUES (1, 'square-21', 'Square · 21 × 21 cm', 210, 210);
+
+INSERT INTO book_formats (slug, name, width_mm, height_mm)
+SELECT
+    'cewe-fotobuch-xl-premium-matt',
+    'CEWE Fotobuch XL 30x30cm · Hardcover · Premium-Matt',
+    290,
+    290
+WHERE NOT EXISTS (
+    SELECT 1 FROM book_formats WHERE slug = 'cewe-fotobuch-xl-premium-matt'
+);
 
 CREATE TABLE IF NOT EXISTS book_format_parameters (
     book_format_id   INTEGER PRIMARY KEY REFERENCES book_formats(id) ON DELETE CASCADE,

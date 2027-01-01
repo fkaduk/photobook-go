@@ -133,7 +133,51 @@ func TestCoverWorkflow(t *testing.T) {
 	}
 }
 
-// TestCoverRequiresReadyAssignment and valid autosave input before rendering.
+// TestCEWEXLCoverUsesAssignedPages verifies cover geometry follows assignment, not saved manual width.
+func TestCEWEXLCoverUsesAssignedPages(t *testing.T) {
+	app := newTestApplication(t)
+	projectID, _ := newReadyCoverProject(t, app)
+	if _, err := app.projects.DB.Exec(`UPDATE projects SET book_format_id = (SELECT id FROM book_formats WHERE slug = ?) WHERE id = ?`, printing.CEWEXLSlug, projectID); err != nil {
+		t.Fatal(err)
+	}
+	if err := app.covers.Save(projectID, "CEWE book", covers.StyleDefault, covers.FontGoBold, sqlNullFloat64(12), covers.DefaultRevealLayout()); err != nil {
+		t.Fatal(err)
+	}
+	previewURL := fmt.Sprintf("/projects/%d/cover/preview.svg", projectID)
+	bookURL := fmt.Sprintf("/projects/%d/export.pdf", projectID)
+	for _, path := range []string{previewURL, bookURL} {
+		recorder := httptest.NewRecorder()
+		app.routes().ServeHTTP(recorder, httptest.NewRequest(http.MethodGet, path, nil))
+		if recorder.Code != http.StatusUnprocessableEntity || !strings.Contains(recorder.Body.String(), printing.CEWEXLPageCountHelp) {
+			t.Fatalf("%s: expected page-count guidance, got %d %q", path, recorder.Code, recorder.Body.String())
+		}
+	}
+
+	for _, test := range []struct {
+		pageCount    int
+		spineWidthMM float64
+	}{{30, 9}, {34, 10.5}} {
+		// Blank pages still count toward the physical spine width.
+		if _, err := app.projects.DB.Exec(`
+			WITH RECURSIVE numbers(number) AS (
+				SELECT 1 UNION ALL SELECT number + 1 FROM numbers WHERE number < ?
+			)
+			INSERT INTO book_pages (project_id, number)
+			SELECT ?, number FROM numbers WHERE true ON CONFLICT (project_id, number) DO NOTHING`, test.pageCount, projectID); err != nil {
+			t.Fatal(err)
+		}
+		recorder := httptest.NewRecorder()
+		app.routes().ServeHTTP(recorder, httptest.NewRequest(http.MethodGet, previewURL, nil))
+		if recorder.Code != http.StatusOK {
+			t.Fatalf("%d pages: expected cover preview, got %d %q", test.pageCount, recorder.Code, recorder.Body.String())
+		}
+		if got := app.coverRenderer.(*stubCoverRenderer).Cover.SpineWidthMM; got != test.spineWidthMM {
+			t.Errorf("%d pages: spine is %g mm, want %g mm", test.pageCount, got, test.spineWidthMM)
+		}
+	}
+}
+
+// TestCoverValidation checks assignment and autosave prerequisites before rendering.
 func TestCoverValidation(t *testing.T) {
 	app := newTestApplication(t)
 	projectID := newImportProject(t, app)

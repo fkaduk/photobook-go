@@ -6,8 +6,8 @@ import (
 	"strconv"
 	"strings"
 
-	"photobook/internal/printing"
 	"photobook/internal/presets"
+	"photobook/internal/printing"
 	projectmodel "photobook/internal/projects"
 	"photobook/internal/validator"
 )
@@ -34,7 +34,7 @@ type setupPageData struct {
 
 // projectNew renders an unsaved project with setup defaults.
 func (app *application) projectNew(w http.ResponseWriter, r *http.Request) {
-	formats, err := app.formats.List()
+	formats, err := app.formats.ListForSetup(0)
 	if err != nil {
 		app.serverError(w, r, err)
 		return
@@ -59,7 +59,7 @@ func (app *application) projectView(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
-	formats, err := app.formats.List()
+	formats, err := app.formats.ListForSetup(project.BookFormatID)
 	if err != nil {
 		app.serverError(w, r, err)
 		return
@@ -82,7 +82,7 @@ func (app *application) projectCreate(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if !form.Valid() {
-		formats, err := app.formats.List()
+		formats, err := app.formats.ListForSetup(0)
 		if err != nil {
 			app.serverError(w, r, err)
 			return
@@ -121,7 +121,7 @@ func (app *application) projectUpdate(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if !form.Valid() {
-		formats, err := app.formats.List()
+		formats, err := app.formats.ListForSetup(project.BookFormatID)
 		if err != nil {
 			app.serverError(w, r, err)
 			return

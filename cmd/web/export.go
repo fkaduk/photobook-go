@@ -29,6 +29,12 @@ func (app *application) bookExport(w http.ResponseWriter, r *http.Request) {
 		app.serverError(w, r, err)
 		return
 	}
+	if format.Slug == printing.CEWEXLSlug {
+		if _, supported := printing.CEWEXLSpine(len(book.Pages)); !supported {
+			http.Error(w, printing.CEWEXLPageCountHelp, http.StatusUnprocessableEntity)
+			return
+		}
+	}
 	parameters := format.ResolvedParameters()
 	if parameters.RequiredPageCount > 0 && len(book.Pages) != parameters.RequiredPageCount {
 		http.Error(

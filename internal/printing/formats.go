@@ -49,14 +49,15 @@ func (f *BookFormats) Get(formatID int) (BookFormat, error) {
 	return format, err
 }
 
-// List returns all book formats in stable ID order.
-func (f *BookFormats) List() ([]BookFormat, error) {
+// ListForSetup returns the default first and offers the retired format only to projects already using it.
+func (f *BookFormats) ListForSetup(currentFormatID int) ([]BookFormat, error) {
 	rows, err := f.DB.Query(`
 		SELECT f.id, f.slug, f.name, f.width_mm, f.height_mm,
 		       p.parameters, p.preset_provider, p.preset_selection
 		FROM book_formats AS f
 		LEFT JOIN book_format_parameters AS p ON p.book_format_id = f.id
-		ORDER BY f.id`)
+		WHERE f.slug <> 'square-21' OR f.id = ?
+		ORDER BY (f.slug = ?) DESC, f.id`, currentFormatID, CEWEXLSlug)
 	if err != nil {
 		return nil, err
 	}
@@ -154,7 +155,9 @@ func scanBookFormat(scanner bookFormatScanner) (BookFormat, error) {
 	); err != nil {
 		return BookFormat{}, err
 	}
-	if len(encodedParameters) == 0 {
+	if format.Slug == CEWEXLSlug {
+		format.Parameters = ceweXLParameters()
+	} else if len(encodedParameters) == 0 {
 		format.Parameters = DefaultFormatParameters(format.WidthMM, format.HeightMM)
 	} else if err := json.Unmarshal(encodedParameters, &format.Parameters); err != nil {
 		return BookFormat{}, fmt.Errorf("printing: decode parameters for format %d: %w", format.ID, err)

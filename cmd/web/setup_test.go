@@ -26,8 +26,11 @@ func TestNewProjectPage(t *testing.T) {
 	if !strings.Contains(body, "New Project") {
 		t.Fatalf("expected draft project name in response")
 	}
-	if !strings.Contains(body, "disabled title=\"Custom formats will be added later\"") {
-		t.Fatalf("expected disabled Add format button")
+	if !strings.Contains(body, `selected>CEWE Fotobuch XL 30x30cm · Hardcover · Premium-Matt</option>`) {
+		t.Fatal("expected the CEWE XL hardcover format to be selected by default")
+	}
+	if strings.Contains(body, "Square · 21 × 21 cm") {
+		t.Fatal("retired format is offered to a new project")
 	}
 }
 
@@ -75,6 +78,9 @@ func TestCreateAndRenameProject(t *testing.T) {
 	app.routes().ServeHTTP(recorder, request)
 	if !strings.Contains(recorder.Body.String(), `<span class="project-name">Our Trip</span>`) {
 		t.Fatalf("expected renamed project in picker")
+	}
+	if !strings.Contains(recorder.Body.String(), `selected>Square · 21 × 21 cm</option>`) {
+		t.Fatal("expected the existing project's legacy format to stay selected")
 	}
 	if !strings.Contains(recorder.Body.String(), `<span>0 pages</span>`) {
 		t.Fatalf("expected zero-page count in project picker")
