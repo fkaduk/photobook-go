@@ -10,11 +10,9 @@ import (
 var ErrNoPhoto = errors.New("cover photo not found")
 var ErrInvalidStyle = errors.New("invalid cover style")
 var ErrInvalidFont = errors.New("invalid cover font")
-var ErrIneligiblePhoto = errors.New("photo aspect ratio is not suitable for a cover")
 
 const StyleDefault = "default"
 const StylePhotoReveal = "photo-reveal"
-const PhotoRatioTolerance = 0.15
 
 const (
 	FontGoBold    = "go-bold"
@@ -135,15 +133,6 @@ func ValidFont(font string) bool {
 	default:
 		return false
 	}
-}
-
-// PhotoEligible reports whether a photo can fill the cover without significant cropping or empty space.
-func PhotoEligible(coverWidth, coverHeight float64, photoWidth, photoHeight int) bool {
-	if coverWidth <= 0 || coverHeight <= 0 || photoWidth <= 0 || photoHeight <= 0 {
-		return false
-	}
-	relativeRatio := (float64(photoWidth) / float64(photoHeight)) / (coverWidth / coverHeight)
-	return relativeRatio >= 1-PhotoRatioTolerance && relativeRatio <= 1+PhotoRatioTolerance
 }
 
 // SelectPhoto reserves one project photo for the cover and returns the old cover photo to the assignment tray.

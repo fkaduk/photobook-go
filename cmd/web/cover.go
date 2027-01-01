@@ -29,7 +29,6 @@ type coverPageData struct {
 	CanExportCover       bool
 	CoverIssue           string
 	PageCountIssue       string
-	PhotoEligible        bool
 	SpineTitleSuppressed bool
 	PanelHeightMM        float64
 	SafeVerticalMM       float64
@@ -128,9 +127,8 @@ func (app *application) coverView(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		data.HasPhoto = true
-		data.PhotoEligible = covers.PhotoEligible(parameters.PanelWidthMM, parameters.PanelHeightMM, data.Photo.Width, data.Photo.Height)
 	}
-	data.CoverIssue = coverIssue(cover, data.HasPhoto, data.PhotoEligible, spine.PageCountIssue)
+	data.CoverIssue = coverIssue(cover, spine.PageCountIssue)
 	data.CanExportCover = data.CoverIssue == ""
 	if cover.SpineWidthMM.Valid {
 		data.SpineTitleSuppressed = cover.Title != "" && !printing.SpineTitleVisible(cover.Title, format, cover.SpineWidthMM.Float64)
@@ -269,12 +267,9 @@ func ratioPercent(value float64) int {
 }
 
 // coverIssue reports the first saved-cover constraint blocking rendering.
-func coverIssue(cover covers.Cover, hasPhoto, photoEligible bool, pageCountIssue string) string {
-	if cover.Style == covers.StylePhotoReveal && !hasPhoto {
+func coverIssue(cover covers.Cover, pageCountIssue string) string {
+	if cover.Style == covers.StylePhotoReveal && !cover.PhotoID.Valid {
 		return "Photo Reveal requires a cover photo. Choose one in Import."
-	}
-	if hasPhoto && !photoEligible {
-		return "Choose a cover photo whose aspect ratio is within 15% of the book."
 	}
 	if cover.Style == covers.StylePhotoReveal && cover.Title == "" {
 		return "Photo Reveal requires a title."
@@ -294,12 +289,7 @@ func (app *application) coverPreview(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
-	_, hasPhoto, eligible, err := app.coverPhotoStatus(project.ID, format, cover)
-	if err != nil {
-		app.serverError(w, r, err)
-		return
-	}
-	if issue := coverIssue(cover, hasPhoto, eligible, spine.PageCountIssue); issue != "" {
+	if issue := coverIssue(cover, spine.PageCountIssue); issue != "" {
 		http.Error(w, issue, http.StatusUnprocessableEntity)
 		return
 	}
@@ -323,12 +313,7 @@ func (app *application) coverExport(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
-	_, hasPhoto, eligible, err := app.coverPhotoStatus(project.ID, format, cover)
-	if err != nil {
-		app.serverError(w, r, err)
-		return
-	}
-	if issue := coverIssue(cover, hasPhoto, eligible, spine.PageCountIssue); issue != "" {
+	if issue := coverIssue(cover, spine.PageCountIssue); issue != "" {
 		http.Error(w, issue, http.StatusUnprocessableEntity)
 		return
 	}
@@ -346,18 +331,6 @@ func (app *application) coverExport(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Disposition", disposition)
 	w.Header().Set("Cache-Control", "no-store")
 	w.Write(pdf)
-}
-
-func (app *application) coverPhotoStatus(projectID int, format printing.BookFormat, cover covers.Cover) (photos.Photo, bool, bool, error) {
-	if !cover.PhotoID.Valid {
-		return photos.Photo{}, false, false, nil
-	}
-	photo, err := app.photos.Get(projectID, int(cover.PhotoID.Int64))
-	if err != nil {
-		return photos.Photo{}, false, false, err
-	}
-	parameters := format.ResolvedParameters().Cover
-	return photo, true, covers.PhotoEligible(parameters.PanelWidthMM, parameters.PanelHeightMM, photo.Width, photo.Height), nil
 }
 
 func (app *application) coverImage(w http.ResponseWriter, r *http.Request, projectID int, cover covers.Cover, fullResolution bool) ([]byte, bool) {

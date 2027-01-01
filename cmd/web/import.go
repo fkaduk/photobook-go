@@ -24,19 +24,16 @@ type importPageData struct {
 	CanProceedToLayout bool
 	PageCount          int
 	IsGalleryView      bool
-	CoverWidthMM       float64
-	CoverHeightMM      float64
 	Errors             []string
 }
 
 type photoControlData struct {
 	Photo         photos.Photo
 	IsGalleryView bool
-	CoverEligible bool
 }
 
-func newPhotoControlData(photo photos.Photo, isGalleryView bool, coverWidthMM, coverHeightMM float64) photoControlData {
-	return photoControlData{Photo: photo, IsGalleryView: isGalleryView, CoverEligible: covers.PhotoEligible(coverWidthMM, coverHeightMM, photo.Width, photo.Height)}
+func newPhotoControlData(photo photos.Photo, isGalleryView bool) photoControlData {
+	return photoControlData{Photo: photo, IsGalleryView: isGalleryView}
 }
 
 // importView renders project-owned photos and upload controls.
@@ -65,19 +62,17 @@ func (app *application) renderImport(w http.ResponseWriter, r *http.Request, res
 		app.serverError(w, r, err)
 		return
 	}
-	format, err := app.formats.Get(project.BookFormatID)
-	if err != nil {
-		app.serverError(w, r, err)
-		return
-	}
 	app.render(w, r, responseStatus, "import.html", importPageData{
-		ProjectID:   project.ID,
-		PageCount:   project.PageCount,
-		ProjectName: project.Name,
-		Projects:    projectPickerItems,
-		ActiveStep:  stepImport,
-		Photos:      projectPhotos, HasIncludedPhotos: hasIncludedPhotos(projectPhotos), CanProceedToLayout: book.ReadyForLayout(), IsGalleryView: r.URL.Query().Get("view") == "gallery", CoverWidthMM: format.WidthMM, CoverHeightMM: format.HeightMM,
-		Errors: failureMessages,
+		ProjectID:          project.ID,
+		PageCount:          project.PageCount,
+		ProjectName:        project.Name,
+		Projects:           projectPickerItems,
+		ActiveStep:         stepImport,
+		Photos:             projectPhotos,
+		HasIncludedPhotos:  hasIncludedPhotos(projectPhotos),
+		CanProceedToLayout: book.ReadyForLayout(),
+		IsGalleryView:      r.URL.Query().Get("view") == "gallery",
+		Errors:             failureMessages,
 	})
 }
 
@@ -237,19 +232,7 @@ func (app *application) photoAction(w http.ResponseWriter, r *http.Request) {
 		err = app.photos.Remove(project.ID, photoID)
 	} else if action == "cover" {
 		if r.PostForm.Get("value") == "on" {
-			photo, getErr := app.photos.Get(project.ID, photoID)
-			if getErr != nil {
-				err = getErr
-			} else {
-				format, formatErr := app.formats.Get(project.BookFormatID)
-				if formatErr != nil {
-					err = formatErr
-				} else if !covers.PhotoEligible(format.WidthMM, format.HeightMM, photo.Width, photo.Height) {
-					err = covers.ErrIneligiblePhoto
-				} else {
-					err = app.covers.SelectPhoto(project.ID, photoID, project.Name)
-				}
-			}
+			err = app.covers.SelectPhoto(project.ID, photoID, project.Name)
 		} else {
 			selected, selectErr := app.covers.IsCoverPhoto(project.ID, photoID)
 			if selectErr != nil {
@@ -269,8 +252,6 @@ func (app *application) photoAction(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		if errors.Is(err, photos.ErrNoRecord) || errors.Is(err, covers.ErrNoPhoto) {
 			app.clientError(w, http.StatusNotFound)
-		} else if errors.Is(err, covers.ErrIneligiblePhoto) {
-			http.Error(w, "Choose a photo whose aspect ratio is within 15% of the cover.", http.StatusUnprocessableEntity)
 		} else if errors.Is(err, photos.ErrCoverPhoto) {
 			http.Error(w, "Clear the cover selection before including this photo in the book.", http.StatusConflict)
 		} else {
@@ -308,12 +289,7 @@ func (app *application) photoAction(w http.ResponseWriter, r *http.Request) {
 				w.Header().Set("HX-Refresh", "true")
 			}
 		}
-		format, err := app.formats.Get(project.BookFormatID)
-		if err != nil {
-			app.serverError(w, r, err)
-			return
-		}
-		app.renderTemplate(w, r, http.StatusOK, "import.html", templateName, newPhotoControlData(photo, r.URL.Query().Get("view") == "gallery", format.WidthMM, format.HeightMM))
+		app.renderTemplate(w, r, http.StatusOK, "import.html", templateName, newPhotoControlData(photo, r.URL.Query().Get("view") == "gallery"))
 		return
 	}
 	redirectURL := fmt.Sprintf("/projects/%d/import", project.ID)

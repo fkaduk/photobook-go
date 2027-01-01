@@ -4,7 +4,7 @@
 	<section class="card card-pad cover-controls">
 		<h1>Finish the cover</h1>
 		<p class="cover-intro">The preview uses the selected format's production bleed, folds, and safety areas.</p>
-		<form id="cover-form" method="post" action="/projects/{{ .ProjectID }}/cover" data-panel-height="{{ .PanelHeightMM }}" data-safe-vertical="{{ .SafeVerticalMM }}" data-spine-title-size="{{ .SpineTitleSizePT }}" data-page-count-issue="{{ .PageCountIssue }}" data-has-photo="{{ .HasPhoto }}" data-photo-eligible="{{ .PhotoEligible }}">
+		<form id="cover-form" method="post" action="/projects/{{ .ProjectID }}/cover" data-panel-height="{{ .PanelHeightMM }}" data-safe-vertical="{{ .SafeVerticalMM }}" data-spine-title-size="{{ .SpineTitleSizePT }}" data-page-count-issue="{{ .PageCountIssue }}" data-has-photo="{{ .HasPhoto }}">
 			<div class="field">
 				<label for="cover-style">Cover style</label>
 				<select id="cover-style" name="style">
@@ -71,7 +71,7 @@
 			<div class="field">
 				<label>Front photo</label>
 				<div class="cover-photo-choice">
-					{{ if .HasPhoto }}<img src="/projects/{{ .ProjectID }}/photos/{{ .Photo.ID }}/thumbnail" alt=""><span><strong>{{ .Photo.Filename }}</strong><small>{{ if .PhotoEligible }}Reserved for the cover{{ else }}Aspect ratio is not compatible with this book{{ end }}</small></span>{{ else }}<span><strong>No cover photo</strong><small>Optional for Default; required for Photo Reveal</small></span>{{ end }}
+					{{ if .HasPhoto }}<img src="/projects/{{ .ProjectID }}/photos/{{ .Photo.ID }}/thumbnail" alt=""><span><strong>{{ .Photo.Filename }}</strong><small>Reserved for the cover</small></span>{{ else }}<span><strong>No cover photo</strong><small>Optional for Default; required for Photo Reveal</small></span>{{ end }}
 					<a class="btn" href="/projects/{{ .ProjectID }}/import">Choose in Import</a>
 				</div>
 			</div>

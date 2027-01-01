@@ -26,7 +26,6 @@
   const requirement = document.querySelector("#cover-requirement");
   const exportControl = document.querySelector("#cover-export");
   const hasPhoto = form.dataset.hasPhoto === "true";
-  const photoEligible = form.dataset.photoEligible === "true";
   let saveTimer;
   let saveQueue = Promise.resolve();
   let editRevision = 0;
@@ -35,8 +34,6 @@
   function coverIssue() {
     if (style.value === "photo-reveal" && !hasPhoto)
       return "Photo Reveal requires a cover photo. Choose one in Import.";
-    if (hasPhoto && !photoEligible)
-      return "Choose a cover photo whose aspect ratio is within 15% of the book.";
     if (style.value === "photo-reveal" && !title.value.trim())
       return "Photo Reveal requires a title.";
     if (form.dataset.pageCountIssue) return form.dataset.pageCountIssue;

@@ -92,21 +92,3 @@ func TestRevealLayoutPersistence(t *testing.T) {
 		t.Fatalf("saved reveal layout = %#v, font = %q", cover.Reveal, cover.TitleFont)
 	}
 }
-
-// TestPhotoEligible applies the relative tolerance at both cover-ratio boundaries.
-func TestPhotoEligible(t *testing.T) {
-	for _, test := range []struct {
-		width, height int
-		eligible      bool
-	}{
-		{85, 100, true},
-		{115, 100, true},
-		{84, 100, false},
-		{116, 100, false},
-		{0, 100, false},
-	} {
-		if got := covers.PhotoEligible(210, 210, test.width, test.height); got != test.eligible {
-			t.Fatalf("PhotoEligible(%d,%d)=%t, want %t", test.width, test.height, got, test.eligible)
-		}
-	}
-}

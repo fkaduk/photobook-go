@@ -19,7 +19,7 @@
 	</div>
 	<noscript><p>Automatic upload requires JavaScript. Demo import and photo actions remain available.</p></noscript>
 	<div class="import-toolbar">
-		<span><strong>{{ len .Photos }} {{ if eq (len .Photos) 1 }}photo{{ else }}photos{{ end }}</strong> · Star favorites before automatic assignment · Cover photos must be within 15% of the book's aspect ratio</span>
+		<span><strong>{{ len .Photos }} {{ if eq (len .Photos) 1 }}photo{{ else }}photos{{ end }}</strong> · Star favorites before automatic assignment</span>
 		<nav class="view-switch" aria-label="Photo view">
 			<a href="/projects/{{ .ProjectID }}/import" {{ if not .IsGalleryView }}aria-current="page"{{ end }}>List</a>
 			<a href="/projects/{{ .ProjectID }}/import?view=gallery" {{ if .IsGalleryView }}aria-current="page"{{ end }}>Gallery</a>
@@ -34,9 +34,9 @@
 				</div>
 				<div class="photo-meta"><strong>{{ .Filename }}</strong><span>{{ .Width }} × {{ .Height }}</span><span>{{ fileSize .Size }}</span><span>{{ photoDate .Captured }}</span></div>
 				<div class="photo-statuses"><span class="photo-status">Ready</span></div>
-				{{ template "photo-favorite" (photoControl . $.IsGalleryView $.CoverWidthMM $.CoverHeightMM) }}
-				{{ template "photo-cover" (photoControl . $.IsGalleryView $.CoverWidthMM $.CoverHeightMM) }}
-				{{ template "photo-inclusion" (photoControl . $.IsGalleryView $.CoverWidthMM $.CoverHeightMM) }}
+				{{ template "photo-favorite" (photoControl . $.IsGalleryView) }}
+				{{ template "photo-cover" (photoControl . $.IsGalleryView) }}
+				{{ template "photo-inclusion" (photoControl . $.IsGalleryView) }}
 				<form class="photo-remove-form" method="post" action="/projects/{{ $.ProjectID }}/photos/{{ .ID }}/remove{{ if $.IsGalleryView }}?view=gallery{{ end }}"><button class="photo-remove" aria-label="Remove {{ .Filename }} from project" title="Remove from project"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"></path></svg></button></form>
 			</div>
 		{{ else }}<p class="empty-photos">No photos yet. Choose photos, drop them here, or try the demo artwork.</p>

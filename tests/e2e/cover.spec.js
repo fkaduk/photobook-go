@@ -14,7 +14,7 @@ test("reserves a cover photo and exports a wraparound cover", async ({
 }) => {
   let projectPath;
 
-  await test.step("Reserve one imported photo for the cover", async () => {
+  await test.step("Reserve a non-square photo for the square cover", async () => {
     const created = await request.post("/projects", {
       form: { name: "Cover Book", format_id: "1" },
       maxRedirects: 0,
@@ -22,12 +22,9 @@ test("reserves a cover photo and exports a wraparound cover", async ({
     projectPath = created.headers().location;
     await page.goto(`${projectPath}/import`);
     await page.getByRole("button", { name: "Use demo photos" }).click();
-    await expect(
-      page.locator(".photo-row").first().locator(".photo-cover button"),
-    ).toBeDisabled();
-    const coverPhoto = page.locator(".photo-row").nth(2);
+    const coverPhoto = page.locator(".photo-row").first();
     await coverPhoto
-      .getByRole("button", { name: /Use .* for the cover/ })
+      .getByRole("button", { name: "Use Beach-01.png for the cover" })
       .click();
     await expect(coverPhoto.locator(".photo-cover button")).toHaveAttribute(
       "aria-pressed",

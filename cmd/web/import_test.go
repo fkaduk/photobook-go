@@ -118,8 +118,12 @@ func TestPhotoActionsAndIsolation(t *testing.T) {
 	request.Header.Set("Content-Type", "application/x-www-form-urlencoded")
 	recorder := httptest.NewRecorder()
 	app.routes().ServeHTTP(recorder, request)
-	if recorder.Code != http.StatusUnprocessableEntity {
-		t.Fatalf("ineligible cover selection: %d", recorder.Code)
+	if recorder.Code != http.StatusSeeOther {
+		t.Fatalf("select non-square cover photo: %d", recorder.Code)
+	}
+	selected, err := app.photos.Get(id, photo.ID)
+	if err != nil || !selected.Cover || !selected.Excluded {
+		t.Fatalf("cover photo should be reserved and excluded from the interior: %+v, %v", selected, err)
 	}
 	request = httptest.NewRequest(http.MethodPost, fmt.Sprintf("/projects/%d/photos/%d/cover", other, photo.ID), strings.NewReader("value=on"))
 	request.Header.Set("Content-Type", "application/x-www-form-urlencoded")
