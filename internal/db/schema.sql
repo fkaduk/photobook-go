@@ -31,10 +31,10 @@ VALUES (1, 'square-21', 'Square · 21 × 21 cm', 210, 210);
 
 INSERT INTO book_formats (slug, name, width_mm, height_mm)
 SELECT
-    'cewe-fotobuch-xl-premium-matt',
-    'CEWE Fotobuch XL 30x30cm · Hardcover · Premium-Matt',
-    290,
-    290
+    'cewe-fotobuch-xl-premium-matt' AS slug,
+    'CEWE Fotobuch XL 30x30cm · Hardcover · Premium-Matt' AS name,
+    290 AS width_mm,
+    290 AS height_mm
 WHERE NOT EXISTS (
     SELECT 1 FROM book_formats WHERE slug = 'cewe-fotobuch-xl-premium-matt'
 );

@@ -116,9 +116,12 @@
     showError(presetError, "");
     if (!providerSelect.value) return;
     try {
-      const response = await fetch(`/format-presets/${encodeURIComponent(providerSelect.value)}`);
+      const response = await fetch(
+        `/format-presets/${encodeURIComponent(providerSelect.value)}`,
+      );
       const result = await response.json();
-      if (!response.ok) throw new Error(result.error || "Unable to load presets.");
+      if (!response.ok)
+        throw new Error(result.error || "Unable to load presets.");
       providerData = result;
       renderProviderFields();
     } catch (error) {
@@ -132,13 +135,22 @@
       const compatible = providerData.combinations.filter((combination) =>
         providerData.fields
           .slice(0, index)
-          .every((previous) => !providerValues[previous.name] || combination.values[previous.name] === providerValues[previous.name]),
+          .every(
+            (previous) =>
+              !providerValues[previous.name] ||
+              combination.values[previous.name] ===
+                providerValues[previous.name],
+          ),
       );
       const options = new Map();
       for (const combination of compatible) {
-        options.set(combination.values[field.name], combination.labels[field.name]);
+        options.set(
+          combination.values[field.name],
+          combination.labels[field.name],
+        );
       }
-      if (!options.has(providerValues[field.name])) providerValues[field.name] = "";
+      if (!options.has(providerValues[field.name]))
+        providerValues[field.name] = "";
 
       const wrapper = document.createElement("div");
       wrapper.className = "field";
@@ -149,18 +161,22 @@
       select.id = label.htmlFor;
       select.required = true;
       select.append(new Option(`Choose ${field.label.toLowerCase()}`, ""));
-      for (const [value, text] of options) select.append(new Option(text, value));
+      for (const [value, text] of options)
+        select.append(new Option(text, value));
       select.value = providerValues[field.name];
       select.addEventListener("change", () => {
         providerValues[field.name] = select.value;
-        for (const later of providerData.fields.slice(index + 1)) delete providerValues[later.name];
+        for (const later of providerData.fields.slice(index + 1))
+          delete providerValues[later.name];
         renderProviderFields();
       });
       wrapper.append(label, select);
       fragment.append(wrapper);
     });
     presetFields.replaceChildren(fragment);
-    presetApply.disabled = !providerData.fields.every((field) => providerValues[field.name]);
+    presetApply.disabled = !providerData.fields.every(
+      (field) => providerValues[field.name],
+    );
   };
 
   presetForm.addEventListener("submit", async (event) => {
@@ -169,21 +185,32 @@
     presetApply.disabled = true;
     showError(presetError, "");
     try {
-      const response = await fetch(`/format-presets/${encodeURIComponent(providerData.id)}/resolve`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ values: providerValues }),
-      });
+      const response = await fetch(
+        `/format-presets/${encodeURIComponent(providerData.id)}/resolve`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ values: providerValues }),
+        },
+      );
       const result = await response.json();
-      if (!response.ok) throw new Error(result.error || "Unable to calculate this preset.");
+      if (!response.ok)
+        throw new Error(result.error || "Unable to calculate this preset.");
       fillParameterForm(result.parameters);
-      presetProvenance = { provider: providerData.id, values: { ...providerValues } };
+      presetProvenance = {
+        provider: providerData.id,
+        values: { ...providerValues },
+      };
       const selectedLabels = providerData.fields.map((field) => {
-        const match = providerData.combinations.find((combination) => combination.values[field.name] === providerValues[field.name]);
+        const match = providerData.combinations.find(
+          (combination) =>
+            combination.values[field.name] === providerValues[field.name],
+        );
         return match?.labels[field.name] || providerValues[field.name];
       });
       if (!document.querySelector("#format-name").value) {
-        document.querySelector("#format-name").value = `${providerData.name} · ${selectedLabels.join(" · ")}`;
+        document.querySelector("#format-name").value =
+          `${providerData.name} · ${selectedLabels.join(" · ")}`;
       }
       presetDialog.close();
     } catch (error) {
@@ -210,7 +237,8 @@
         body: JSON.stringify(request),
       });
       const result = await response.json();
-      if (!response.ok) throw new Error(result.error || "Unable to add this format.");
+      if (!response.ok)
+        throw new Error(result.error || "Unable to add this format.");
       const option = new Option(result.Name, result.ID, true, true);
       formatSelect.append(option);
       formatSelect.dispatchEvent(new Event("change"));

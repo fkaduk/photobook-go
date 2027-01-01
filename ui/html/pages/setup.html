@@ -103,8 +103,8 @@
 {{ define "parameter-input" }}<div class="field parameter-field"><label for="{{ .ID }}">{{ .Label }}{{ if not .Integer }} (mm){{ end }}</label><input id="{{ .ID }}" type="number" min="0" max="2000" step="{{ if .Integer }}1{{ else }}0.01{{ end }}" data-parameter="{{ .Path }}" {{ if .Required }}required{{ end }}></div>{{ end }}
 
 {{ define "edge-inputs" }}
-	{{ template "parameter-input" (dict "ID" (printf "%s-top" .Prefix) "Label" "Top" "Path" (printf "%s.top_mm" .Path)) }}
-	{{ template "parameter-input" (dict "ID" (printf "%s-bottom" .Prefix) "Label" "Bottom" "Path" (printf "%s.bottom_mm" .Path)) }}
-	{{ template "parameter-input" (dict "ID" (printf "%s-inside" .Prefix) "Label" "Inside" "Path" (printf "%s.inside_mm" .Path)) }}
-	{{ template "parameter-input" (dict "ID" (printf "%s-outside" .Prefix) "Label" "Outside" "Path" (printf "%s.outside_mm" .Path)) }}
+{{ template "parameter-input" (dict "ID" (printf "%s-top" .Prefix) "Label" "Top" "Path" (printf "%s.top_mm" .Path)) }}
+{{ template "parameter-input" (dict "ID" (printf "%s-bottom" .Prefix) "Label" "Bottom" "Path" (printf "%s.bottom_mm" .Path)) }}
+{{ template "parameter-input" (dict "ID" (printf "%s-inside" .Prefix) "Label" "Inside" "Path" (printf "%s.inside_mm" .Path)) }}
+{{ template "parameter-input" (dict "ID" (printf "%s-outside" .Prefix) "Label" "Outside" "Path" (printf "%s.outside_mm" .Path)) }}
 {{ end }}
